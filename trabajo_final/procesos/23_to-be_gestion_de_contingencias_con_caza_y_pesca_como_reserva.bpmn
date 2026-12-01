@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="P23_defs" targetNamespace="http://usfx.bo/sis395/transporte-sucre" exporter="generar_procesos.py" exporterVersion="1.0">
+<bpmn:collaboration id="P23_colab">
+<bpmn:participant id="P23_pool0" name="Gestión de contingencias del sistema de terminales (TO-BE)" processRef="P23_pool0_proc"/>
+</bpmn:collaboration>
+<bpmn:process id="P23_pool0_proc" name="Gestión de contingencias del sistema de terminales (TO-BE)" isExecutable="false">
+<bpmn:laneSet id="P23_pool0_ls">
+<bpmn:lane id="P23_pool0_L0" name="Comité de operaciones y contingencias">
+<bpmn:flowNodeRef>s</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>t1</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>g1</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>t2</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>t7</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>e</bpmn:flowNodeRef>
+</bpmn:lane>
+<bpmn:lane id="P23_pool0_L1" name="Plataforma de coordinación (sistema)">
+<bpmn:flowNodeRef>m</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>t5</bpmn:flowNodeRef>
+</bpmn:lane>
+<bpmn:lane id="P23_pool0_L2" name="Administración de Caza y Pesca">
+<bpmn:flowNodeRef>t3</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>t4</bpmn:flowNodeRef>
+</bpmn:lane>
+<bpmn:lane id="P23_pool0_L3" name="Operadores y choferes">
+<bpmn:flowNodeRef>t6</bpmn:flowNodeRef>
+</bpmn:lane>
+</bpmn:laneSet>
+<bpmn:startEvent id="s" name="Alerta">
+<bpmn:outgoing>P23_f0</bpmn:outgoing>
+<bpmn:signalEventDefinition id="s_def"/>
+</bpmn:startEvent>
+<bpmn:userTask id="t1" name="Evaluar el escenario con el tablero de simulación">
+<bpmn:incoming>P23_f0</bpmn:incoming>
+<bpmn:outgoing>P23_f1</bpmn:outgoing>
+</bpmn:userTask>
+<bpmn:exclusiveGateway id="g1" name="¿Qué contingencia es?">
+<bpmn:incoming>P23_f1</bpmn:incoming>
+<bpmn:outgoing>P23_f6</bpmn:outgoing>
+<bpmn:outgoing>P23_f7</bpmn:outgoing>
+<bpmn:outgoing>P23_f8</bpmn:outgoing>
+</bpmn:exclusiveGateway>
+<bpmn:task id="t2" name="Suspender salidas del corredor y reprogramar">
+<bpmn:incoming>P23_f6</bpmn:incoming>
+<bpmn:outgoing>P23_f9</bpmn:outgoing>
+</bpmn:task>
+<bpmn:task id="t3" name="Abrir Caza y Pesca para todo el corredor sur">
+<bpmn:incoming>P23_f7</bpmn:incoming>
+<bpmn:outgoing>P23_f10</bpmn:outgoing>
+</bpmn:task>
+<bpmn:task id="t4" name="Abrir andenes para unidades extra del sur">
+<bpmn:incoming>P23_f8</bpmn:incoming>
+<bpmn:outgoing>P23_f11</bpmn:outgoing>
+</bpmn:task>
+<bpmn:exclusiveGateway id="m" name="">
+<bpmn:incoming>P23_f9</bpmn:incoming>
+<bpmn:incoming>P23_f10</bpmn:incoming>
+<bpmn:incoming>P23_f11</bpmn:incoming>
+<bpmn:outgoing>P23_f2</bpmn:outgoing>
+</bpmn:exclusiveGateway>
+<bpmn:serviceTask id="t5" name="Reasignar turnos y avisar a choferes y pasajeros">
+<bpmn:incoming>P23_f2</bpmn:incoming>
+<bpmn:outgoing>P23_f3</bpmn:outgoing>
+</bpmn:serviceTask>
+<bpmn:task id="t6" name="Operar desde la instalación asignada">
+<bpmn:incoming>P23_f3</bpmn:incoming>
+<bpmn:outgoing>P23_f4</bpmn:outgoing>
+</bpmn:task>
+<bpmn:userTask id="t7" name="Cerrar la contingencia y registrar lecciones">
+<bpmn:incoming>P23_f4</bpmn:incoming>
+<bpmn:outgoing>P23_f5</bpmn:outgoing>
+</bpmn:userTask>
+<bpmn:endEvent id="e" name="Servicio normalizado">
+<bpmn:incoming>P23_f5</bpmn:incoming>
+</bpmn:endEvent>
+<bpmn:sequenceFlow id="P23_f0" sourceRef="s" targetRef="t1"/>
+<bpmn:sequenceFlow id="P23_f1" sourceRef="t1" targetRef="g1"/>
+<bpmn:sequenceFlow id="P23_f2" sourceRef="m" targetRef="t5"/>
+<bpmn:sequenceFlow id="P23_f3" sourceRef="t5" targetRef="t6"/>
+<bpmn:sequenceFlow id="P23_f4" sourceRef="t6" targetRef="t7"/>
+<bpmn:sequenceFlow id="P23_f5" sourceRef="t7" targetRef="e"/>
+<bpmn:sequenceFlow id="P23_f6" name="Bloqueo de ruta" sourceRef="g1" targetRef="t2"/>
+<bpmn:sequenceFlow id="P23_f7" name="Complejo no disponible" sourceRef="g1" targetRef="t3"/>
+<bpmn:sequenceFlow id="P23_f8" name="Temporada alta" sourceRef="g1" targetRef="t4"/>
+<bpmn:sequenceFlow id="P23_f9" sourceRef="t2" targetRef="m"/>
+<bpmn:sequenceFlow id="P23_f10" sourceRef="t3" targetRef="m"/>
+<bpmn:sequenceFlow id="P23_f11" sourceRef="t4" targetRef="m"/>
+<bpmn:textAnnotation id="P23_n0"><bpmn:text>Con el plan, si la departamental no está disponible no queda ningún bus en la calle (simulación E5)</bpmn:text></bpmn:textAnnotation>
+<bpmn:association id="P23_n0_a" sourceRef="t6" targetRef="P23_n0"/>
+</bpmn:process>
+<bpmndi:BPMNDiagram id="P23_dia" name="23 TO-BE Gestión de contingencias con Caza y Pesca como reserva"><bpmndi:BPMNPlane id="P23_plane" bpmnElement="P23_colab">
+<bpmndi:BPMNShape id="P23_pool0_di" bpmnElement="P23_pool0" isHorizontal="true"><dc:Bounds x="0" y="0" width="1535" height="710"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="P23_pool0_L0_di" bpmnElement="P23_pool0_L0" isHorizontal="true"><dc:Bounds x="30" y="0" width="1505" height="170"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="P23_pool0_L1_di" bpmnElement="P23_pool0_L1" isHorizontal="true"><dc:Bounds x="30" y="170" width="1505" height="150"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="P23_pool0_L2_di" bpmnElement="P23_pool0_L2" isHorizontal="true"><dc:Bounds x="30" y="320" width="1505" height="240"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="P23_pool0_L3_di" bpmnElement="P23_pool0_L3" isHorizontal="true"><dc:Bounds x="30" y="560" width="1505" height="150"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="s_di" bpmnElement="s"><dc:Bounds x="87.0" y="67.0" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="40" y="107" width="130" height="34"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="t1_di" bpmnElement="t1"><dc:Bounds x="200.0" y="41.0" width="140" height="88"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="g1_di" bpmnElement="g1"><dc:Bounds x="410.0" y="60.0" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="295" y="24" width="130" height="34"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="t2_di" bpmnElement="t2"><dc:Bounds x="530.0" y="41.0" width="140" height="88"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="t3_di" bpmnElement="t3"><dc:Bounds x="530.0" y="338.0" width="140" height="88"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="t4_di" bpmnElement="t4"><dc:Bounds x="530.0" y="454.0" width="140" height="88"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="m_di" bpmnElement="m"><dc:Bounds x="740.0" y="220.0" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="700" y="274" width="130" height="34"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="t5_di" bpmnElement="t5"><dc:Bounds x="860.0" y="201.0" width="140" height="88"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="t6_di" bpmnElement="t6"><dc:Bounds x="1025.0" y="591.0" width="140" height="88"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="t7_di" bpmnElement="t7"><dc:Bounds x="1190.0" y="41.0" width="140" height="88"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="e_di" bpmnElement="e"><dc:Bounds x="1407.0" y="67.0" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1360" y="107" width="130" height="34"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNEdge id="P23_f0_di" bpmnElement="P23_f0"><di:waypoint x="123" y="85"/><di:waypoint x="200" y="85"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P23_f1_di" bpmnElement="P23_f1"><di:waypoint x="340" y="85"/><di:waypoint x="410" y="85"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P23_f2_di" bpmnElement="P23_f2"><di:waypoint x="790" y="245"/><di:waypoint x="860" y="245"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P23_f3_di" bpmnElement="P23_f3"><di:waypoint x="1000" y="245"/><di:waypoint x="1012" y="245"/><di:waypoint x="1012" y="635"/><di:waypoint x="1025" y="635"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P23_f4_di" bpmnElement="P23_f4"><di:waypoint x="1165" y="635"/><di:waypoint x="1178" y="635"/><di:waypoint x="1178" y="85"/><di:waypoint x="1190" y="85"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P23_f5_di" bpmnElement="P23_f5"><di:waypoint x="1330" y="85"/><di:waypoint x="1407" y="85"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P23_f6_di" bpmnElement="P23_f6"><di:waypoint x="460" y="85"/><di:waypoint x="530" y="85"/><bpmndi:BPMNLabel><dc:Bounds x="461" y="49" width="64" height="32"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P23_f7_di" bpmnElement="P23_f7"><di:waypoint x="435" y="110"/><di:waypoint x="435" y="382"/><di:waypoint x="530" y="382"/><bpmndi:BPMNLabel><dc:Bounds x="275" y="362" width="152" height="32"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P23_f8_di" bpmnElement="P23_f8"><di:waypoint x="435" y="110"/><di:waypoint x="435" y="498"/><di:waypoint x="530" y="498"/><bpmndi:BPMNLabel><dc:Bounds x="323" y="478" width="104" height="16"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P23_f9_di" bpmnElement="P23_f9"><di:waypoint x="670" y="85"/><di:waypoint x="705" y="85"/><di:waypoint x="705" y="245"/><di:waypoint x="740" y="245"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P23_f10_di" bpmnElement="P23_f10"><di:waypoint x="670" y="382"/><di:waypoint x="705" y="382"/><di:waypoint x="705" y="245"/><di:waypoint x="740" y="245"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P23_f11_di" bpmnElement="P23_f11"><di:waypoint x="670" y="498"/><di:waypoint x="705" y="498"/><di:waypoint x="705" y="245"/><di:waypoint x="740" y="245"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNShape id="P23_n0_di" bpmnElement="P23_n0"><dc:Bounds x="1235" y="594" width="220" height="82"/></bpmndi:BPMNShape>
+<bpmndi:BPMNEdge id="P23_n0_a_di" bpmnElement="P23_n0_a"><di:waypoint x="1095" y="591"/><di:waypoint x="1345" y="594"/></bpmndi:BPMNEdge>
+</bpmndi:BPMNPlane></bpmndi:BPMNDiagram></bpmn:definitions>

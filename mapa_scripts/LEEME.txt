@@ -1,0 +1,16 @@
+Cómo se generó mapa_datos.json (29-11-2026)
+
+1. Descargar calles de Sucre desde OpenStreetMap (Overpass API) a calles.json:
+   curl -s https://overpass-api.de/api/interpreter --data-urlencode 'data=[out:json][timeout:150];
+   ( way["highway"~"^(motorway|trunk|primary|secondary|tertiary|trunk_link|primary_link)$"](-19.115,-65.335,-18.985,-65.195);
+     way["highway"~"^(residential|unclassified|living_street)$"](-19.115,-65.335,-18.985,-65.195);
+     way["waterway"~"river|stream"](-19.115,-65.335,-18.985,-65.195);
+     way["aeroway"="aerodrome"](-19.115,-65.335,-18.985,-65.195); );
+   out geom tags;' -o calles.json
+2. python3 procesar.py calles.json mapa_datos.json
+   - Proyecta a metros (origen -19.045, -65.26), arma el grafo de calles y calcula rutas más cortas (Dijkstra),
+     el indicador de % de calles locales a 1, 2 y 3 km de cada terminal y simplifica las capas (Douglas-Peucker).
+   - Limitación: grafo no dirigido (no respeta sentido de vías) y no distingue si un bus puede pasar.
+3. Para ver mapa_terminales.html localmente hay que servirlo por HTTP (python3 -m http.server) porque lee mapa_datos.json con fetch.
+
+Datos © colaboradores de OpenStreetMap, licencia ODbL.

@@ -1,0 +1,274 @@
+<title>Terminales de Sucre</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: documento de análisis para un examen, se lee y se usa en la defensa
+   IDEA la lámina de una oficina de planificación urbana: plano, cotas y notas al margen
+   PICTURE plano de Sucre dibujado desde OSM con las tres terminales, recorridos por calle y salidas
+   COLOUR piedra #e7e4df, tinta negra, ladrillo #c8371e para la terminal nueva, azul #2453a6 para la interprovincial
+   TYPE Schibsted Grotesk 700 + 400
+   LAYOUT laptop: título arriba, plano 62 % a la izquierda y cifras al margen; teléfono: título, plano, cifras */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#211e1b);--ink:light-dark(#141210,#ece8e1);--mute:light-dark(#5d5750,#a59d93);--rule:light-dark(#c9c3ba,#3a3530);--brick:light-dark(#c8371e,#ec6a4f);--blue:light-dark(#2453a6,#7ea2e6);--street:light-dark(#bdb6ac,#3d3833);--major:light-dark(#8f877c,#6f675e);--water:light-dark(#8fb3cf,#35556e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;font-weight:700}
+h2{font-size:clamp(22px,2.4vw,28px);line-height:1.15;letter-spacing:-.01em;margin:0 0 14px}
+h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 12px}
+.lede{font-size:18px;max-width:62ch;margin:0}
+.mute{color:var(--mute)}
+.top{display:grid;gap:clamp(18px,2.5vw,32px);grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);margin-top:22px}
+.fig{position:relative;min-height:600px;background:var(--panel);border:1px solid var(--rule)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:500 13.5px "Schibsted Grotesk",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
+svg text.b{font-weight:700;font-size:14px}
+svg text.g{fill:var(--mute);font-size:13px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:10px;font-size:14px}
+.ctrl label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+.ctrl input{width:20px;height:20px;accent-color:var(--brick)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute)}
+.key i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;border-radius:50%}
+.side{display:flex;flex-direction:column;gap:0;border-top:2px solid var(--ink)}
+.fact{padding:14px 0;border-bottom:1px solid var(--rule)}
+.fact b{display:block;font-size:clamp(30px,3.2vw,40px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.fact span{font-size:15px;display:block;margin-top:6px}
+.fact small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+.bars{display:grid;gap:6px;margin-top:10px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) max-content;gap:8px;align-items:center;font-size:14px}
+.bar div{height:12px;background:var(--rule)}
+.bar div i{display:block;height:100%}
+.bar em{font:inherit;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.three{display:grid;gap:clamp(16px,2vw,28px);grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--panel);border:1px solid var(--rule);padding:18px}
+.card .tag{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+dl{margin:10px 0 0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 12px;font-size:15px}
+dt{color:var(--mute)}
+dd{margin:0}
+.warn{border-left:3px solid var(--brick);padding-left:10px;font-size:15px;margin-top:12px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.hl td{font-weight:700}
+.two{display:grid;gap:clamp(18px,2.5vw,36px);grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ol{margin:0;padding-left:1.3em}
+ol li{margin-bottom:8px}
+.q h3{margin-top:14px}
+.src{font-size:14px;color:var(--mute)}
+.src a{color:inherit;overflow-wrap:anywhere}
+.ruled{border-top:2px solid var(--ink);padding-top:16px}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.fig{min-height:520px}.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.fig{min-height:440px}table{font-size:13px}th,td{padding:6px 4px}.lede{font-size:16px}}
+</style>
+
+<header class="band" style="padding-bottom:0">
+<div class="wrap">
+<h1>Tres terminales de Sucre en el mapa</h1>
+<p class="lede">La terminal nueva quedó al sur del cerro Churuquella, a <b>6,2 km por calle</b> de las dos actuales y sin accesos construidos. Las dos terminales que funcionan hoy están a 600 m una de otra, en el noreste.</p>
+<div class="top">
+ <div>
+  <div class="fig" id="mapa"><svg role="img" aria-label="Plano de Sucre con las tres terminales de buses"></svg></div>
+  <div class="ctrl">
+   <label><input type="checkbox" id="vRec" checked> Recorridos por calle</label>
+   <label><input type="checkbox" id="vRad"> Radios de 3 km</label>
+   <span class="key"><span><i style="background:var(--ink)"></i>Departamental</span><span><i style="background:var(--blue)"></i>Interprovincial</span><span><i style="background:var(--brick)"></i>Nueva (Caza y Pesca)</span><span><i style="border:2px solid var(--ink)"></i>Parada informal (OSM)</span><span>+ centro de la red de calles</span></span>
+  </div>
+ </div>
+ <aside class="side">
+  <div class="fact"><b>6,2 km</b><span>por calle entre la terminal departamental y la nueva (4,4 km en línea recta)</span><small>Calculado sobre la red de OSM. Hoy no hay accesos construidos.</small></div>
+  <div class="fact"><b>Bs 174 M</b><span>invertidos en la terminal nueva, con un 96–97 % de avance físico</span><small>Gobernación, abril de 2026. Los accesos (más de Bs 50 M) le tocan a la Alcaldía y no han empezado.</small></div>
+  <div class="fact"><b>30 %</b><span>de los asientos interprovinciales ofrecidos se llenaban</span><small>Correo del Sur, agosto de 2023. Hay más oferta que demanda.</small></div>
+  <div class="fact"><span>Calles locales a menos de 3 km (indicador aproximado, no es población)</span>
+   <div class="bars" id="bars"></div></div>
+ </aside>
+</div>
+</div>
+</header>
+
+<section class="band">
+<div class="wrap">
+<h2>Lo que se sabe de cada terminal</h2>
+<div class="three">
+ <div class="card"><h3><span class="tag" style="background:var(--ink)"></span>Departamental (actual)</h3>
+  <dl><dt>Nombre</dt><dd>Terminal de Ómnibus de Sucre</dd><dt>Dónde</dt><dd>Av. Ostria Gutiérrez, barrio La Madona</dd><dt>Desde</dt><dd>23 de octubre de 1976</dd><dt>Andenes</dt><dd>10 (Wikipedia)</dd><dt>Administra</dt><dd>"Inversionistas privados" desde 1996, según Wikipedia; OSM dice GAMS</dd></dl>
+  <p class="warn">Las fuentes no coinciden sobre quién la administra. Hay que preguntarlo en la propia terminal.</p></div>
+ <div class="card"><h3><span class="tag" style="background:var(--blue)"></span>Interprovincial (actual)</h3>
+  <dl><dt>Dónde</dt><dd>Calle Inca Garcilaso, junto a la PIL</dd><dt>Desde</dt><dd>2019, habilitada por los transportistas</dd><dt>Terreno</dt><dd>Federación de Choferes de Chuquisaca</dd><dt>Capacidad</dt><dd>24 ambientes de venta (2019)</dd><dt>Ocupación</dt><dd>Cerca del 30 % de la oferta (2023)</dd></dl>
+  <p class="warn">La Gobernación la presentó como provisional "hasta que concluya la nueva terminal".</p></div>
+ <div class="card"><h3><span class="tag" style="background:var(--brick)"></span>Nueva, detrás del Churuquella</h3>
+  <dl><dt>Dónde</dt><dd>Zona Caza y Pesca, Distrito 5</dd><dt>Diseño</dt><dd>Interdepartamental</dd><dt>Obra</dt><dd>Gobernación; seis módulos, el de equipamiento sin licitar</dd><dt>Falta</dt><dd>Accesos, alcantarillado definitivo y transformador</dd><dt>Conflictos</dt><dd>Reclamo de terrenos; Gobernación y Alcaldía se acusan de incumplir el convenio</dd></dl>
+  <p class="warn">En abril de 2026 un asesor de la Brigada Parlamentaria propuso convertirla en interprovincial y hacer otra terminal en el D-3. Es el escenario B del examen, discutido de verdad en Sucre.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap two">
+ <div class="ruled">
+  <h2>Distancias medidas en el plano</h2>
+  <div class="scroll"><table>
+   <thead><tr><th>Recorrido</th><th class="n">Por calle</th><th class="n">Recta</th></tr></thead>
+   <tbody id="tabla"></tbody>
+  </table></div>
+  <p class="src" style="margin-top:10px">Ruta más corta (Dijkstra) sobre las calles de OpenStreetMap del 29-11-2026. No considera el sentido de las vías ni si un bus puede pasar por cada calle.</p>
+ </div>
+ <div class="ruled">
+  <h2>Hipótesis para verificar en campo</h2>
+  <ol>
+   <li><b>Es más un problema de coordinación que de infraestructura.</b> El interprovincial ofrece más asientos de los que vende y cada operador despacha por su cuenta.</li>
+   <li><b>La gobernanza está partida en cuatro.</b> Gobernación (obra e interprovincial), Alcaldía (accesos), ATT (interdepartamental) y una administración privada en la terminal actual.</li>
+   <li><b>La terminal nueva quedó lejos del centro de la ciudad.</b> Tiene la mitad de cobertura a 3 km que la actual. Sin micros, información y conexión entre terminales, el pasajero paga la diferencia.</li>
+   <li><b>Hay paradas informales.</b> Tarabuco y Potolo salen de la calle, fuera de las tres terminales del enunciado.</li>
+   <li><b>No hay datos compartidos de salidas y ocupación.</b> Contar en campo con la matriz del Anexo A.</li>
+  </ol>
+ </div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0" id="modelo">
+<div class="wrap ruled">
+ <h2>Máxima eficiencia: gana el complejo noreste integrado, no la terminal nueva</h2>
+ <p class="lede" style="margin-bottom:18px">Se probaron las 8.492 formas de repartir siete grupos de servicio entre las tres terminales, con y sin despacho coordinado, y se repitió el cálculo 3.000 veces variando los supuestos. Lo más eficiente es operar la departamental y la interprovincial como un solo complejo, con andenes compartidos por turnos. La terminal nueva deja a cada pasajero unos 3 km más lejos.</p>
+ <div class="two">
+  <div>
+   <h3>Costo social por día, en miles de Bs</h3>
+   <p class="src" style="margin:0 0 10px">Acceso de pasajeros + buses en la ciudad + transbordos + costos fijos pendientes + buses esperando en la calle. Parámetros base.</p>
+   <div class="bars" id="escBars"></div>
+  </div>
+  <div>
+   <h3>Buses en andén a la vez, de 14:00 a 23:00</h3>
+   <p class="src" style="margin:0 0 10px">Con las 53 salidas interdepartamentales reales listadas en línea. La línea punteada marca los 12 andenes oficiales. La línea de puntos indica hasta dónde llega la fila frontal de 3 buses.</p>
+   <div class="fig" id="curva" style="min-height:260px;background:transparent;border:0"><svg role="img" aria-label="Ocupación de andenes por minuto"></svg></div>
+   <div class="key" style="margin-top:6px"><span><i style="background:var(--brick);border-radius:2px"></i>Hoy: el bus llega 40 min antes</span><span><i style="background:var(--blue);border-radius:2px"></i>Con despacho: llamado 25 min antes</span></div>
+  </div>
+ </div>
+ <div class="three" style="margin-top:22px">
+  <div class="fact"><b>Bs 5,6 M</b><span>de ahorro social por año frente a la situación actual (Bs 11,5 M frente a llevar el interdepartamental a la nueva)</span></div>
+  <div class="fact"><b>17 → 11</b><span>buses que requieren andén a la vez en la simulación de la punta, con 12 andenes oficiales. La fila frontal es de espera y admite embarque excepcional en saturación con atrasos.</span></div>
+  <div class="fact"><b id="mcPct">2,8 %</b><span>de los 3.000 escenarios simulados en los que el óptimo usa la terminal nueva. La sede del D-3 queda fuera de las ganadoras más frecuentes.</span></div>
+ </div>
+ <p class="warn" style="margin-top:14px">De los 42 parámetros, 4 son verificados, 1 reportado, 5 estimados y 32 supuestos con rango. El resultado se sostiene en todo el rango, pero conviene calibrarlo con conteos en la terminal. La eficiencia es un criterio más: la decisión final va en la matriz multicriterio. El detalle está en <i>modelo_eficiencia.md</i>.</p>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap ruled q">
+ <h2>Dudas del caso: casi todas resueltas con datos públicos</h2>
+ <div class="two">
+  <div>
+   <h3>Resueltas con internet</h3>
+   <ol>
+    <li>La terminal "detrás del Churuquella" es la de Caza y Pesca (D-5), iniciada en diciembre de 2018.</li>
+    <li>La provincial es la de la calle Inca Garcilaso. Su administrador es Luis Torres (diciembre de 2025).</li>
+    <li>Las paradas informales existen (Tarabuco, Potolo, carretera a Cochabamba) y entran en el sistema.</li>
+    <li>La cuarta sede (D-3) se evaluó y no gana en ningún escenario.</li>
+    <li>Datos de 2026: diésel Bs 17,95, salario mínimo Bs 3.300, micro Bs 4, tarifas de diciembre de 2025 y octubre de 2026.</li>
+    <li>Herramientas: búsqueda exhaustiva con NumPy, simulación con SimPy y BPMN 2.0.</li>
+   </ol>
+  </div>
+  <div>
+   <h3>Solo las responde el docente</h3>
+   <ol start="7">
+    <li>¿Hay extensión máxima, norma de citas y entrega digital?</li>
+    <li>¿Cuál es la fecha de entrega? ¿Hay revisión de avances?</li>
+    <li>¿Cuánto dura la defensa y las preguntas son individuales?</li>
+   </ol>
+   <h3>El "sorpréndame"</h3>
+   <p style="font-size:15px">Van las dos cosas: un prototipo del despacho coordinado (el algoritmo de turnos ya funciona) y RutaStar como el primer sistema de operador integrado, con datos de encomiendas agregados si Bianco da el visto bueno.</p>
+  </div>
+ </div>
+</div>
+</section>
+
+<footer class="band" style="padding-top:0">
+<div class="wrap src ruled">
+ <p>Fuentes: enunciado del caso (SIS-395); Wikipedia, "Terminal de Ómnibus de Sucre"; Correo del Sur, notas del 11-04-2019, 25-08-2023, 29-08-2024, 21-06-2026 y de marzo a octubre de 2026 sobre la terminal nueva; Ley 165 General de Transporte. Las cifras de prensa son lo que dicen las notas, no documentos oficiales. Detalle y enlaces en <i>analisis_inicial.md</i>.</p>
+ <p>Plano: datos © colaboradores de OpenStreetMap, licencia ODbL. Las salidas se rotulan con el nombre de la vía en OSM; qué ruta usa cada destino está por verificar.</p>
+</div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const VIEW=[-6600,-5200,4600,5600];
+const fig=$('#mapa'),svg=fig.querySelector('svg');
+const NOMBRES={plaza:'Plaza 25 de Mayo',departamental:'Terminal departamental',interprovincial:'Terminal interprovincial',nueva:'Terminal nueva',lajastambo:'Lajastambo (norte)',azari:'Azari (sureste)'};
+const FILAS=[['plaza','departamental'],['plaza','interprovincial'],['plaza','nueva'],['departamental','interprovincial'],['departamental','nueva',1],['lajastambo','departamental'],['lajastambo','nueva'],['azari','nueva']];
+const SAL=[['RN6: Sucre-Ravelo','Ravelo / Oruro (RN6)'],['RN5: Sucre-Puente Sacramento','Puente Sacramento (RN5)'],['RN5: Sucre-Puente Mendez','Puente Méndez (RN5)'],['Doble Vía Sucre-Yamparáez','Yamparáez (F6)']];
+const km=v=>v.toFixed(1).replace('.',',')+' km';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let D=null,LD={};
+const pd=ls=>ls.map(l=>{let s='M'+l[0]+' '+l[1];for(let i=2;i<l.length;i+=2)s+='L'+l[i]+' '+l[i+1];return s}).join('');
+function tablas(){
+  $('#tabla').innerHTML=FILAS.map(([o,t,hl])=>{const r=D.rutas[o+'->'+t];return `<tr${hl?' class="hl"':''}><td>${esc(NOMBRES[o])} → ${esc(NOMBRES[t])}</td><td class="n">${km(r.via_km)}</td><td class="n">${km(r.recta_km)}</td></tr>`}).join('');
+  const b=[['Departamental','departamental','var(--ink)'],['Interprovincial','interprovincial','var(--blue)'],['Nueva','nueva','var(--brick)']];
+  const mx=Math.max(...b.map(x=>D.proxy[x[1]]['3000']));
+  $('#bars').innerHTML=b.map(([n,k,c])=>{const v=D.proxy[k]['3000'];return `<div class="bar"><span>${n}</span><div><i style="width:${(v/mx*100).toFixed(1)}%;background:${c}"></i></div><em>${String(v).replace('.',',')} %</em></div>`}).join('');
+}
+function draw(){
+  if(!D)return;
+  const W=fig.clientWidth,H=fig.clientHeight,vw=VIEW[2]-VIEW[0],vh=VIEW[3]-VIEW[1];
+  const k=Math.min(W/vw,H/vh),tx=W/2-k*(VIEW[0]+VIEW[2])/2,ty=H/2-k*(VIEW[1]+VIEW[3])/2;
+  const P=p=>[tx+k*p[0],ty+k*p[1]];
+  const rec=$('#vRec').checked,rad=$('#vRad').checked,nar=W<520;
+  const ln=(n,st,w,extra='')=>`<path d="${LD[n]}" fill="none" stroke="${st}" stroke-width="${w}" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
+  let s=`<g transform="translate(${tx} ${ty}) scale(${k})">`+
+    `<path d="${LD.aer}" fill="var(--street)" opacity=".45"/>`+
+    ln('que','var(--water)',.8)+ln('rio','var(--water)',1.8)+ln('loc','var(--street)',nar?.45:.6)+ln('ter','var(--street)',1.1)+ln('sec','var(--major)',1.1)+ln('pri','var(--major)',1.5)+ln('tru','var(--major)',2.4);
+  if(rec){
+    const c=D.caminos,cp=(id,col,w,da)=>`<path d="${pd([c[id]])}" fill="none" stroke="${col}" stroke-width="${w}" vector-effect="non-scaling-stroke" stroke-dasharray="${da}" stroke-linecap="round"/>`;
+    s+=cp('plaza-departamental','var(--ink)',2,'1 5')+cp('plaza-nueva','var(--ink)',2,'1 5')+cp('departamental-interprovincial','var(--blue)',3,'')+cp('departamental-nueva','var(--brick)',3.2,'8 5');
+  }
+  s+='</g>';
+  const pt=D.pts;
+  if(rad)for(const [id,col] of [['departamental','var(--ink)'],['nueva','var(--brick)']]){const [x,y]=P(pt[id]);s+=`<circle cx="${x}" cy="${y}" r="${3000*k}" fill="${col}" fill-opacity=".07" stroke="${col}" stroke-width="1.2" stroke-dasharray="4 4"/>`}
+  for(const [id,txt] of SAL){const p=D.salidas[id];if(!p)continue;let [x,y]=P(p);x=Math.max(10,Math.min(W-10,x));y=Math.max(18,Math.min(H-10,y));const a=x<W/2?'start':'end';s+=`<text class="g" x="${x+(a==='start'?4:-4)}" y="${y}" text-anchor="${a}">→ ${esc(nar?txt.replace(/ \(.*\)/,''):txt)}</text>`}
+  const lab=(id,t,cl,dx,dy,an)=>{const [x,y]=P(pt[id]);const w=t.length*(cl==='b'?8.2:7.4);if(an==='start'&&x+dx+w>W-6){an='end';dx=-dx}else if(an==='end'&&x+dx-w<6){an='start';dx=-dx}return `<text class="${cl}" x="${x+dx}" y="${y+dy}" text-anchor="${an}">${esc(t)}</text>`};
+  for(const id of ['churuquella','sicasica']){const [x,y]=P(pt[id]);s+=`<path d="M${x-7} ${y+6}L${x} ${y-7}L${x+7} ${y+6}Z" fill="var(--major)"/>`}
+  for(const id of ['tarabuco_parada','potolo1','potolo2']){const [x,y]=P(pt[id]);s+=`<circle cx="${x}" cy="${y}" r="5" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>`}
+  {const [x,y]=P(pt.centroide);s+=`<path d="M${x-6} ${y}H${x+6}M${x} ${y-6}V${y+6}" stroke="var(--mute)" stroke-width="2"/>`}
+  {const [x,y]=P(pt.plaza);s+=`<rect x="${x-5}" y="${y-5}" width="10" height="10" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>`}
+  for(const [id,col] of [['departamental','var(--ink)'],['interprovincial','var(--blue)'],['nueva','var(--brick)']]){const [x,y]=P(pt[id]);s+=`<circle cx="${x}" cy="${y}" r="9" fill="${col}" stroke="var(--panel)" stroke-width="3"/>`}
+  s+=lab('departamental',nar?'Departamental':'Terminal departamental','b',-14,5,'end')+(nar?lab('interprovincial','Interprovincial','b',8,-14,'end'):lab('interprovincial','Terminal interprovincial','b',14,-6,'start'))+lab('nueva',nar?'Nueva':'Terminal nueva (Caza y Pesca)','b',14,5,'start')+
+     lab('plaza','Plaza 25 de Mayo','',-12,5,'end')+lab('churuquella',nar?'Churuquella':'Cerro Churuquella','g',10,5,'start')+lab('sicasica','Sica Sica','g',10,5,'start')+
+     lab('tarabuco_parada',nar?'A Tarabuco':'Parada a Tarabuco','',10,-8,'start')+lab('potolo1','Trufis a Potolo','',-10,nar?-10:14,'end')+
+     lab('lajastambo','Lajastambo','g',0,-12,'middle')+(nar?'':lab('azari','Azari','g',0,26,'middle'))+lab('aeropuerto_jza',nar?'Ex aeropuerto':'Ex aeropuerto (propuesta D-3)','g',0,22,'middle');
+  const sb=1000*k,[bx,by]=[16,H-18];
+  s+=`<path d="M${bx} ${by-5}V${by}H${bx+sb}V${by-5}" fill="none" stroke="var(--ink)" stroke-width="1.5"/><text x="${bx+sb+6}" y="${by+1}">1 km</text><text class="g" x="${W-12}" y="22" text-anchor="end">N ↑</text>`;
+  svg.innerHTML=s;
+}
+function boot(d){
+  D=d;for(const [n,ls] of Object.entries(D.layers))LD[n]=pd(ls);
+  tablas();draw();
+  const ro=new ResizeObserver(draw);ro.observe(fig);
+  $('#vRec').addEventListener('change',draw);$('#vRad').addEventListener('change',draw);
+}
+let M=null;const cf=$('#curva'),cs=cf.querySelector('svg');
+function curva(){
+  if(!M)return;const W=cf.clientWidth,H=cf.clientHeight,l=34,r=10,t=10,b=26,c=M.curva,n=c.asis.length;
+  const X=i=>l+(W-l-r)*i/(n-1),Y=v=>t+(H-t-b)*(1-v/18);
+  const ln=(a,col,w)=>`<path d="${a.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('')}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"/>`;
+  let s='';for(const v of [0,5,10,15])s+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text class="g" x="${l-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
+  for(let h=14;h<=22;h+=2)s+=`<text class="g" x="${X((h*60-c.ini))}" y="${H-6}" text-anchor="middle">${h}:00</text>`;
+  s+=`<line x1="${l}" x2="${W-r}" y1="${Y(M.andenes_dep)}" y2="${Y(M.andenes_dep)}" stroke="var(--ink)" stroke-dasharray="5 4"/><line x1="${l}" x2="${W-r}" y1="${Y(M.andenes_dep+M.puestos_espera_dep)}" y2="${Y(M.andenes_dep+M.puestos_espera_dep)}" stroke="#b07800" stroke-dasharray="2 4"/>`+ln(c.asis,'var(--brick)',1.6)+ln(c.desp,'var(--blue)',2.4);
+  const im=c.asis.indexOf(Math.max(...c.asis));s+=`<text class="b" x="${X(im)-8}" y="${Y(c.asis[im])+4}" text-anchor="end">${c.asis[im]} buses</text>`;
+  cs.innerHTML=s;
+}
+fetch('modelo_resumen.json').then(r=>r.json()).then(m=>{
+  M=m;const mx=Math.max(...m.escenarios.map(e=>e.v));
+  $('#escBars').innerHTML=m.escenarios.map(e=>`<div class="bar" style="grid-template-columns:minmax(0,13em) minmax(0,1fr) max-content"><span style="${e.opt?'font-weight:700':''}">${esc(e.n)}</span><div><i style="width:${(e.v/mx*100).toFixed(1)}%;background:${e.opt?'var(--blue)':/nueva|vía/.test(e.n)?'var(--brick)':'var(--ink)'}"></i></div><em>${Math.round(e.v/1000)}</em></div>`).join('');
+  $('#mcPct').textContent=String(m.mc_nueva).replace('.',',')+' %';
+  curva();const ro2=new ResizeObserver(curva);ro2.observe(cf);
+}).catch(()=>{});
+const emb=document.getElementById('datos');
+if(emb)boot(JSON.parse(emb.textContent));
+else fetch('mapa_datos.json').then(r=>r.json()).then(boot).catch(()=>{svg.innerHTML='<text x="20" y="40">No se pudo cargar mapa_datos.json</text>'});
+}
+</script>

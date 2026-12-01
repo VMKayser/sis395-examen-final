@@ -1,0 +1,312 @@
+<title>Gemelo digital de terminales de Sucre</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE work: herramienta técnica para defender la propuesta ante el docente
+   IDEA la consola de despacho de una terminal con su señalética vial: andenes, franjas, llamado
+   PICTURE la ocupación de andenes de 14:00 a 23:30, en vivo, con la capacidad y la cola en la calle
+   COLOUR blanco, tinta negra, planos de concreto, amarillo señal para la propuesta, rojo para la calle
+   TYPE Hanken Grotesk en todo
+   LAYOUT título y cifras arriba, gráfico ancho con controles encima; en el teléfono todo en una columna */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161615);--ink:light-dark(#111110,#f2f2ee);--mut:light-dark(#585853,#a8a8a1);--plane:light-dark(#e6e6e2,#232321);--line:light-dark(#c9c9c3,#3b3b38);--amarillo:#ffe600;--rojo:light-dark(#c8371e,#ff6d4d);--azul:light-dark(#1f4fa3,#78a6ff);--gris:light-dark(#b9b9b3,#56564f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+.plano{background:var(--plane)}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;font-weight:700}
+h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;letter-spacing:-.015em;margin:0 0 8px;font-weight:700}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:18px;color:var(--ink)}
+.mut{color:var(--mut)}
+.top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 40px;align-items:end;margin-bottom:22px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kpi{border-top:3px solid var(--ink);padding-top:8px}
+.kpi b{display:block;font-size:clamp(26px,3vw,36px);line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi span{font-size:14px;color:var(--mut)}
+.kpi.mal b{color:var(--rojo)}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0 0 12px;align-items:center}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.seg button{font:600 15px/1 "Hanken Grotesk",system-ui,sans-serif;padding:0 14px;min-height:44px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.seg button+button{border-left:2px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.etq{font-size:14px;color:var(--mut);display:block;margin-bottom:4px}
+.fig{position:relative;min-height:380px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:14px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.plano svg text{stroke:var(--plane)}
+.ley{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut);margin-top:8px}
+.ley i{display:inline-block;width:18px;height:10px;margin-right:6px;vertical-align:middle;border-radius:2px}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px 44px;margin-top:18px}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.sl label{font-weight:600;font-size:15px}
+.sl output{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.sl small{grid-column:1/-1;font-size:13px;color:var(--mut)}
+input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--ink);height:28px}
+.barras{display:grid;gap:8px}
+.fila{display:grid;grid-template-columns:minmax(9em,13em) minmax(0,1fr) max-content;gap:10px;align-items:center;font-size:15px}
+.fila .b{height:24px;background:var(--gris);border-radius:0 4px 4px 0}
+.fila.prop .b{background:var(--amarillo);outline:1.5px solid var(--ink)}
+.fila.opt .n::after{content:" · óptimo";color:var(--mut);font-weight:400}
+.fila .v{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.veredicto{margin-top:18px;padding:16px 18px;border:2px solid var(--ink);border-radius:8px;background:var(--bg)}
+.veredicto h3{margin:0 0 6px;font-size:20px;line-height:1.2}
+.veredicto.gana{border-color:var(--rojo)}
+.botones{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn{font:600 15px/1 "Hanken Grotesk",system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn.fuerte{background:var(--amarillo);color:#111}
+.mapa{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 40px;margin-top:14px}
+.mapa .fig{min-height:520px}
+select{font:16px "Hanken Grotesk",system-ui,sans-serif;min-height:44px;padding:0 10px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;max-width:420px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.estres{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px 36px;margin-top:16px}
+.esc h3{font-size:17px;margin:0 0 8px}
+.esc .fila{grid-template-columns:minmax(8em,12em) minmax(0,1fr) max-content;font-size:14px}
+.esc .fila .b{height:16px}
+.esc .fila.malo .b{background:var(--rojo)}
+footer{font-size:14px;color:var(--mut)}
+@media(max-width:860px){.top,.dos,.mapa{grid-template-columns:minmax(0,1fr)}.mapa .fig{min-height:420px}.dos>div:last-child{order:-1}}
+@media(max-width:600px){.fig{min-height:320px}.fila{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) max-content;font-size:14px}.kpi b{font-size:26px}}
+</style>
+
+<section class="band"><div class="in">
+  <div class="top">
+    <div>
+      <h1>Una terminal en tres edificios</h1>
+      <p class="lead">La departamental tiene 12 andenes oficiales y tres puestos de espera en fila al frente. En horas punta puede haber embarque excepcional al frente. El gráfico estima la espera con embarque en los andenes oficiales.</p>
+    </div>
+    <div class="kpis" id="kpis"></div>
+  </div>
+  <div class="ctrl">
+    <div><span class="etq">Despacho coordinado</span><div class="seg" id="c-desp"><button data-v="0">Apagado (hoy)</button><button data-v="1">Encendido</button></div></div>
+    <div><span class="etq">Andenes</span><div class="seg" id="c-and"><button data-v="12">Departamental: 12</button><button data-v="20">Complejo noreste: 12 + 8</button></div></div>
+    <div><span class="etq">Demanda de la noche</span><div class="seg" id="c-temp"><button data-v="1">Día normal</button><button data-v="2">Vacaciones ×2</button><button data-v="2.5">Todos Santos ×2,5</button></div></div>
+  </div>
+  <div class="fig" id="g-andenes" role="img" aria-label="Demanda de andenes, ocupación, fila frontal y desborde entre las 14:00 y las 23:30"></div>
+  <div class="ley"><span><i style="background:var(--gris)"></i>Buses que piden andén sin despacho (llegan 40 min antes)</span><span><i style="background:var(--ink)"></i>Buses en andén con el modo elegido</span><span><i style="background:#b07800"></i>Buses en la fila frontal</span><span><i style="background:var(--rojo)"></i>Buses en espera fuera de esos puestos</span></div>
+  <p class="mut" style="margin-top:10px;font-size:14px">53 salidas interdepartamentales reales listadas en línea el 29-11-2026. Cálculo determinista con intervalos de permanencia; el informe usa además simulación de eventos discretos.</p>
+</div></section>
+
+<section class="band plano"><div class="in">
+  <h2>Costo social en vivo: intente que convenga Caza y Pesca</h2>
+  <p>Cada vez que mueve un supuesto, la página prueba las 8.492 configuraciones posibles (qué servicio sale de qué terminal, con o sin despacho, con o sin vía directa al sur) y muestra la mejor. Los rangos son los del documento.</p>
+  <div class="dos">
+    <div id="sliders"></div>
+    <div>
+      <div class="barras" id="barras"></div>
+      <div class="veredicto" id="veredicto"></div>
+      <div class="botones"><button class="btn fuerte" id="b-fav">Todo a favor de Caza y Pesca</button><button class="btn" id="b-reset">Volver a la base</button></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>¿Quién gana y quién pierde en la ciudad?</h2>
+  <p>Distancia por calle desde cada zona de 400 m hasta la terminal donde sale el servicio que usa, ponderada por el tipo de pasajero.</p>
+  <div class="mapa">
+    <div><div class="fig" id="g-mapa" role="img" aria-label="Mapa de Sucre con las zonas que ganan o pierden acceso"></div>
+      <div class="ley" id="ley-mapa"></div></div>
+    <div>
+      <label class="etq" for="s-alt">Alternativa</label>
+      <select id="s-alt"></select>
+      <div class="scroll" style="margin-top:14px"><table id="t-mapa"></table></div>
+      <p class="mut" style="margin-top:12px;font-size:14px">Población aproximada con los metros de calle de cada zona: no hay población por distrito del Censo 2024. Datos de © colaboradores de OpenStreetMap (ODbL).</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band plano"><div class="in">
+  <h2>Escenarios de estrés</h2>
+  <p>Bus-minutos esperando en la calle por día, promedio de 300 réplicas de la simulación de eventos discretos. Las barras usan escala logarítmica.</p>
+  <div class="estres" id="estres"></div>
+</div></section>
+
+<footer class="band"><div class="in">
+  <p>Examen final SIS-395 Reingeniería de Sistemas, USFX. Modelos del documento, sección 6.4 y anexos B a D. Supuestos marcados como tales en el documento; 32 de 42 parámetros son supuestos con rango.</p>
+</div></footer>
+
+<script>
+{
+const D = __DATOS__;
+__MODELO__
+const $ = s => document.querySelector(s);
+const fmt = (x, d = 0) => x.toLocaleString("es-BO", { maximumFractionDigits: d, minimumFractionDigits: d });
+const hhmm = m => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+/* ---------------- andenes ---------------- */
+const st = { desp: 0, and: 12, temp: 1 };
+const SAL = D.salidas_txt.map(([d, h, g]) => ({ t: +h.slice(0, 2) * 60 + +h.slice(3), g }));
+function salidas(k) {
+  const out = [];
+  SAL.forEach((s, i) => {
+    out.push(s);
+    if (s.t >= 960) { const extra = k - 1; let n = Math.floor(extra); if (((i * 0.618) % 1) < extra - n) n++; for (let j = 0; j < n; j++) out.push(s); }
+  });
+  return out;
+}
+const T0 = 840, T1 = 1410;
+function curva(ts, perm) { const c = new Array(T1 - T0).fill(0); ts.forEach(t => { for (let x = Math.max(T0, t - perm); x < Math.min(T1, t); x++) c[x - T0]++; }); return c; }
+function calcular() {
+  const s = salidas(st.temp);
+  const dep = D.P.andenes_dep[0], puestos = D.puestos_espera_dep;
+  const grupos = st.and === dep ? [[s.map(x => x.t), dep, puestos]] :
+    [[s.filter(x => x.g !== "ID-Norte").map(x => x.t), dep, puestos], [s.filter(x => x.g === "ID-Norte").map(x => x.t), 8, 0]];
+  const sinDesp = new Array(T1 - T0).fill(0), modo = new Array(T1 - T0).fill(0), fila = new Array(T1 - T0).fill(0), fueraFila = new Array(T1 - T0).fill(0);
+  let corridas = 0, maxCorr = 0, fuera = 0;
+  for (const [ts, cap, puestos] of grupos) {
+    const d0 = curva(ts, 40);
+    let m;
+    if (st.desp) {
+      const r = turnos(ts, cap);
+      r.forEach(x => { if (x.c) corridas++; maxCorr = Math.max(maxCorr, Math.abs(x.c)); if (!x.ok) fuera++; });
+      m = curva(r.map(x => x.t + x.c), 25);
+    } else m = d0;
+    d0.forEach((v, i) => sinDesp[i] += v);
+    m.forEach((v, i) => {
+      const q = Math.max(0, v - cap);
+      modo[i] += Math.min(v, cap);
+      fila[i] += Math.min(q, puestos);
+      fueraFila[i] += Math.max(0, q - puestos);
+    });
+  }
+  return { n: s.length, sinDesp, modo, fila, fueraFila, corridas, maxCorr, fuera, cap: st.and };
+}
+function dibujarAndenes() {
+  const r = calcular(), el = $("#g-andenes"), W = el.clientWidth, H = el.clientHeight;
+  const m = { l: 44, r: 18, t: 22, b: 34 }, w = W - m.l - m.r, h = H - m.t - m.b;
+  const ymax = Math.max(r.cap + 4, ...r.sinDesp, ...r.modo) * 1.08;
+  const X = i => m.l + i / (T1 - T0) * w, Y = v => m.t + h - v / ymax * h;
+  const area = (arr, base) => `M${X(0)},${Y(0)} ` + arr.map((v, i) => `L${X(i)},${Y(v)} L${X(i + 1)},${Y(v)}`).join(" ") + ` L${X(arr.length)},${Y(0)} Z`;
+  const lineaV = arr => arr.map((v, i) => `${i ? "L" : "M"}${X(i)},${Y(v)} L${X(i + 1)},${Y(v)}`).join(" ");
+  let ejes = "";
+  for (let hh = 14; hh <= 23; hh++) { const i = hh * 60 - T0; if (W < 520 && hh % 2) continue; ejes += `<line x1="${X(i)}" x2="${X(i)}" y1="${m.t}" y2="${m.t + h}" stroke="var(--line)"/><text x="${X(i)}" y="${H - 10}" text-anchor="middle">${hh}:00</text>`; }
+  for (let v = 0; v <= ymax; v += ymax > 30 ? 10 : 5) ejes += `<text x="${m.l - 8}" y="${Y(v) + 5}" text-anchor="end">${v}</text>`;
+  const pico = r.sinDesp.indexOf(Math.max(...r.sinDesp));
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${ejes}
+    <path d="${area(r.sinDesp)}" fill="var(--gris)" opacity="${st.desp ? .45 : .9}"/>
+    <path d="${lineaV(r.modo)}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>
+    <path d="${lineaV(r.fila)}" fill="none" stroke="#b07800" stroke-width="2.5"/>
+    <path d="${lineaV(r.fueraFila)}" fill="none" stroke="var(--rojo)" stroke-width="2.5"/>
+    <line x1="${m.l}" x2="${m.l + w}" y1="${Y(r.cap)}" y2="${Y(r.cap)}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="7 5"/>
+    <text x="${m.l + 6}" y="${Y(r.cap) - 8}">${r.cap} andenes</text>
+    <line x1="${X(pico)}" x2="${X(pico)}" y1="${Y(r.sinDesp[pico])}" y2="${Y(r.sinDesp[pico]) - 14}" stroke="var(--ink)"/>
+    <text x="${Math.min(X(pico), W - 230)}" y="${Math.max(16, Y(r.sinDesp[pico]) - 20)}">${r.sinDesp[pico]} buses piden andén a las ${hhmm(T0 + pico)}</text></svg>`;
+  const busMin = r.fila.reduce((a, b) => a + b, 0), fuera = r.fueraFila.reduce((a, b) => a + b, 0);
+  $("#kpis").innerHTML = [
+    [fmt(busMin), "bus-minutos en la fila frontal", false],
+    [fmt(fuera), "bus-minutos fuera de la fila frontal", fuera > 0],
+    [st.desp ? `${r.corridas} de ${r.n}` : "—", st.desp ? `salidas corridas (máx. ${r.maxCorr} min)` : "salidas corridas: sin despacho no hay turnos", false],
+    [fmt(Math.max(...r.sinDesp)), `andenes pedidos en la punta (hay ${r.cap})`, Math.max(...r.sinDesp) > r.cap]
+  ].map(([v, t, mal]) => `<div class="kpi${mal ? " mal" : ""}"><b>${v}</b><span>${t}</span></div>`).join("");
+}
+function seg(id, clave) {
+  const c = $(id);
+  const pintar = () => c.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.v === st[clave])));
+  c.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; st[clave] = +b.dataset.v; pintar(); dibujarAndenes(); });
+  pintar();
+}
+seg("#c-desp", "desp"); seg("#c-and", "and"); seg("#c-temp", "temp");
+const roA = new ResizeObserver(dibujarAndenes); roA.observe($("#g-andenes"));
+
+/* ---------------- costo social ---------------- */
+const base = {}; for (const [k, v] of Object.entries(D.P)) base[k] = v[0];
+const p = { ...base };
+const SL = [
+  ["factor_salidas_id", "Salidas reales sobre las 53 listadas", 1, 1.6, .05, x => "×" + fmt(x, 2), 1.6],
+  ["vot", "Valor del tiempo del pasajero", 9.4, 28.1, .05, x => "Bs " + fmt(x, 1) + "/h", 9.4],
+  ["externalidad", "Costo urbano de cada bus-km", 2, 15, .5, x => "Bs " + fmt(x, 1), 15],
+  ["capex_accesos", "Accesos de Caza y Pesca", 30e6, 56e6, 1e6, x => "Bs " + fmt(x / 1e6) + " M", 30e6],
+  ["opex_nue", "Operación de Caza y Pesca", 3000, 12000, 250, x => "Bs " + fmt(x) + "/día", 3000],
+  ["ocup_id", "Ocupación interdepartamental", .4, .85, .01, x => fmt(x * 100) + " %", .85],
+  ["andenes_int", "Andenes de la interprovincial", 5, 12, 1, x => fmt(x), 5],
+  ["perm_id", "Minutos del bus en el andén", 25, 60, 1, x => fmt(x) + " min", 60],
+  ["tasa", "Tasa social de descuento", .04, .10, .005, x => fmt(x * 100, 1) + " %", .04],
+];
+$("#sliders").innerHTML = SL.map(([k, t, lo, hi, paso]) => `<div class="sl"><label for="r-${k}">${esc(t)}</label><output id="o-${k}"></output>
+  <input type="range" id="r-${k}" min="${lo}" max="${hi}" step="${paso}" value="${base[k]}"><small>${esc(D.P[k][4])}: ${esc(D.P[k][5])}</small></div>`).join("");
+const TXT = { DEP: "departamental", INT: "interprovincial", NUE: "Caza y Pesca" };
+function describir(a) {
+  const nom = ["Sur", "La Paz", "Norte"], porT = { 0: [], 1: [], 2: [] };
+  a.slice(0, 3).forEach((t, i) => porT[t].push(nom[i]));
+  return [0, 1, 2].filter(t => porT[t].length).map(t => `interdepartamental ${porT[t].join(", ")} → ${TXT[TERM[t]]}`).join("; ");
+}
+function costo() {
+  SL.forEach(([k, , , , , f]) => { p[k] = +$("#r-" + k).value; $("#o-" + k).textContent = f(p[k]); });
+  const r = optimizar(D, p);
+  const items = Object.entries(r.esc), mx = Math.max(...items.map(([, v]) => v.total));
+  const optEsD = ESC["D Propuesta"][0].every((terminal, i) => terminal === TERM[r.mejor.asig[i]]) && r.mejor.desp === 1 && !r.mejor.via;
+  $("#barras").innerHTML = items.map(([k, v]) => `<div class="fila${k.startsWith("D ") ? " prop" : ""}${k.startsWith("D ") && optEsD ? " opt" : ""}"><span class="n">${esc(k)}</span><div class="b" style="width:${(v.total / mx * 100).toFixed(1)}%"></div><span class="v">Bs ${fmt(v.total)}/día</span></div>`).join("");
+  const gap = r.mejorNue.total - r.mejor.total, usa = r.mejor.asig.includes(2);
+  const ve = $("#veredicto");
+  ve.classList.toggle("gana", usa);
+  ve.innerHTML = usa
+    ? `<h3>Lo logró: ahora conviene usar Caza y Pesca</h3><p>Óptimo: ${esc(describir(r.mejor.asig))}${r.mejor.via ? ", con vía directa al sur" : ""}. Cuesta Bs ${fmt(r.mejor.total)} por día, ${fmt(r.esc["D Propuesta"].total - r.mejor.total)} menos que la propuesta.</p><p class="mut">El resultado corresponde a los parámetros elegidos arriba. La hoja de ruta usa la saturación medida para decidir si amplía el uso de la reserva.</p>`
+    : `<h3>Caza y Pesca todavía no conviene</h3><p>Óptimo: ${esc(describir(r.mejor.asig))}${r.mejor.desp ? ", con despacho coordinado" : ""}. A la mejor configuración que usa Caza y Pesca le faltan <b>Bs ${fmt(gap)} por día</b>.</p><p class="mut">Ningún supuesto solo, llevado a su extremo, alcanza. Pruebe a moverlos juntos.</p>`;
+}
+$("#sliders").addEventListener("input", costo);
+$("#b-reset").addEventListener("click", () => { SL.forEach(([k]) => $("#r-" + k).value = base[k]); costo(); });
+$("#b-fav").addEventListener("click", () => { SL.forEach(([k, , , , , , fav]) => $("#r-" + k).value = fav); costo(); });
+costo();
+
+/* ---------------- mapa ---------------- */
+const ALT = {
+  "Hoy (y propuesta D: no cambia el acceso)": ["DEP", "DEP", "DEP", "INT", "INT", "INT", "INT"],
+  "B1 Interdepartamental a Caza y Pesca": ["NUE", "NUE", "NUE", "INT", "INT", "INT", "INT"],
+  "B2 Interprovincial a Caza y Pesca": ["DEP", "DEP", "DEP", "NUE", "NUE", "NUE", "NUE"],
+  "C1 Corredores sur y este a Caza y Pesca": ["NUE", "NUE", "DEP", "NUE", "NUE", "INT", "INT"],
+  "Variante D-3 (terminal nueva en el noroeste)": ["D3", "D3", "D3", "INT", "INT", "INT", "INT"],
+};
+const PAX = [33, 7, 13].map(s => 2 * s * 40 * .6).concat([.55, .2, .15, .1].map(r => 2 * 48 * r * 40 * .3));
+const PT = PAX.reduce((a, b) => a + b, 0), Wz = D.dist.w, WT = Wz.reduce((a, b) => a + b, 0);
+const acceso = a => Wz.map((_, z) => a.reduce((s, t, g) => s + PAX[g] / PT * D.dist.pax[t][z], 0));
+const ACC0 = acceso(ALT[Object.keys(ALT)[0]]);
+$("#s-alt").innerHTML = Object.keys(ALT).map(k => `<option>${esc(k)}</option>`).join("");
+$("#s-alt").value = Object.keys(ALT)[1];
+function colorDelta(d) {
+  if (Math.abs(d) < .25) return "var(--line)";
+  const t = Math.min(1, Math.abs(d) / 6);
+  return d > 0 ? `color-mix(in srgb, var(--rojo) ${25 + t * 75}%, var(--bg))` : `color-mix(in srgb, var(--azul) ${25 + t * 75}%, var(--bg))`;
+}
+function dibujarMapa() {
+  const el = $("#g-mapa"), W = el.clientWidth, H = el.clientHeight, k = $("#s-alt").value, a = ALT[k];
+  const acc = acceso(a), dl = acc.map((v, i) => v - ACC0[i]);
+  const x0 = -6400, x1 = 6300, y0 = -5900, y1 = 6300, s = Math.min(W / (x1 - x0), H / (y1 - y0));
+  const ox = (W - (x1 - x0) * s) / 2, oy = (H - (y1 - y0) * s) / 2;
+  const X = x => ox + (x - x0) * s, Y = y => oy + (y - y0) * s;
+  const capa = (c, col, sw) => D.mapa.capas[c].map(l => `<polyline points="${l.map((v, i) => i % 2 ? Y(v).toFixed(1) : X(v).toFixed(1)).join(" ")}" fill="none" stroke="${col}" stroke-width="${sw}"/>`).join("");
+  const lado = 400 * s;
+  const zonas = D.dist.xy.map(([x, y], i) => `<rect x="${(X(x) - lado / 2).toFixed(1)}" y="${(Y(y) - lado / 2).toFixed(1)}" width="${(lado * .92).toFixed(1)}" height="${(lado * .92).toFixed(1)}" fill="${k.startsWith("Hoy") ? `color-mix(in srgb, var(--ink) ${Math.min(85, acc[i] / 12 * 85)}%, var(--bg))` : colorDelta(dl[i])}" opacity=".9"/>`).join("");
+  const P = D.mapa.pts, term = [["departamental", "Departamental"], ["interprovincial", "Interprovincial"], ["nueva", "Caza y Pesca"]];
+  const pts = term.map(([c, n], i) => `<rect x="${X(P[c][0]) - 7}" y="${Y(P[c][1]) - 7}" width="14" height="14" fill="${c === "nueva" ? "var(--rojo)" : "var(--ink)"}" stroke="var(--bg)" stroke-width="2"/><text x="${X(P[c][0]) + 11}" y="${Y(P[c][1]) + (i === 1 ? -6 : 14)}">${n}</text>`).join("");
+  const [ax, ay] = P.aeropuerto_jza;
+  const d3 = k.startsWith("Variante") ? `<circle cx="${X(ax)}" cy="${Y(ay)}" r="8" fill="var(--azul)" stroke="var(--bg)" stroke-width="2"/><text x="${X(ax) + 11}" y="${Y(ay) + 5}">D-3</text>` : "";
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${capa("rio", "color-mix(in srgb, var(--azul) 35%, var(--bg))", 1)}${capa("sec", "var(--line)", .8)}${capa("pri", "var(--gris)", 1.1)}${zonas}${capa("tru", "var(--mut)", 1.6)}${pts}${d3}</svg>`;
+  const w = v => v.reduce((a, b, i) => a + b * Wz[i], 0) / WT;
+  const pct = f => fmt(100 * Wz.reduce((a, b, i) => a + (f(i) ? b : 0), 0) / WT, 1) + " %";
+  $("#t-mapa").innerHTML = `<tr><th>Indicador</th><th class="n">Valor</th></tr>
+    <tr><td>Acceso medio a su terminal</td><td class="n">${fmt(w(acc), 2)} km</td></tr>
+    <tr><td>Cambio frente a hoy</td><td class="n">${w(dl) >= 0 ? "+" : ""}${fmt(w(dl), 2)} km</td></tr>
+    <tr><td>Población que queda más de 1 km más lejos</td><td class="n">${pct(i => dl[i] > 1)}</td></tr>
+    <tr><td>Población que queda más de 1 km más cerca</td><td class="n">${pct(i => dl[i] < -1)}</td></tr>
+    <tr><td>Población a menos de 3 km de su terminal</td><td class="n">${pct(i => acc[i] < 3)}</td></tr>`;
+  $("#ley-mapa").innerHTML = k.startsWith("Hoy") ? `<span><i style="background:color-mix(in srgb, var(--ink) 20%, var(--bg))"></i>cerca</span><span><i style="background:color-mix(in srgb, var(--ink) 80%, var(--bg))"></i>lejos (12 km o más)</span>`
+    : `<span><i style="background:var(--azul)"></i>queda más cerca</span><span><i style="background:var(--line)"></i>sin cambio</span><span><i style="background:var(--rojo)"></i>queda más lejos (hasta 6 km o más)</span>`;
+}
+$("#s-alt").addEventListener("change", dibujarMapa);
+const roM = new ResizeObserver(dibujarMapa); roM.observe($("#g-mapa"));
+
+/* ---------------- estrés ---------------- */
+$("#estres").innerHTML = D.estres.map(e => {
+  const filas = Object.entries(e.configuraciones);
+  const L = v => Math.log10(1 + v) / Math.log10(1 + 3500) * 100;
+  return `<div class="esc"><h3>${esc(e.escenario)}</h3><div class="barras">${filas.map(([k, v]) => `<div class="fila${/Propuesta/.test(k) ? " prop" : (v.bus_min_en_calle > 100 ? " malo" : "")}"><span class="n">${esc(k.replace(" (complejo noreste + despacho)", "").replace("(despacho, 12 andenes)", "despacho, 12 andenes"))}</span><div class="b" style="width:${Math.max(.6, L(v.bus_min_en_calle)).toFixed(1)}%"></div><span class="v">${fmt(v.bus_min_en_calle)}</span></div>`).join("")}</div></div>`;
+}).join("");
+}
+</script>

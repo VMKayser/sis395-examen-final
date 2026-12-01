@@ -1,0 +1,464 @@
+{
+ "criterios": [
+  "Accesibilidad",
+  "Eficiencia operativa",
+  "Impacto urbano",
+  "Equidad territorial",
+  "Viabilidad económica",
+  "Viabilidad institucional",
+  "Resiliencia",
+  "Sostenibilidad"
+ ],
+ "pesos": [
+  0.222,
+  0.125,
+  0.07,
+  0.222,
+  0.125,
+  0.125,
+  0.07,
+  0.043
+ ],
+ "lambda_max": 8.049,
+ "IC": 0.007,
+ "RC": 0.005,
+ "matriz": [
+  [
+   1.0,
+   2.0,
+   3.0,
+   1.0,
+   2.0,
+   2.0,
+   3.0,
+   4.0
+  ],
+  [
+   0.5,
+   1.0,
+   2.0,
+   0.5,
+   1.0,
+   1.0,
+   2.0,
+   3.0
+  ],
+  [
+   0.333,
+   0.5,
+   1.0,
+   0.333,
+   0.5,
+   0.5,
+   1.0,
+   2.0
+  ],
+  [
+   1.0,
+   2.0,
+   3.0,
+   1.0,
+   2.0,
+   2.0,
+   3.0,
+   4.0
+  ],
+  [
+   0.5,
+   1.0,
+   2.0,
+   0.5,
+   1.0,
+   1.0,
+   2.0,
+   3.0
+  ],
+  [
+   0.5,
+   1.0,
+   2.0,
+   0.5,
+   1.0,
+   1.0,
+   2.0,
+   3.0
+  ],
+  [
+   0.333,
+   0.5,
+   1.0,
+   0.333,
+   0.5,
+   0.5,
+   1.0,
+   2.0
+  ],
+  [
+   0.25,
+   0.333,
+   0.5,
+   0.25,
+   0.333,
+   0.333,
+   0.5,
+   1.0
+  ]
+ ],
+ "alternativas": {
+  "A": "A Continuidad optimizada",
+  "B1": "B1 Interdepartamental a Caza y Pesca",
+  "B2": "B2 Interprovincial a Caza y Pesca",
+  "C1": "C1 Red por corredores",
+  "C2": "C2 Red por corredores + vía directa",
+  "D": "D Propuesta: una terminal en tres edificios"
+ },
+ "metricas": {
+  "A": {
+   "acceso_Bs_dia": 58924,
+   "operacion_Bs_dia": 19997,
+   "externalidad_Bs_dia": 11140,
+   "calle_normal": 0.4,
+   "cola_normal": 0.3,
+   "pierde_1km_pct": 0.0,
+   "p95_km": 10.87,
+   "van10": 17163247,
+   "institucional": 8,
+   "calle_pico": 803.6,
+   "calle_caida": 6.9,
+   "co2_kg_dia": 1990
+  },
+  "B1": {
+   "acceso_Bs_dia": 71202,
+   "operacion_Bs_dia": 21270,
+   "externalidad_Bs_dia": 11849,
+   "calle_normal": 0.4,
+   "cola_normal": 0.3,
+   "pierde_1km_pct": 81.5,
+   "p95_km": 13.06,
+   "van10": 76335395,
+   "institucional": 3,
+   "calle_pico": 803.6,
+   "calle_caida": 6.9,
+   "co2_kg_dia": 2117
+  },
+  "B2": {
+   "acceso_Bs_dia": 64025,
+   "operacion_Bs_dia": 19848,
+   "externalidad_Bs_dia": 11058,
+   "calle_normal": 0.4,
+   "cola_normal": 0.3,
+   "pierde_1km_pct": 44.5,
+   "p95_km": 11.69,
+   "van10": 81708259,
+   "institucional": 3,
+   "calle_pico": 803.6,
+   "calle_caida": 0.4,
+   "co2_kg_dia": 1976
+  },
+  "C1": {
+   "acceso_Bs_dia": 72016,
+   "operacion_Bs_dia": 18213,
+   "externalidad_Bs_dia": 10147,
+   "calle_normal": 0.0,
+   "cola_normal": 0.0,
+   "pierde_1km_pct": 81.5,
+   "p95_km": 13.17,
+   "van10": 84394690,
+   "institucional": 2,
+   "calle_pico": 60.4,
+   "calle_caida": 0.4,
+   "co2_kg_dia": 1813
+  },
+  "C2": {
+   "acceso_Bs_dia": 72016,
+   "operacion_Bs_dia": 12746,
+   "externalidad_Bs_dia": 7101,
+   "calle_normal": 0.0,
+   "cola_normal": 0.0,
+   "pierde_1km_pct": 81.5,
+   "p95_km": 13.17,
+   "van10": 199394690,
+   "institucional": 1,
+   "calle_pico": 60.4,
+   "calle_caida": 0.4,
+   "co2_kg_dia": 1269
+  },
+  "D": {
+   "acceso_Bs_dia": 58782,
+   "operacion_Bs_dia": 19576,
+   "externalidad_Bs_dia": 10906,
+   "calle_normal": 0.0,
+   "cola_normal": 0.0,
+   "pierde_1km_pct": 0.0,
+   "p95_km": 10.84,
+   "van10": 23143284,
+   "institucional": 6,
+   "calle_pico": 2.9,
+   "calle_caida": 0.0,
+   "co2_kg_dia": 1949
+  }
+ },
+ "simulacion": {
+  "A": {
+   "normal": {
+    "bus_min_calle": 0.4,
+    "cola_max": 0.3
+   },
+   "pico": {
+    "bus_min_calle": 803.6,
+    "cola_max": 16.9
+   },
+   "caida": {
+    "bus_min_calle": 6.9,
+    "cola_max": 2.0
+   }
+  },
+  "B1": {
+   "normal": {
+    "bus_min_calle": 0.4,
+    "cola_max": 0.3
+   },
+   "pico": {
+    "bus_min_calle": 803.6,
+    "cola_max": 16.9
+   },
+   "caida": {
+    "bus_min_calle": 6.9,
+    "cola_max": 2.0
+   }
+  },
+  "B2": {
+   "normal": {
+    "bus_min_calle": 0.4,
+    "cola_max": 0.3
+   },
+   "pico": {
+    "bus_min_calle": 803.6,
+    "cola_max": 16.9
+   },
+   "caida": {
+    "bus_min_calle": 0.4,
+    "cola_max": 0.3
+   }
+  },
+  "C1": {
+   "normal": {
+    "bus_min_calle": 0.0,
+    "cola_max": 0.0
+   },
+   "pico": {
+    "bus_min_calle": 60.4,
+    "cola_max": 6.6
+   },
+   "caida": {
+    "bus_min_calle": 0.4,
+    "cola_max": 0.3
+   }
+  },
+  "C2": {
+   "normal": {
+    "bus_min_calle": 0.0,
+    "cola_max": 0.0
+   },
+   "pico": {
+    "bus_min_calle": 60.4,
+    "cola_max": 6.6
+   },
+   "caida": {
+    "bus_min_calle": 0.4,
+    "cola_max": 0.3
+   }
+  },
+  "D": {
+   "normal": {
+    "bus_min_calle": 0.0,
+    "cola_max": 0.0
+   },
+   "pico": {
+    "bus_min_calle": 2.9,
+    "cola_max": 1.5
+   },
+   "caida": {
+    "bus_min_calle": 0.0,
+    "cola_max": 0.0
+   }
+  }
+ },
+ "institucional_justificacion": {
+  "A": "Solo pide un convenio de datos y despacho; nadie se muda.",
+  "B1": "Choca con el conflicto Gobernación-Alcaldía por los accesos, el reclamo del terreno y la resistencia de las empresas a mudarse.",
+  "B2": "La Federación de Choferes es dueña del terreno de la interprovincial y tendría que dejarlo; mismos conflictos de los accesos.",
+  "C1": "Suma los conflictos de B1 y B2 y parte a las empresas por corredor.",
+  "C2": "Además necesita Bs 100 M para la vía, sin financiador identificado.",
+  "D": "Pide un convenio intergubernativo y andenes compartidos con la Federación; la Gobernación debe aceptar un rol de reserva para su obra."
+ },
+ "puntajes": {
+  "Accesibilidad": {
+   "A": 9.9,
+   "B1": 1.55,
+   "B2": 6.43,
+   "C1": 1.0,
+   "C2": 1.0,
+   "D": 10.0
+  },
+  "Eficiencia operativa": {
+   "A": 1.67,
+   "B1": 1.0,
+   "B2": 1.75,
+   "C1": 7.11,
+   "C2": 10.0,
+   "D": 6.39
+  },
+  "Impacto urbano": {
+   "A": 1.67,
+   "B1": 1.0,
+   "B2": 1.75,
+   "C1": 7.11,
+   "C2": 10.0,
+   "D": 6.39
+  },
+  "Equidad territorial": {
+   "A": 9.94,
+   "B1": 1.21,
+   "B2": 5.9,
+   "C1": 1.0,
+   "C2": 1.0,
+   "D": 10.0
+  },
+  "Viabilidad económica": {
+   "A": 10.0,
+   "B1": 7.08,
+   "B2": 6.81,
+   "C1": 6.68,
+   "C2": 1.0,
+   "D": 9.7
+  },
+  "Viabilidad institucional": {
+   "A": 8.0,
+   "B1": 3.0,
+   "B2": 3.0,
+   "C1": 2.0,
+   "C2": 1.0,
+   "D": 6.0
+  },
+  "Resiliencia": {
+   "A": 1.0,
+   "B1": 1.0,
+   "B2": 5.24,
+   "C1": 9.42,
+   "C2": 9.42,
+   "D": 10.0
+  },
+  "Sostenibilidad": {
+   "A": 2.35,
+   "B1": 1.0,
+   "B2": 2.5,
+   "C1": 4.23,
+   "C2": 10.0,
+   "D": 2.78
+  }
+ },
+ "total": {
+  "A": 7.14,
+  "B1": 2.18,
+  "B2": 4.77,
+  "C1": 3.75,
+  "C2": 3.73,
+  "D": 8.45
+ },
+ "ranking": [
+  "D",
+  "A",
+  "B2",
+  "C1",
+  "C2",
+  "B1"
+ ],
+ "sensibilidad": {
+  "pesos_cercanos_al_equipo": {
+   "A": 0.0,
+   "B1": 0.0,
+   "B2": 0.0,
+   "C1": 0.0,
+   "C2": 0.0,
+   "D": 100.0
+  },
+  "pesos_totalmente_al_azar": {
+   "A": 1.6,
+   "B1": 0.0,
+   "B2": 0.0,
+   "C1": 0.0,
+   "C2": 14.5,
+   "D": 83.9
+  }
+ },
+ "barrido_pesos": {
+  "Accesibilidad": [
+   [
+    0.0,
+    "D"
+   ]
+  ],
+  "Eficiencia operativa": [
+   [
+    0.0,
+    "D"
+   ],
+   [
+    0.63,
+    "C2"
+   ]
+  ],
+  "Impacto urbano": [
+   [
+    0.0,
+    "D"
+   ],
+   [
+    0.6,
+    "C2"
+   ]
+  ],
+  "Equidad territorial": [
+   [
+    0.0,
+    "D"
+   ]
+  ],
+  "Viabilidad económica": [
+   [
+    0.0,
+    "D"
+   ]
+  ],
+  "Viabilidad institucional": [
+   [
+    0.0,
+    "D"
+   ],
+   [
+    0.48,
+    "A"
+   ]
+  ],
+  "Resiliencia": [
+   [
+    0.0,
+    "D"
+   ]
+  ],
+  "Sostenibilidad": [
+   [
+    0.0,
+    "D"
+   ],
+   [
+    0.43,
+    "C2"
+   ]
+  ]
+ },
+ "rubrica_mas_menos_2_ganadoras": [
+  "D"
+ ]
+}

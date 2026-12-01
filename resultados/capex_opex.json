@@ -1,0 +1,333 @@
+{
+ "supuestos": {
+  "tasa": 0.06,
+  "anios": 10,
+  "contingencia_capex": 0.15
+ },
+ "partidas": {
+  "estudios": {
+   "descripcion": "Trabajo de campo: conteos de salidas y andenes, encuesta origen-destino, censo de operadores",
+   "categoria": "Estudios",
+   "capex": 180000,
+   "opex_anual": 0,
+   "estado": "supuesto",
+   "fuente": "4 encuestadores x 2 meses + análisis"
+  },
+  "software": {
+   "descripcion": "Plataforma de coordinación: despacho, información y datos maestros (software libre, equipo local)",
+   "categoria": "Software",
+   "capex": 350000,
+   "opex_anual": 0,
+   "estado": "estimado",
+   "fuente": "3 personas x 10 meses x Bs 9.000 + 30 % cargas"
+  },
+  "equipos": {
+   "descripcion": "Pantallas de salidas (8), tabletas de andén (12), red, UPS",
+   "categoria": "Equipamiento",
+   "capex": 132000,
+   "opex_anual": 0,
+   "estado": "estimado",
+   "fuente": "Precios de mercado 2026"
+  },
+  "integracion": {
+   "descripcion": "Adaptadores (capa anticorrupción) para los sistemas de venta de 10 operadores",
+   "categoria": "Integración",
+   "capex": 150000,
+   "opex_anual": 0,
+   "estado": "supuesto",
+   "fuente": "Bs 15.000 por operador"
+  },
+  "capacitacion": {
+   "descripcion": "Capacitación de despachadores, ventanilleros y choferes; campaña al usuario",
+   "categoria": "Capacitación",
+   "capex": 80000,
+   "opex_anual": 0,
+   "estado": "supuesto",
+   "fuente": "Talleres + material + difusión"
+  },
+  "op_plataforma": {
+   "descripcion": "Operación de la plataforma: alojamiento, soporte, mensajería",
+   "categoria": "Operación",
+   "capex": 0,
+   "opex_anual": 146000,
+   "estado": "supuesto",
+   "fuente": "Bs 400/día (igual que el modelo de eficiencia)"
+  },
+  "orden_dep": {
+   "descripcion": "Ordenamiento de la Av. Ostria Gutiérrez: bahía de espera, señalización, control de acceso",
+   "categoria": "Infraestructura",
+   "capex": 250000,
+   "opex_anual": 0,
+   "estado": "supuesto",
+   "fuente": "Obra menor"
+  },
+  "conexion": {
+   "descripcion": "Conexión peatonal segura departamental-interprovincial (600 m): acera, iluminación, cruce, señalética",
+   "categoria": "Infraestructura",
+   "capex": 480000,
+   "opex_anual": 0,
+   "estado": "supuesto",
+   "fuente": "600 m x Bs 800/m"
+  },
+  "andenes_int": {
+   "descripcion": "Adecuación de andenes compartidos en la interprovincial: demarcación, control, área de espera",
+   "categoria": "Infraestructura",
+   "capex": 300000,
+   "opex_anual": 0,
+   "estado": "supuesto",
+   "fuente": "Obra menor"
+  },
+  "reserva_cyp": {
+   "descripcion": "Caza y Pesca en reserva activa: equipamiento básico, servicios provisionales, señalización de la ruta provisional",
+   "categoria": "Infraestructura",
+   "capex": 1700000,
+   "opex_anual": 0,
+   "estado": "estimado",
+   "fuente": "Parte del módulo de equipamiento (Bs 3,8 M) + tanques sépticos y cisterna"
+  },
+  "op_reserva": {
+   "descripcion": "Caza y Pesca en reserva: vigilancia, mantenimiento y 20 días de activación al año",
+   "categoria": "Operación",
+   "capex": 0,
+   "opex_anual": 972500,
+   "estado": "supuesto",
+   "fuente": "Bs 2.500/día + Bs 3.000 por día activada"
+  },
+  "ocio_cyp": {
+   "descripcion": "Caza y Pesca sin uso: vigilancia y deterioro",
+   "categoria": "Operación",
+   "capex": 0,
+   "opex_anual": 547500,
+   "estado": "supuesto",
+   "fuente": "Modelo de eficiencia"
+  },
+  "accesos": {
+   "descripcion": "Accesos internos de Caza y Pesca (Alcaldía)",
+   "categoria": "Infraestructura",
+   "capex": 44000000,
+   "opex_anual": 0,
+   "estado": "estimado",
+   "fuente": "Bs 33-56 M según la nota; Bs 44 M (diputada, abr-2026)"
+  },
+  "equip_cyp": {
+   "descripcion": "Módulo de equipamiento y mobiliario de Caza y Pesca",
+   "categoria": "Equipamiento",
+   "capex": 3800000,
+   "opex_anual": 0,
+   "estado": "verificado",
+   "fuente": "Gobernación, abr-2026 (sin licitar)"
+  },
+  "op_cyp": {
+   "descripcion": "Operación plena de Caza y Pesca",
+   "categoria": "Operación",
+   "capex": 0,
+   "opex_anual": 2190000,
+   "estado": "supuesto",
+   "fuente": "Modelo de eficiencia (~1,3 % de la obra al año)"
+  },
+  "via_sur": {
+   "descripcion": "Vía directa de Caza y Pesca a la RN5 sur (La Calancha)",
+   "categoria": "Infraestructura",
+   "capex": 100000000,
+   "opex_anual": 0,
+   "estado": "estimado",
+   "fuente": "Bs 100 M (diputada); Bs 140 M (alcaldesa)"
+  },
+  "op_dep": {
+   "descripcion": "Operación de la terminal departamental",
+   "categoria": "Operación",
+   "capex": 0,
+   "opex_anual": 1095000,
+   "estado": "supuesto",
+   "fuente": "Modelo de eficiencia"
+  },
+  "op_int": {
+   "descripcion": "Operación de la terminal interprovincial",
+   "categoria": "Operación",
+   "capex": 0,
+   "opex_anual": 365000,
+   "estado": "supuesto",
+   "fuente": "Modelo de eficiencia"
+  },
+  "traslado": {
+   "descripcion": "Traslado de operadores: mudanza de oficinas, difusión, señalética en toda la ciudad",
+   "categoria": "Migración",
+   "capex": 400000,
+   "opex_anual": 0,
+   "estado": "supuesto",
+   "fuente": "Campaña y logística"
+  }
+ },
+ "alternativas": {
+  "A0 Situación actual": {
+   "capex": 0,
+   "opex_anual": 2007500,
+   "van_10_anios": 14775375,
+   "partidas": [
+    "op_dep",
+    "op_int",
+    "ocio_cyp"
+   ]
+  },
+  "A Continuidad optimizada": {
+   "capex": 1313300,
+   "opex_anual": 2153500,
+   "van_10_anios": 17163247,
+   "partidas": [
+    "estudios",
+    "software",
+    "equipos",
+    "integracion",
+    "capacitacion",
+    "op_plataforma",
+    "orden_dep",
+    "op_dep",
+    "op_int",
+    "ocio_cyp"
+   ]
+  },
+  "B1 Interdepartamental a Caza y Pesca": {
+   "capex": 56455800,
+   "opex_anual": 2701000,
+   "van_10_anios": 76335395,
+   "partidas": [
+    "estudios",
+    "software",
+    "equipos",
+    "integracion",
+    "capacitacion",
+    "op_plataforma",
+    "accesos",
+    "equip_cyp",
+    "op_cyp",
+    "op_int",
+    "traslado"
+   ]
+  },
+  "B2 Interprovincial a Caza y Pesca": {
+   "capex": 56455800,
+   "opex_anual": 3431000,
+   "van_10_anios": 81708259,
+   "partidas": [
+    "estudios",
+    "software",
+    "equipos",
+    "integracion",
+    "capacitacion",
+    "op_plataforma",
+    "accesos",
+    "equip_cyp",
+    "op_cyp",
+    "op_dep",
+    "traslado"
+   ]
+  },
+  "C1 Red por corredores": {
+   "capex": 56455800,
+   "opex_anual": 3796000,
+   "van_10_anios": 84394690,
+   "partidas": [
+    "estudios",
+    "software",
+    "equipos",
+    "integracion",
+    "capacitacion",
+    "op_plataforma",
+    "accesos",
+    "equip_cyp",
+    "op_cyp",
+    "op_dep",
+    "op_int",
+    "traslado"
+   ]
+  },
+  "C2 Red por corredores + vía directa": {
+   "capex": 171455800,
+   "opex_anual": 3796000,
+   "van_10_anios": 199394690,
+   "partidas": [
+    "estudios",
+    "software",
+    "equipos",
+    "integracion",
+    "capacitacion",
+    "op_plataforma",
+    "accesos",
+    "equip_cyp",
+    "op_cyp",
+    "op_dep",
+    "op_int",
+    "traslado",
+    "via_sur"
+   ]
+  },
+  "D Propuesta: una terminal en tres edificios": {
+   "capex": 4165300,
+   "opex_anual": 2578500,
+   "van_10_anios": 23143284,
+   "partidas": [
+    "estudios",
+    "software",
+    "equipos",
+    "integracion",
+    "capacitacion",
+    "op_plataforma",
+    "orden_dep",
+    "conexion",
+    "andenes_int",
+    "reserva_cyp",
+    "op_reserva",
+    "op_dep",
+    "op_int"
+   ]
+  }
+ },
+ "fases_D": {
+  "F0 Acuerdo y datos (meses 0-3)": {
+   "inicio_mes": 0,
+   "fin_mes": 3,
+   "capex": 207000,
+   "partidas": [
+    "estudios"
+   ]
+  },
+  "F1 Piloto de despacho en la departamental (meses 3-9)": {
+   "inicio_mes": 3,
+   "fin_mes": 9,
+   "capex": 933800,
+   "partidas": [
+    "software",
+    "equipos",
+    "capacitacion",
+    "orden_dep"
+   ]
+  },
+  "F2 Complejo noreste integrado (meses 9-18)": {
+   "inicio_mes": 9,
+   "fin_mes": 18,
+   "capex": 1069500,
+   "partidas": [
+    "integracion",
+    "conexion",
+    "andenes_int"
+   ]
+  },
+  "F3 Caza y Pesca en reserva activa (meses 12-24)": {
+   "inicio_mes": 12,
+   "fin_mes": 24,
+   "capex": 1955000,
+   "partidas": [
+    "reserva_cyp"
+   ]
+  },
+  "F4 Activación plena de Caza y Pesca (solo si se cumplen los disparadores)": {
+   "inicio_mes": null,
+   "fin_mes": null,
+   "capex": 54970000,
+   "partidas": [
+    "accesos",
+    "equip_cyp"
+   ]
+  }
+ }
+}

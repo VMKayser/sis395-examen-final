@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="P21_defs" targetNamespace="http://usfx.bo/sis395/transporte-sucre" exporter="generar_procesos.py" exporterVersion="1.0">
+<bpmn:collaboration id="P21_colab">
+<bpmn:participant id="P21_pool0" name="Pasajero" processRef="P21_pool0_proc"/>
+<bpmn:participant id="P21_pool1" name="Empresa operadora" processRef="P21_pool1_proc"/>
+<bpmn:participant id="P21_pool2" name="Plataforma de coordinación" processRef="P21_pool2_proc"/>
+<bpmn:messageFlow id="P21_m0" name="pedido" sourceRef="t2" targetRef="bs"/>
+<bpmn:messageFlow id="P21_m1" name="venta por API o app ligera" sourceRef="be" targetRef="cs"/>
+<bpmn:messageFlow id="P21_m2" name="andén, hora y llamado" sourceRef="t7" targetRef="t3"/>
+</bpmn:collaboration>
+<bpmn:process id="P21_pool0_proc" name="Pasajero" isExecutable="false">
+<bpmn:startEvent id="s" name="Necesita viajar">
+<bpmn:outgoing>P21_f0</bpmn:outgoing>
+</bpmn:startEvent>
+<bpmn:userTask id="t1" name="Consultar el horario único (web, WhatsApp, mapas)">
+<bpmn:incoming>P21_f0</bpmn:incoming>
+<bpmn:outgoing>P21_f1</bpmn:outgoing>
+</bpmn:userTask>
+<bpmn:sendTask id="t2" name="Elegir la salida y comprar en la empresa">
+<bpmn:incoming>P21_f1</bpmn:incoming>
+<bpmn:outgoing>P21_f2</bpmn:outgoing>
+</bpmn:sendTask>
+<bpmn:receiveTask id="t3" name="Recibir andén, hora y llamado a embarcar">
+<bpmn:incoming>P21_f2</bpmn:incoming>
+<bpmn:outgoing>P21_f3</bpmn:outgoing>
+</bpmn:receiveTask>
+<bpmn:task id="t4" name="Ir al andén indicado y embarcar">
+<bpmn:incoming>P21_f3</bpmn:incoming>
+<bpmn:outgoing>P21_f4</bpmn:outgoing>
+</bpmn:task>
+<bpmn:endEvent id="e" name="Pasajero embarcado">
+<bpmn:incoming>P21_f4</bpmn:incoming>
+</bpmn:endEvent>
+<bpmn:sequenceFlow id="P21_f0" sourceRef="s" targetRef="t1"/>
+<bpmn:sequenceFlow id="P21_f1" sourceRef="t1" targetRef="t2"/>
+<bpmn:sequenceFlow id="P21_f2" sourceRef="t2" targetRef="t3"/>
+<bpmn:sequenceFlow id="P21_f3" sourceRef="t3" targetRef="t4"/>
+<bpmn:sequenceFlow id="P21_f4" sourceRef="t4" targetRef="e"/>
+</bpmn:process>
+<bpmn:process id="P21_pool1_proc" name="Empresa operadora" isExecutable="false">
+<bpmn:startEvent id="bs" name="Pedido de pasaje">
+<bpmn:outgoing>P21_f5</bpmn:outgoing>
+<bpmn:messageEventDefinition id="bs_def"/>
+</bpmn:startEvent>
+<bpmn:task id="t5" name="Vender con su propio sistema">
+<bpmn:incoming>P21_f5</bpmn:incoming>
+<bpmn:outgoing>P21_f6</bpmn:outgoing>
+</bpmn:task>
+<bpmn:endEvent id="be" name="Venta informada">
+<bpmn:incoming>P21_f6</bpmn:incoming>
+<bpmn:messageEventDefinition id="be_def"/>
+</bpmn:endEvent>
+<bpmn:sequenceFlow id="P21_f5" sourceRef="bs" targetRef="t5"/>
+<bpmn:sequenceFlow id="P21_f6" sourceRef="t5" targetRef="be"/>
+<bpmn:textAnnotation id="P21_n0"><bpmn:text>Nadie reemplaza su sistema: un adaptador (capa anticorrupción) traduce cada venta al modelo común</bpmn:text></bpmn:textAnnotation>
+<bpmn:association id="P21_n0_a" sourceRef="t5" targetRef="P21_n0"/>
+</bpmn:process>
+<bpmn:process id="P21_pool2_proc" name="Plataforma de coordinación" isExecutable="false">
+<bpmn:startEvent id="cs" name="Venta recibida">
+<bpmn:outgoing>P21_f7</bpmn:outgoing>
+<bpmn:messageEventDefinition id="cs_def"/>
+</bpmn:startEvent>
+<bpmn:serviceTask id="t6" name="Actualizar ocupación, lista digital y andén">
+<bpmn:incoming>P21_f7</bpmn:incoming>
+<bpmn:outgoing>P21_f8</bpmn:outgoing>
+</bpmn:serviceTask>
+<bpmn:sendTask id="t7" name="Confirmar y, a su hora, llamar a embarcar">
+<bpmn:incoming>P21_f8</bpmn:incoming>
+<bpmn:outgoing>P21_f9</bpmn:outgoing>
+</bpmn:sendTask>
+<bpmn:endEvent id="ce" name="Pasajero informado">
+<bpmn:incoming>P21_f9</bpmn:incoming>
+</bpmn:endEvent>
+<bpmn:sequenceFlow id="P21_f7" sourceRef="cs" targetRef="t6"/>
+<bpmn:sequenceFlow id="P21_f8" sourceRef="t6" targetRef="t7"/>
+<bpmn:sequenceFlow id="P21_f9" sourceRef="t7" targetRef="ce"/>
+</bpmn:process>
+<bpmndi:BPMNDiagram id="P21_dia" name="21 TO-BE Venta e información integradas"><bpmndi:BPMNPlane id="P21_plane" bpmnElement="P21_colab">
+<bpmndi:BPMNShape id="P21_pool0_di" bpmnElement="P21_pool0" isHorizontal="true"><dc:Bounds x="0" y="0" width="1535" height="150"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="s_di" bpmnElement="s"><dc:Bounds x="87.0" y="57.0" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="40" y="97" width="130" height="34"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="t1_di" bpmnElement="t1"><dc:Bounds x="200.0" y="31.0" width="140" height="88"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="t2_di" bpmnElement="t2"><dc:Bounds x="365.0" y="31.0" width="140" height="88"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="t3_di" bpmnElement="t3"><dc:Bounds x="1025.0" y="31.0" width="140" height="88"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="t4_di" bpmnElement="t4"><dc:Bounds x="1190.0" y="31.0" width="140" height="88"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="e_di" bpmnElement="e"><dc:Bounds x="1407.0" y="57.0" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1360" y="97" width="130" height="34"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="P21_pool1_di" bpmnElement="P21_pool1" isHorizontal="true"><dc:Bounds x="0" y="190" width="1535" height="150"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="bs_di" bpmnElement="bs"><dc:Bounds x="417.0" y="247.0" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="370" y="287" width="130" height="34"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="t5_di" bpmnElement="t5"><dc:Bounds x="530.0" y="221.0" width="140" height="88"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="be_di" bpmnElement="be"><dc:Bounds x="747.0" y="247.0" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="700" y="287" width="130" height="34"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="P21_pool2_di" bpmnElement="P21_pool2" isHorizontal="true"><dc:Bounds x="0" y="380" width="1535" height="150"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="cs_di" bpmnElement="cs"><dc:Bounds x="747.0" y="437.0" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="700" y="477" width="130" height="34"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="t6_di" bpmnElement="t6"><dc:Bounds x="860.0" y="411.0" width="140" height="88"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="t7_di" bpmnElement="t7"><dc:Bounds x="1025.0" y="411.0" width="140" height="88"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="ce_di" bpmnElement="ce"><dc:Bounds x="1242.0" y="437.0" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1195" y="477" width="130" height="34"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNEdge id="P21_f0_di" bpmnElement="P21_f0"><di:waypoint x="123" y="75"/><di:waypoint x="200" y="75"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P21_f1_di" bpmnElement="P21_f1"><di:waypoint x="340" y="75"/><di:waypoint x="365" y="75"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P21_f2_di" bpmnElement="P21_f2"><di:waypoint x="505" y="75"/><di:waypoint x="1025" y="75"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P21_f3_di" bpmnElement="P21_f3"><di:waypoint x="1165" y="75"/><di:waypoint x="1190" y="75"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P21_f4_di" bpmnElement="P21_f4"><di:waypoint x="1330" y="75"/><di:waypoint x="1407" y="75"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P21_f5_di" bpmnElement="P21_f5"><di:waypoint x="453" y="265"/><di:waypoint x="530" y="265"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P21_f6_di" bpmnElement="P21_f6"><di:waypoint x="670" y="265"/><di:waypoint x="747" y="265"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P21_f7_di" bpmnElement="P21_f7"><di:waypoint x="783" y="455"/><di:waypoint x="860" y="455"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P21_f8_di" bpmnElement="P21_f8"><di:waypoint x="1000" y="455"/><di:waypoint x="1025" y="455"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P21_f9_di" bpmnElement="P21_f9"><di:waypoint x="1165" y="455"/><di:waypoint x="1242" y="455"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P21_m0_di" bpmnElement="P21_m0"><di:waypoint x="435" y="119"/><di:waypoint x="435" y="247"/><bpmndi:BPMNLabel><dc:Bounds x="443" y="137" width="130" height="30"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P21_m1_di" bpmnElement="P21_m1"><di:waypoint x="765" y="283"/><di:waypoint x="765" y="437"/><bpmndi:BPMNLabel><dc:Bounds x="773" y="335" width="130" height="30"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P21_m2_di" bpmnElement="P21_m2"><di:waypoint x="1095" y="411"/><di:waypoint x="1095" y="119"/><bpmndi:BPMNLabel><dc:Bounds x="1103" y="265" width="130" height="30"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNShape id="P21_n0_di" bpmnElement="P21_n0"><dc:Bounds x="832" y="224" width="225" height="82"/></bpmndi:BPMNShape>
+<bpmndi:BPMNEdge id="P21_n0_a_di" bpmnElement="P21_n0_a"><di:waypoint x="600" y="221"/><di:waypoint x="945" y="224"/></bpmndi:BPMNEdge>
+</bpmndi:BPMNPlane></bpmndi:BPMNDiagram></bpmn:definitions>

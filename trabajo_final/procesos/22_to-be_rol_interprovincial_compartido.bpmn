@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="P22_defs" targetNamespace="http://usfx.bo/sis395/transporte-sucre" exporter="generar_procesos.py" exporterVersion="1.0">
+<bpmn:collaboration id="P22_colab">
+<bpmn:participant id="P22_pool0" name="Rol compartido por destino en el complejo noreste (TO-BE)" processRef="P22_pool0_proc"/>
+</bpmn:collaboration>
+<bpmn:process id="P22_pool0_proc" name="Rol compartido por destino en el complejo noreste (TO-BE)" isExecutable="false">
+<bpmn:laneSet id="P22_pool0_ls">
+<bpmn:lane id="P22_pool0_L0" name="Unidad técnica de coordinación">
+<bpmn:flowNodeRef>s</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>t3</bpmn:flowNodeRef>
+</bpmn:lane>
+<bpmn:lane id="P22_pool0_L1" name="Plataforma de coordinación (sistema)">
+<bpmn:flowNodeRef>t1</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>t2</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>t4</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>t7</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>e</bpmn:flowNodeRef>
+</bpmn:lane>
+<bpmn:lane id="P22_pool0_L2" name="Operador en turno">
+<bpmn:flowNodeRef>ti</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>t5</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>g1</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>ti2</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>t6</bpmn:flowNodeRef>
+</bpmn:lane>
+</bpmn:laneSet>
+<bpmn:startEvent id="s" name="Cada mes">
+<bpmn:outgoing>P22_f0</bpmn:outgoing>
+<bpmn:timerEventDefinition id="s_def"/>
+</bpmn:startEvent>
+<bpmn:serviceTask id="t1" name="Consolidar la demanda por destino y hora">
+<bpmn:incoming>P22_f0</bpmn:incoming>
+<bpmn:outgoing>P22_f1</bpmn:outgoing>
+</bpmn:serviceTask>
+<bpmn:serviceTask id="t2" name="Proponer el horario consolidado (ocupación meta 50 %)">
+<bpmn:incoming>P22_f1</bpmn:incoming>
+<bpmn:outgoing>P22_f2</bpmn:outgoing>
+</bpmn:serviceTask>
+<bpmn:userTask id="t3" name="Revisar y aprobar el horario y el rol">
+<bpmn:incoming>P22_f2</bpmn:incoming>
+<bpmn:outgoing>P22_f3</bpmn:outgoing>
+</bpmn:userTask>
+<bpmn:serviceTask id="t4" name="Publicar el horario único y avisar el rol">
+<bpmn:incoming>P22_f3</bpmn:incoming>
+<bpmn:outgoing>P22_f4</bpmn:outgoing>
+</bpmn:serviceTask>
+<bpmn:intermediateCatchEvent id="ti" name="Hora de cada salida">
+<bpmn:incoming>P22_f4</bpmn:incoming>
+<bpmn:outgoing>P22_f5</bpmn:outgoing>
+<bpmn:timerEventDefinition id="ti_def"/>
+</bpmn:intermediateCatchEvent>
+<bpmn:task id="t5" name="Cargar pasajeros en el andén del destino">
+<bpmn:incoming>P22_f5</bpmn:incoming>
+<bpmn:outgoing>P22_f6</bpmn:outgoing>
+</bpmn:task>
+<bpmn:exclusiveGateway id="g1" name="¿Bus lleno antes de la hora?">
+<bpmn:incoming>P22_f6</bpmn:incoming>
+<bpmn:outgoing>P22_f9</bpmn:outgoing>
+<bpmn:outgoing>P22_f10</bpmn:outgoing>
+</bpmn:exclusiveGateway>
+<bpmn:intermediateCatchEvent id="ti2" name="Hora publicada">
+<bpmn:incoming>P22_f10</bpmn:incoming>
+<bpmn:outgoing>P22_f11</bpmn:outgoing>
+<bpmn:timerEventDefinition id="ti2_def"/>
+</bpmn:intermediateCatchEvent>
+<bpmn:task id="t6" name="Salir; el siguiente en turno pasa al andén">
+<bpmn:incoming>P22_f9</bpmn:incoming>
+<bpmn:incoming>P22_f11</bpmn:incoming>
+<bpmn:outgoing>P22_f7</bpmn:outgoing>
+</bpmn:task>
+<bpmn:serviceTask id="t7" name="Registrar salida y ocupación (alimenta el próximo plan)">
+<bpmn:incoming>P22_f7</bpmn:incoming>
+<bpmn:outgoing>P22_f8</bpmn:outgoing>
+</bpmn:serviceTask>
+<bpmn:endEvent id="e" name="Salida registrada">
+<bpmn:incoming>P22_f8</bpmn:incoming>
+</bpmn:endEvent>
+<bpmn:sequenceFlow id="P22_f0" sourceRef="s" targetRef="t1"/>
+<bpmn:sequenceFlow id="P22_f1" sourceRef="t1" targetRef="t2"/>
+<bpmn:sequenceFlow id="P22_f2" sourceRef="t2" targetRef="t3"/>
+<bpmn:sequenceFlow id="P22_f3" sourceRef="t3" targetRef="t4"/>
+<bpmn:sequenceFlow id="P22_f4" sourceRef="t4" targetRef="ti"/>
+<bpmn:sequenceFlow id="P22_f5" sourceRef="ti" targetRef="t5"/>
+<bpmn:sequenceFlow id="P22_f6" sourceRef="t5" targetRef="g1"/>
+<bpmn:sequenceFlow id="P22_f7" sourceRef="t6" targetRef="t7"/>
+<bpmn:sequenceFlow id="P22_f8" sourceRef="t7" targetRef="e"/>
+<bpmn:sequenceFlow id="P22_f9" name="Sí" sourceRef="g1" targetRef="t6"/>
+<bpmn:sequenceFlow id="P22_f10" name="No" sourceRef="g1" targetRef="ti2"/>
+<bpmn:sequenceFlow id="P22_f11" sourceRef="ti2" targetRef="t6"/>
+<bpmn:textAnnotation id="P22_n0"><bpmn:text>Con 50 % de ocupación meta: 28 salidas en vez de 48 y la espera baja de 35 a 31 min (simulación)</bpmn:text></bpmn:textAnnotation>
+<bpmn:association id="P22_n0_a" sourceRef="t4" targetRef="P22_n0"/>
+</bpmn:process>
+<bpmndi:BPMNDiagram id="P22_dia" name="22 TO-BE Rol interprovincial compartido"><bpmndi:BPMNPlane id="P22_plane" bpmnElement="P22_colab">
+<bpmndi:BPMNShape id="P22_pool0_di" bpmnElement="P22_pool0" isHorizontal="true"><dc:Bounds x="0" y="0" width="1535" height="520"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="P22_pool0_L0_di" bpmnElement="P22_pool0_L0" isHorizontal="true"><dc:Bounds x="30" y="0" width="1505" height="160"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="P22_pool0_L1_di" bpmnElement="P22_pool0_L1" isHorizontal="true"><dc:Bounds x="30" y="160" width="1505" height="150"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="P22_pool0_L2_di" bpmnElement="P22_pool0_L2" isHorizontal="true"><dc:Bounds x="30" y="310" width="1505" height="210"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="s_di" bpmnElement="s"><dc:Bounds x="87.0" y="62.0" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="40" y="102" width="130" height="34"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="t1_di" bpmnElement="t1"><dc:Bounds x="200.0" y="191.0" width="140" height="88"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="t2_di" bpmnElement="t2"><dc:Bounds x="365.0" y="191.0" width="140" height="88"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="t3_di" bpmnElement="t3"><dc:Bounds x="365.0" y="36.0" width="140" height="88"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="t4_di" bpmnElement="t4"><dc:Bounds x="530.0" y="191.0" width="140" height="88"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="ti_di" bpmnElement="ti"><dc:Bounds x="582.0" y="367.0" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="535" y="407" width="130" height="34"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="t5_di" bpmnElement="t5"><dc:Bounds x="695.0" y="341.0" width="140" height="88"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="g1_di" bpmnElement="g1"><dc:Bounds x="905.0" y="360.0" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="940" y="324" width="130" height="34"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="ti2_di" bpmnElement="ti2"><dc:Bounds x="1077.0" y="447.0" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1030" y="487" width="130" height="34"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="t6_di" bpmnElement="t6"><dc:Bounds x="1190.0" y="341.0" width="140" height="88"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="t7_di" bpmnElement="t7"><dc:Bounds x="1190.0" y="191.0" width="140" height="88"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="e_di" bpmnElement="e"><dc:Bounds x="1407.0" y="217.0" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1360" y="257" width="130" height="34"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNEdge id="P22_f0_di" bpmnElement="P22_f0"><di:waypoint x="123" y="80"/><di:waypoint x="162" y="80"/><di:waypoint x="162" y="235"/><di:waypoint x="200" y="235"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P22_f1_di" bpmnElement="P22_f1"><di:waypoint x="340" y="235"/><di:waypoint x="365" y="235"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P22_f2_di" bpmnElement="P22_f2"><di:waypoint x="435" y="191"/><di:waypoint x="435" y="124"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P22_f3_di" bpmnElement="P22_f3"><di:waypoint x="505" y="80"/><di:waypoint x="518" y="80"/><di:waypoint x="518" y="235"/><di:waypoint x="530" y="235"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P22_f4_di" bpmnElement="P22_f4"><di:waypoint x="600" y="279"/><di:waypoint x="600" y="367"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P22_f5_di" bpmnElement="P22_f5"><di:waypoint x="618" y="385"/><di:waypoint x="695" y="385"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P22_f6_di" bpmnElement="P22_f6"><di:waypoint x="835" y="385"/><di:waypoint x="905" y="385"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P22_f7_di" bpmnElement="P22_f7"><di:waypoint x="1260" y="341"/><di:waypoint x="1260" y="279"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P22_f8_di" bpmnElement="P22_f8"><di:waypoint x="1330" y="235"/><di:waypoint x="1407" y="235"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P22_f9_di" bpmnElement="P22_f9"><di:waypoint x="955" y="385"/><di:waypoint x="1190" y="385"/><bpmndi:BPMNLabel><dc:Bounds x="962" y="363" width="22" height="16"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P22_f10_di" bpmnElement="P22_f10"><di:waypoint x="930" y="410"/><di:waypoint x="930" y="465"/><di:waypoint x="1077" y="465"/><bpmndi:BPMNLabel><dc:Bounds x="938" y="415" width="22" height="16"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P22_f11_di" bpmnElement="P22_f11"><di:waypoint x="1113" y="465"/><di:waypoint x="1260" y="465"/><di:waypoint x="1260" y="429"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNShape id="P22_n0_di" bpmnElement="P22_n0"><dc:Bounds x="715" y="194" width="200" height="82"/></bpmndi:BPMNShape>
+<bpmndi:BPMNEdge id="P22_n0_a_di" bpmnElement="P22_n0_a"><di:waypoint x="600" y="191"/><di:waypoint x="815" y="194"/></bpmndi:BPMNEdge>
+</bpmndi:BPMNPlane></bpmndi:BPMNDiagram></bpmn:definitions>

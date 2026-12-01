@@ -1,0 +1,272 @@
+{
+ "meta": {
+  "reps": 300,
+  "min_extra_acceso_caza_y_pesca": 15.4,
+  "fuentes": {
+   "normal_2018": "Correo del Sur 15-07-2018: 30 a 40 buses/día; vacaciones 80 a 90",
+   "pico_2018": "Correo del Sur 05-11-2018: ~100 buses entre 18:30 y 21:00; 'segunda unidad'",
+   "andenes_nue": "supuesto: 12 (sin dato oficial)",
+   "andenes_int": "supuesto: 8"
+  }
+ },
+ "escenarios": [
+  {
+   "escenario": "E1 Día normal",
+   "configuraciones": {
+    "AS-IS": {
+     "salidas": 53.0,
+     "bus_min_fila_frontal_dep": 65.4,
+     "bus_min_fuera_fila_frontal": 9.5,
+     "bus_min_en_calle": 74.8,
+     "cola_max_calle": 4.6,
+     "cola_max_p95": 5,
+     "salidas_atrasadas_5min": 0.0,
+     "atraso_medio_min": 0.0,
+     "salidas_desde_caza_y_pesca": 0.0,
+     "pax_min_extra_acceso": 0
+    },
+    "A1 (despacho, 12 andenes)": {
+     "salidas": 53.0,
+     "bus_min_fila_frontal_dep": 0.3,
+     "bus_min_fuera_fila_frontal": 0.0,
+     "bus_min_en_calle": 0.3,
+     "cola_max_calle": 0.3,
+     "cola_max_p95": 1,
+     "salidas_atrasadas_5min": 0.0,
+     "atraso_medio_min": 0.02,
+     "salidas_desde_caza_y_pesca": 0.0,
+     "pax_min_extra_acceso": 0
+    },
+    "Propuesta (complejo noreste + despacho)": {
+     "salidas": 53.0,
+     "bus_min_fila_frontal_dep": 0.0,
+     "bus_min_fuera_fila_frontal": 0.0,
+     "bus_min_en_calle": 0.0,
+     "cola_max_calle": 0.0,
+     "cola_max_p95": 0,
+     "salidas_atrasadas_5min": 0.0,
+     "atraso_medio_min": 0.02,
+     "salidas_desde_caza_y_pesca": 0.0,
+     "pax_min_extra_acceso": 0
+    }
+   }
+  },
+  {
+   "escenario": "E2 Temporada alta (noche x2)",
+   "configuraciones": {
+    "AS-IS": {
+     "salidas": 99.0,
+     "bus_min_fila_frontal_dep": 385.0,
+     "bus_min_fuera_fila_frontal": 969.3,
+     "bus_min_en_calle": 1354.4,
+     "cola_max_calle": 21.0,
+     "cola_max_p95": 22,
+     "salidas_atrasadas_5min": 20.8,
+     "atraso_medio_min": 3.46,
+     "salidas_desde_caza_y_pesca": 0.0,
+     "pax_min_extra_acceso": 0
+    },
+    "A1 (despacho, 12 andenes)": {
+     "salidas": 99.0,
+     "bus_min_fila_frontal_dep": 107.4,
+     "bus_min_fuera_fila_frontal": 26.1,
+     "bus_min_en_calle": 133.5,
+     "cola_max_calle": 8.1,
+     "cola_max_p95": 10,
+     "salidas_atrasadas_5min": 2.7,
+     "atraso_medio_min": 0.3,
+     "salidas_desde_caza_y_pesca": 0.0,
+     "pax_min_extra_acceso": 0
+    },
+    "Propuesta (complejo noreste + despacho)": {
+     "salidas": 99.0,
+     "bus_min_fila_frontal_dep": 10.2,
+     "bus_min_fuera_fila_frontal": 0.5,
+     "bus_min_en_calle": 10.7,
+     "cola_max_calle": 3.3,
+     "cola_max_p95": 5,
+     "salidas_atrasadas_5min": 0.0,
+     "atraso_medio_min": 0.01,
+     "salidas_desde_caza_y_pesca": 0.0,
+     "pax_min_extra_acceso": 0
+    },
+    "Propuesta + reserva Caza y Pesca": {
+     "salidas": 99.0,
+     "bus_min_fila_frontal_dep": 1.4,
+     "bus_min_fuera_fila_frontal": 0.0,
+     "bus_min_en_calle": 1.4,
+     "cola_max_calle": 0.9,
+     "cola_max_p95": 2,
+     "salidas_atrasadas_5min": 0.0,
+     "atraso_medio_min": 0.02,
+     "salidas_desde_caza_y_pesca": 26.0,
+     "pax_min_extra_acceso": 9637
+    }
+   }
+  },
+  {
+   "escenario": "E3 Pico extremo, retorno de Todos Santos (noche x2,5)",
+   "configuraciones": {
+    "AS-IS": {
+     "salidas": 121.6,
+     "bus_min_fila_frontal_dep": 470.4,
+     "bus_min_fuera_fila_frontal": 2042.5,
+     "bus_min_en_calle": 2512.9,
+     "cola_max_calle": 29.5,
+     "cola_max_p95": 32,
+     "salidas_atrasadas_5min": 48.2,
+     "atraso_medio_min": 7.41,
+     "salidas_desde_caza_y_pesca": 0.0,
+     "pax_min_extra_acceso": 0
+    },
+    "A1 (despacho, 12 andenes)": {
+     "salidas": 121.9,
+     "bus_min_fila_frontal_dep": 313.2,
+     "bus_min_fuera_fila_frontal": 520.3,
+     "bus_min_en_calle": 833.5,
+     "cola_max_calle": 16.8,
+     "cola_max_p95": 20,
+     "salidas_atrasadas_5min": 34.3,
+     "atraso_medio_min": 3.63,
+     "salidas_desde_caza_y_pesca": 0.0,
+     "pax_min_extra_acceso": 0
+    },
+    "Propuesta (complejo noreste + despacho)": {
+     "salidas": 121.8,
+     "bus_min_fila_frontal_dep": 50.1,
+     "bus_min_fuera_fila_frontal": 11.5,
+     "bus_min_en_calle": 61.6,
+     "cola_max_calle": 6.4,
+     "cola_max_p95": 9,
+     "salidas_atrasadas_5min": 0.1,
+     "atraso_medio_min": 0.02,
+     "salidas_desde_caza_y_pesca": 0.0,
+     "pax_min_extra_acceso": 0
+    },
+    "Propuesta + reserva Caza y Pesca": {
+     "salidas": 121.8,
+     "bus_min_fila_frontal_dep": 2.3,
+     "bus_min_fuera_fila_frontal": 0.3,
+     "bus_min_en_calle": 2.6,
+     "cola_max_calle": 1.3,
+     "cola_max_p95": 3,
+     "salidas_atrasadas_5min": 0.0,
+     "atraso_medio_min": 0.01,
+     "salidas_desde_caza_y_pesca": 38.8,
+     "pax_min_extra_acceso": 14367
+    }
+   }
+  },
+  {
+   "escenario": "E4 Día siguiente a un bloqueo de la ruta sur",
+   "configuraciones": {
+    "AS-IS": {
+     "salidas": 91.9,
+     "bus_min_fila_frontal_dep": 347.9,
+     "bus_min_fuera_fila_frontal": 462.4,
+     "bus_min_en_calle": 810.3,
+     "cola_max_calle": 15.0,
+     "cola_max_p95": 17,
+     "salidas_atrasadas_5min": 9.9,
+     "atraso_medio_min": 1.83,
+     "salidas_desde_caza_y_pesca": 0.0,
+     "pax_min_extra_acceso": 0
+    },
+    "A1 (despacho, 12 andenes)": {
+     "salidas": 92.0,
+     "bus_min_fila_frontal_dep": 24.1,
+     "bus_min_fuera_fila_frontal": 1.3,
+     "bus_min_en_calle": 25.4,
+     "cola_max_calle": 3.9,
+     "cola_max_p95": 6,
+     "salidas_atrasadas_5min": 0.0,
+     "atraso_medio_min": 0.02,
+     "salidas_desde_caza_y_pesca": 0.0,
+     "pax_min_extra_acceso": 0
+    },
+    "Propuesta (complejo noreste + despacho)": {
+     "salidas": 92.1,
+     "bus_min_fila_frontal_dep": 3.7,
+     "bus_min_fuera_fila_frontal": 0.1,
+     "bus_min_en_calle": 3.7,
+     "cola_max_calle": 2.0,
+     "cola_max_p95": 4,
+     "salidas_atrasadas_5min": 0.0,
+     "atraso_medio_min": 0.01,
+     "salidas_desde_caza_y_pesca": 0.0,
+     "pax_min_extra_acceso": 0
+    },
+    "Propuesta + reserva Caza y Pesca": {
+     "salidas": 91.9,
+     "bus_min_fila_frontal_dep": 0.0,
+     "bus_min_fuera_fila_frontal": 0.0,
+     "bus_min_en_calle": 0.0,
+     "cola_max_calle": 0.0,
+     "cola_max_p95": 0,
+     "salidas_atrasadas_5min": 0.0,
+     "atraso_medio_min": 0.01,
+     "salidas_desde_caza_y_pesca": 33.0,
+     "pax_min_extra_acceso": 12232
+    }
+   }
+  },
+  {
+   "escenario": "E5 Terminal departamental no disponible",
+   "configuraciones": {
+    "AS-IS (sin plan: todo a la interprovincial)": {
+     "salidas": 53.0,
+     "bus_min_fila_frontal_dep": 0.0,
+     "bus_min_fuera_fila_frontal": 363.6,
+     "bus_min_en_calle": 363.6,
+     "cola_max_calle": 8.6,
+     "cola_max_p95": 9,
+     "salidas_atrasadas_5min": 4.0,
+     "atraso_medio_min": 1.39,
+     "salidas_desde_caza_y_pesca": 0.0,
+     "pax_min_extra_acceso": 0
+    },
+    "Propuesta (plan: ID-Sur a Caza y Pesca)": {
+     "salidas": 53.0,
+     "bus_min_fila_frontal_dep": 0.0,
+     "bus_min_fuera_fila_frontal": 0.0,
+     "bus_min_en_calle": 0.0,
+     "cola_max_calle": 0.0,
+     "cola_max_p95": 0,
+     "salidas_atrasadas_5min": 0.0,
+     "atraso_medio_min": 0.02,
+     "salidas_desde_caza_y_pesca": 33.0,
+     "pax_min_extra_acceso": 12232
+    }
+   }
+  },
+  {
+   "escenario": "E6 Falla del sistema de despacho",
+   "configuraciones": {
+    "A1 sin sistema (= AS-IS)": {
+     "salidas": 53.0,
+     "bus_min_fila_frontal_dep": 65.4,
+     "bus_min_fuera_fila_frontal": 9.5,
+     "bus_min_en_calle": 74.8,
+     "cola_max_calle": 4.6,
+     "cola_max_p95": 5,
+     "salidas_atrasadas_5min": 0.0,
+     "atraso_medio_min": 0.0,
+     "salidas_desde_caza_y_pesca": 0.0,
+     "pax_min_extra_acceso": 0
+    },
+    "Propuesta sin sistema (20 andenes, rol en papel)": {
+     "salidas": 53.0,
+     "bus_min_fila_frontal_dep": 6.4,
+     "bus_min_fuera_fila_frontal": 0.0,
+     "bus_min_en_calle": 6.4,
+     "cola_max_calle": 0.9,
+     "cola_max_p95": 1,
+     "salidas_atrasadas_5min": 0.0,
+     "atraso_medio_min": 0.0,
+     "salidas_desde_caza_y_pesca": 0.0,
+     "pax_min_extra_acceso": 0
+    }
+   }
+  }
+ ]
+}

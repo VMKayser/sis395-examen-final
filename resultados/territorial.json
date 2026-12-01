@@ -1,0 +1,57 @@
+{
+ "A0 Situación actual": {
+  "acceso_medio_km": 5.49,
+  "p80_km": 8.8,
+  "p95_km": 10.87,
+  "pct_a_menos_de_3km": 25.3,
+  "pct_gana_mas_de_1km": 0.0,
+  "pct_pierde_mas_de_1km": 0.0,
+  "cambio_medio_km": 0.0
+ },
+ "Propuesta (complejo noreste integrado)": {
+  "acceso_medio_km": 5.46,
+  "p80_km": 8.77,
+  "p95_km": 10.84,
+  "pct_a_menos_de_3km": 25.7,
+  "pct_gana_mas_de_1km": 0.0,
+  "pct_pierde_mas_de_1km": 0.0,
+  "cambio_medio_km": -0.02
+ },
+ "B1 Interdepartamental a Caza y Pesca": {
+  "acceso_medio_km": 7.55,
+  "p80_km": 10.61,
+  "p95_km": 13.06,
+  "pct_a_menos_de_3km": 1.4,
+  "pct_gana_mas_de_1km": 10.5,
+  "pct_pierde_mas_de_1km": 81.5,
+  "cambio_medio_km": 2.07
+ },
+ "B2 Interprovincial a Caza y Pesca": {
+  "acceso_medio_km": 6.35,
+  "p80_km": 9.38,
+  "p95_km": 11.69,
+  "pct_a_menos_de_3km": 10.9,
+  "pct_gana_mas_de_1km": 1.0,
+  "pct_pierde_mas_de_1km": 44.5,
+  "cambio_medio_km": 0.86
+ },
+ "C1 Corredores sur y este a Caza y Pesca": {
+  "acceso_medio_km": 7.69,
+  "p80_km": 10.73,
+  "p95_km": 13.17,
+  "pct_a_menos_de_3km": 1.8,
+  "pct_gana_mas_de_1km": 10.5,
+  "pct_pierde_mas_de_1km": 81.5,
+  "cambio_medio_km": 2.2
+ },
+ "Variante D-3 (terminal nueva junto al ex aeropuerto)": {
+  "acceso_medio_km": 5.35,
+  "p80_km": 6.88,
+  "p95_km": 9.33,
+  "pct_a_menos_de_3km": 10.1,
+  "pct_gana_mas_de_1km": 40.2,
+  "pct_pierde_mas_de_1km": 45.1,
+  "cambio_medio_km": -0.14
+ },
+ "_zonas_mas_cerca_de_caza_y_pesca_pct": 13.9
+}

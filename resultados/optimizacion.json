@@ -1,0 +1,1131 @@
+{
+ "parametros": {
+  "factor_salidas_id": {
+   "base": 1.0,
+   "bajo": 1.0,
+   "alto": 1.6,
+   "unidad": "x",
+   "estado": "supuesto",
+   "fuente": "Las 53 salidas listadas en línea son cota inferior (no todas las empresas venden en línea)"
+  },
+  "asientos": {
+   "base": 40,
+   "bajo": 36,
+   "alto": 46,
+   "unidad": "asientos/bus",
+   "estado": "estimado",
+   "fuente": "Buses cama/semicama 36-44; normales hasta 51 (Correo del Sur 2023)"
+  },
+  "ocup_id": {
+   "base": 0.6,
+   "bajo": 0.4,
+   "alto": 0.85,
+   "unidad": "fracción",
+   "estado": "supuesto",
+   "fuente": "Sin dato publicado; demanda baja en 2026 (Correo del Sur 21-06-2026)"
+  },
+  "salidas_ip": {
+   "base": 48,
+   "bajo": 30,
+   "alto": 80,
+   "unidad": "salidas/día",
+   "estado": "supuesto",
+   "fuente": "24 operadores en la terminal interprovincial (Correo del Sur 2019) x ~2 salidas"
+  },
+  "ocup_ip": {
+   "base": 0.3,
+   "bajo": 0.2,
+   "alto": 0.5,
+   "unidad": "fracción",
+   "estado": "estimado",
+   "fuente": "'Apenas el 30 % de la oferta' (Correo del Sur 25-08-2023)"
+  },
+  "s_ravelo": {
+   "base": 0.5,
+   "bajo": 0.0,
+   "alto": 1.0,
+   "unidad": "fracción",
+   "estado": "supuesto",
+   "fuente": "La Paz: vía Potosí (12 h) o vía Ravelo (10 h) según Tickets Bolivia"
+  },
+  "vot": {
+   "base": 18.75,
+   "bajo": 9.4,
+   "alto": 28.1,
+   "unidad": "Bs/h",
+   "estado": "verificado",
+   "fuente": "Salario mínimo Bs 3.300/mes (DS 5516, 2026) / 176 h"
+  },
+  "pasaje_micro": {
+   "base": 4.0,
+   "bajo": 4.0,
+   "alto": 4.5,
+   "unidad": "Bs",
+   "estado": "verificado",
+   "fuente": "Tarifa municipal adulto Bs 4; sindicatos cobran Bs 4,50 (Correo del Sur oct-2026)"
+  },
+  "v_micro": {
+   "base": 14,
+   "bajo": 10,
+   "alto": 18,
+   "unidad": "km/h",
+   "estado": "supuesto",
+   "fuente": "Velocidad comercial de micro en Sucre"
+  },
+  "espera_acceso": {
+   "base": 10,
+   "bajo": 6,
+   "alto": 15,
+   "unidad": "min",
+   "estado": "supuesto",
+   "fuente": "Caminata + espera del micro"
+  },
+  "desvio_micro": {
+   "base": 1.2,
+   "bajo": 1.1,
+   "alto": 1.4,
+   "unidad": "x",
+   "estado": "supuesto",
+   "fuente": "Las líneas de micro no siguen la ruta más corta"
+  },
+  "diesel": {
+   "base": 17.95,
+   "bajo": 17.95,
+   "alto": 19.5,
+   "unidad": "Bs/L",
+   "estado": "verificado",
+   "fuente": "DS 5716 (18-09-2026); puede ajustarse con el mercado"
+  },
+  "consumo_bus": {
+   "base": 0.4,
+   "bajo": 0.3,
+   "alto": 0.5,
+   "unidad": "L/km",
+   "estado": "supuesto",
+   "fuente": "Bus interdepartamental en tráfico urbano"
+  },
+  "otros_bus": {
+   "base": 1.5,
+   "bajo": 1.3,
+   "alto": 1.8,
+   "unidad": "x combustible",
+   "estado": "supuesto",
+   "fuente": "Mantenimiento, llantas y tiempo de chofer sobre el costo de combustible"
+  },
+  "externalidad": {
+   "base": 6.0,
+   "bajo": 2.0,
+   "alto": 15.0,
+   "unidad": "Bs/bus-km",
+   "estado": "supuesto",
+   "fuente": "Congestión, emisiones y desgaste vial urbano por bus-km"
+  },
+  "transb_ip_id": {
+   "base": 0.1,
+   "bajo": 0.03,
+   "alto": 0.2,
+   "unidad": "fracción",
+   "estado": "supuesto",
+   "fuente": "Pasajeros interprovinciales que siguen viaje interdepartamental"
+  },
+  "transb_id_id": {
+   "base": 0.03,
+   "bajo": 0.01,
+   "alto": 0.06,
+   "unidad": "fracción",
+   "estado": "supuesto",
+   "fuente": "Pasajeros interdepartamentales que cambian de bus en Sucre"
+  },
+  "penal_transb": {
+   "base": 20,
+   "bajo": 10,
+   "alto": 30,
+   "unidad": "min",
+   "estado": "supuesto",
+   "fuente": "Molestia de cambiar de terminal con equipaje (sin sistema integrado)"
+  },
+  "penal_transb_sis": {
+   "base": 10,
+   "bajo": 5,
+   "alto": 15,
+   "unidad": "min",
+   "estado": "supuesto",
+   "fuente": "Idem con información y conexión integradas"
+  },
+  "capex_accesos": {
+   "base": 44000000.0,
+   "bajo": 30000000.0,
+   "alto": 56000000.0,
+   "unidad": "Bs",
+   "estado": "estimado",
+   "fuente": "Accesos internos Bs 33-56 M (Alcaldía 2023-2026; diputada Calderón: Bs 44 M)"
+  },
+  "capex_equip": {
+   "base": 3800000.0,
+   "bajo": 3500000.0,
+   "alto": 4500000.0,
+   "unidad": "Bs",
+   "estado": "verificado",
+   "fuente": "Módulo de equipamiento sin licitar (Gobernación, abr-2026)"
+  },
+  "capex_via_sur": {
+   "base": 100000000.0,
+   "bajo": 80000000.0,
+   "alto": 140000000.0,
+   "unidad": "Bs",
+   "estado": "estimado",
+   "fuente": "Avenida La Calancha ~Bs 100 M (diputada); vía hacia Potosí Bs 140 M (alcaldesa)"
+  },
+  "factor_via": {
+   "base": 1.3,
+   "bajo": 1.2,
+   "alto": 1.5,
+   "unidad": "x recta",
+   "estado": "supuesto",
+   "fuente": "Recorrido por la vía directa = recta x factor"
+  },
+  "tasa": {
+   "base": 0.06,
+   "bajo": 0.04,
+   "alto": 0.1,
+   "unidad": "anual",
+   "estado": "supuesto",
+   "fuente": "Tasa social de descuento"
+  },
+  "opex_nue": {
+   "base": 6000,
+   "bajo": 3000,
+   "alto": 12000,
+   "unidad": "Bs/día",
+   "estado": "supuesto",
+   "fuente": "~1,3 % anual de Bs 174 M (mantenimiento, servicios, personal)"
+  },
+  "ocio_nue": {
+   "base": 1500,
+   "bajo": 500,
+   "alto": 3000,
+   "unidad": "Bs/día",
+   "estado": "supuesto",
+   "fuente": "Vigilancia y deterioro si la obra queda sin uso"
+  },
+  "opex_dep": {
+   "base": 3000,
+   "bajo": 1500,
+   "alto": 6000,
+   "unidad": "Bs/día",
+   "estado": "supuesto",
+   "fuente": "Operación de la terminal actual"
+  },
+  "opex_int": {
+   "base": 1000,
+   "bajo": 500,
+   "alto": 2000,
+   "unidad": "Bs/día",
+   "estado": "supuesto",
+   "fuente": "Operación de la terminal interprovincial"
+  },
+  "capex_d3": {
+   "base": 50000000.0,
+   "bajo": 50000000.0,
+   "alto": 120000000.0,
+   "unidad": "Bs",
+   "estado": "estimado",
+   "fuente": "Propuesta Zambrana Bs 50 M, sin estudio (Correo del Sur 15-04-2026)"
+  },
+  "opex_d3": {
+   "base": 4000,
+   "bajo": 2500,
+   "alto": 8000,
+   "unidad": "Bs/día",
+   "estado": "supuesto",
+   "fuente": "Terminal nueva mediana"
+  },
+  "andenes_dep": {
+   "base": 12,
+   "bajo": 12,
+   "alto": 12,
+   "unidad": "andenes",
+   "estado": "reportado",
+   "fuente": "Dato de operación aportado para el caso: 12 andenes oficiales"
+  },
+  "andenes_int": {
+   "base": 8,
+   "bajo": 5,
+   "alto": 12,
+   "unidad": "andenes",
+   "estado": "supuesto",
+   "fuente": "Lote de 0,33 ha (OSM)"
+  },
+  "andenes_nue": {
+   "base": 12,
+   "bajo": 10,
+   "alto": 20,
+   "unidad": "andenes",
+   "estado": "supuesto",
+   "fuente": "Sin dato oficial; un estudio universitario plantea 12"
+  },
+  "andenes_d3": {
+   "base": 12,
+   "bajo": 10,
+   "alto": 16,
+   "unidad": "andenes",
+   "estado": "supuesto",
+   "fuente": "Igual a la nueva"
+  },
+  "perm_id": {
+   "base": 40,
+   "bajo": 25,
+   "alto": 60,
+   "unidad": "min",
+   "estado": "supuesto",
+   "fuente": "Bus en andén antes de salir (embarque y equipaje)"
+  },
+  "perm_ip": {
+   "base": 60,
+   "bajo": 30,
+   "alto": 90,
+   "unidad": "min",
+   "estado": "supuesto",
+   "fuente": "Bus interprovincial espera llenar"
+  },
+  "pico_ip": {
+   "base": 0.15,
+   "bajo": 0.1,
+   "alto": 0.25,
+   "unidad": "fracción",
+   "estado": "supuesto",
+   "fuente": "Salidas interprovinciales en la hora punta"
+  },
+  "solape": {
+   "base": 0.5,
+   "bajo": 0.2,
+   "alto": 1.0,
+   "unidad": "fracción",
+   "estado": "supuesto",
+   "fuente": "Coincidencia de la punta interprovincial con la nocturna"
+  },
+  "red_despacho": {
+   "base": 0.75,
+   "bajo": 0.6,
+   "alto": 0.9,
+   "unidad": "x",
+   "estado": "supuesto",
+   "fuente": "Turnos de andén aplanan la punta (validado con simular_andenes.py)"
+  },
+  "capex_sistema": {
+   "base": 1200000.0,
+   "bajo": 600000.0,
+   "alto": 2500000.0,
+   "unidad": "Bs",
+   "estado": "supuesto",
+   "fuente": "Software de despacho + pantallas + integración (5 años)"
+  },
+  "opex_sistema": {
+   "base": 400,
+   "bajo": 200,
+   "alto": 800,
+   "unidad": "Bs/día",
+   "estado": "supuesto",
+   "fuente": "Operación y soporte del sistema"
+  },
+  "penal_anden": {
+   "base": 3000,
+   "bajo": 1000,
+   "alto": 8000,
+   "unidad": "Bs/día por andén faltante",
+   "estado": "supuesto",
+   "fuente": "Costo equivalente de la falta de capacidad de embarque en hora punta"
+  }
+ },
+ "salidas_id_listadas": {
+  "ID-Sur": 33,
+  "ID-La Paz": 7,
+  "ID-Norte": 13
+ },
+ "tres_terminales": {
+  "n_config": 8492,
+  "top": [
+   {
+    "config": "ID-Sur→DEP · ID-La Paz→DEP · ID-Norte→INT · IP-Este→DEP · IP-Sur→DEP · IP-Norte→INT · IP-Noroeste→DEP · despacho coordinado",
+    "total": 96607,
+    "acceso": 58782,
+    "operacion": 19576,
+    "externalidad": 10906,
+    "transbordos": 528,
+    "fijos": 5500,
+    "sistema": 1180,
+    "andenes": 135,
+    "andenes_faltantes": 0.0
+   },
+   {
+    "config": "ID-Sur→DEP · ID-La Paz→DEP · ID-Norte→INT · IP-Este→DEP · IP-Sur→DEP · IP-Norte→INT · IP-Noroeste→INT · despacho coordinado",
+    "total": 96660,
+    "acceso": 58828,
+    "operacion": 19637,
+    "externalidad": 10940,
+    "transbordos": 575,
+    "fijos": 5500,
+    "sistema": 1180,
+    "andenes": 0,
+    "andenes_faltantes": 0.0
+   },
+   {
+    "config": "ID-Sur→DEP · ID-La Paz→DEP · ID-Norte→INT · IP-Este→DEP · IP-Sur→INT · IP-Norte→DEP · IP-Noroeste→DEP · despacho coordinado",
+    "total": 96818,
+    "acceso": 58805,
+    "operacion": 19768,
+    "externalidad": 11013,
+    "transbordos": 551,
+    "fijos": 5500,
+    "sistema": 1180,
+    "andenes": 0,
+    "andenes_faltantes": 0.0
+   },
+   {
+    "config": "ID-Sur→DEP · ID-La Paz→INT · ID-Norte→INT · IP-Este→DEP · IP-Sur→DEP · IP-Norte→DEP · IP-Noroeste→DEP · despacho coordinado",
+    "total": 96872,
+    "acceso": 58847,
+    "operacion": 19718,
+    "externalidad": 10985,
+    "transbordos": 641,
+    "fijos": 5500,
+    "sistema": 1180,
+    "andenes": 0,
+    "andenes_faltantes": 0.0
+   },
+   {
+    "config": "ID-Sur→DEP · ID-La Paz→DEP · ID-Norte→INT · IP-Este→DEP · IP-Sur→INT · IP-Norte→INT · IP-Noroeste→DEP · despacho coordinado",
+    "total": 96889,
+    "acceso": 58874,
+    "operacion": 19724,
+    "externalidad": 10988,
+    "transbordos": 622,
+    "fijos": 5500,
+    "sistema": 1180,
+    "andenes": 0,
+    "andenes_faltantes": 0.0
+   },
+   {
+    "config": "ID-Sur→DEP · ID-La Paz→INT · ID-Norte→INT · IP-Este→DEP · IP-Sur→DEP · IP-Norte→INT · IP-Noroeste→DEP · despacho coordinado",
+    "total": 96906,
+    "acceso": 58916,
+    "operacion": 19674,
+    "externalidad": 10961,
+    "transbordos": 675,
+    "fijos": 5500,
+    "sistema": 1180,
+    "andenes": 0,
+    "andenes_faltantes": 0.0
+   },
+   {
+    "config": "ID-Sur→DEP · ID-La Paz→DEP · ID-Norte→INT · IP-Este→DEP · IP-Sur→INT · IP-Norte→DEP · IP-Noroeste→INT · despacho coordinado",
+    "total": 97006,
+    "acceso": 58851,
+    "operacion": 19829,
+    "externalidad": 11047,
+    "transbordos": 599,
+    "fijos": 5500,
+    "sistema": 1180,
+    "andenes": 0,
+    "andenes_faltantes": 0.0
+   },
+   {
+    "config": "ID-Sur→DEP · ID-La Paz→INT · ID-Norte→INT · IP-Este→DEP · IP-Sur→DEP · IP-Norte→DEP · IP-Noroeste→INT · despacho coordinado",
+    "total": 97036,
+    "acceso": 58893,
+    "operacion": 19779,
+    "externalidad": 11019,
+    "transbordos": 664,
+    "fijos": 5500,
+    "sistema": 1180,
+    "andenes": 0,
+    "andenes_faltantes": 0.0
+   }
+  ],
+  "escenarios": {
+   "A0 Situación actual": {
+    "total": 111852,
+    "acceso": 58924,
+    "operacion": 19997,
+    "externalidad": 11140,
+    "transbordos": 1291,
+    "fijos": 5500,
+    "sistema": 0,
+    "andenes": 15000,
+    "andenes_faltantes": 5.0,
+    "puesto": 162
+   },
+   "A1 Continuidad optimizada (A0 + despacho coordinado)": {
+    "total": 99922,
+    "acceso": 58924,
+    "operacion": 19997,
+    "externalidad": 11140,
+    "transbordos": 931,
+    "fijos": 5500,
+    "sistema": 1180,
+    "andenes": 2250,
+    "andenes_faltantes": 0.8,
+    "puesto": 47
+   },
+   "B1 Diseño original: interdepartamental a la nueva": {
+    "total": 128198,
+    "acceso": 71202,
+    "operacion": 21270,
+    "externalidad": 11849,
+    "transbordos": 2029,
+    "fijos": 18418,
+    "sistema": 1180,
+    "andenes": 2250,
+    "andenes_faltantes": 0.8,
+    "puesto": 2917
+   },
+   "B2 Propuesta Brigada: interprovincial a la nueva": {
+    "total": 120751,
+    "acceso": 64025,
+    "operacion": 19848,
+    "externalidad": 11058,
+    "transbordos": 1972,
+    "fijos": 20418,
+    "sistema": 1180,
+    "andenes": 2250,
+    "andenes_faltantes": 0.8,
+    "puesto": 979
+   },
+   "C1 Red por corredores (sur y este a la nueva)": {
+    "total": 124260,
+    "acceso": 72016,
+    "operacion": 18213,
+    "externalidad": 10147,
+    "transbordos": 1286,
+    "fijos": 21418,
+    "sistema": 1180,
+    "andenes": 0,
+    "andenes_faltantes": 0.0,
+    "puesto": 2093
+   },
+   "C2 Red por corredores + vía directa al sur": {
+    "total": 139634,
+    "acceso": 72016,
+    "operacion": 12746,
+    "externalidad": 7101,
+    "transbordos": 1286,
+    "fijos": 45304,
+    "sistema": 1180,
+    "andenes": 0,
+    "andenes_faltantes": 0.0,
+    "puesto": 4640
+   }
+  },
+  "montecarlo": {
+   "corridas": 3000,
+   "ganadoras": [
+    {
+     "config": "ID-Sur→DEP · ID-La Paz→DEP · ID-Norte→INT · IP-Este→INT · IP-Sur→INT · IP-Norte→INT · IP-Noroeste→INT · despacho coordinado",
+     "veces": 597,
+     "pct": 19.9
+    },
+    {
+     "config": "ID-Sur→DEP · ID-La Paz→INT · ID-Norte→INT · IP-Este→DEP · IP-Sur→DEP · IP-Norte→DEP · IP-Noroeste→DEP · despacho coordinado",
+     "veces": 398,
+     "pct": 13.3
+    },
+    {
+     "config": "ID-Sur→DEP · ID-La Paz→DEP · ID-Norte→INT · IP-Este→INT · IP-Sur→DEP · IP-Norte→INT · IP-Noroeste→DEP · despacho coordinado",
+     "veces": 287,
+     "pct": 9.6
+    },
+    {
+     "config": "ID-Sur→DEP · ID-La Paz→DEP · ID-Norte→INT · IP-Este→INT · IP-Sur→DEP · IP-Norte→DEP · IP-Noroeste→DEP · despacho coordinado",
+     "veces": 244,
+     "pct": 8.1
+    },
+    {
+     "config": "ID-Sur→DEP · ID-La Paz→DEP · ID-Norte→INT · IP-Este→INT · IP-Sur→DEP · IP-Norte→INT · IP-Noroeste→INT · despacho coordinado",
+     "veces": 204,
+     "pct": 6.8
+    },
+    {
+     "config": "ID-Sur→DEP · ID-La Paz→DEP · ID-Norte→INT · IP-Este→INT · IP-Sur→INT · IP-Norte→INT · IP-Noroeste→DEP · despacho coordinado",
+     "veces": 181,
+     "pct": 6.0
+    },
+    {
+     "config": "ID-Sur→DEP · ID-La Paz→INT · ID-Norte→INT · IP-Este→DEP · IP-Sur→DEP · IP-Norte→INT · IP-Noroeste→DEP · despacho coordinado",
+     "veces": 151,
+     "pct": 5.0
+    },
+    {
+     "config": "ID-Sur→DEP · ID-La Paz→DEP · ID-Norte→INT · IP-Este→DEP · IP-Sur→DEP · IP-Norte→DEP · IP-Noroeste→DEP · despacho coordinado",
+     "veces": 146,
+     "pct": 4.9
+    }
+   ],
+   "pct_optimo_usa_nueva": 2.8,
+   "escenarios": {
+    "A0 Situación actual": {
+     "medio": 158843,
+     "p10": 121249,
+     "p90": 198407,
+     "arrepentimiento_medio": 29608,
+     "pct_mejor_que_A1": 1.3
+    },
+    "A1 Continuidad optimizada (A0 + despacho coordinado)": {
+     "medio": 139337,
+     "p10": 106422,
+     "p90": 174114,
+     "arrepentimiento_medio": 10102,
+     "pct_mejor_que_A1": 0.0
+    },
+    "B1 Diseño original: interdepartamental a la nueva": {
+     "medio": 168237,
+     "p10": 130947,
+     "p90": 208032,
+     "arrepentimiento_medio": 39002,
+     "pct_mejor_que_A1": 0.2
+    },
+    "B2 Propuesta Brigada: interprovincial a la nueva": {
+     "medio": 163166,
+     "p10": 127522,
+     "p90": 200292,
+     "arrepentimiento_medio": 33932,
+     "pct_mejor_que_A1": 0.0
+    },
+    "C1 Red por corredores (sur y este a la nueva)": {
+     "medio": 163680,
+     "p10": 127662,
+     "p90": 201902,
+     "arrepentimiento_medio": 34445,
+     "pct_mejor_que_A1": 1.6
+    },
+    "C2 Red por corredores + vía directa al sur": {
+     "medio": 179460,
+     "p10": 143810,
+     "p90": 216879,
+     "arrepentimiento_medio": 50225,
+     "pct_mejor_que_A1": 0.1
+    }
+   }
+  },
+  "tornado_vs_A1": {
+   "B1 Diseño original: interdepartamental a la nueva": [
+    [
+     "vot",
+     21605,
+     34946
+    ],
+    [
+     "ocup_id",
+     24183,
+     33392
+    ],
+    [
+     "opex_nue",
+     25276,
+     34276
+    ],
+    [
+     "factor_salidas_id",
+     28276,
+     36832
+    ],
+    [
+     "v_micro",
+     33627,
+     25303
+    ],
+    [
+     "andenes_nue",
+     34276,
+     26026
+    ],
+    [
+     "capex_accesos",
+     24932,
+     31142
+    ],
+    [
+     "tasa",
+     26494,
+     32241
+    ]
+   ],
+   "C2 Red por corredores + vía directa al sur": [
+    [
+     "tasa",
+     34203,
+     51971
+    ],
+    [
+     "capex_via_sur",
+     34934,
+     49266
+    ],
+    [
+     "vot",
+     32932,
+     46491
+    ],
+    [
+     "opex_nue",
+     36712,
+     45712
+    ],
+    [
+     "externalidad",
+     42405,
+     33652
+    ],
+    [
+     "v_micro",
+     45196,
+     36665
+    ],
+    [
+     "ocup_id",
+     36462,
+     43774
+    ],
+    [
+     "capex_accesos",
+     36368,
+     42578
+    ]
+   ],
+   "B2 Propuesta Brigada: interprovincial a la nueva": [
+    [
+     "opex_nue",
+     17828,
+     26828
+    ],
+    [
+     "capex_accesos",
+     17484,
+     23694
+    ],
+    [
+     "salidas_ip",
+     18612,
+     24768
+    ],
+    [
+     "ocup_ip",
+     18781,
+     24923
+    ],
+    [
+     "vot",
+     17765,
+     23891
+    ],
+    [
+     "tasa",
+     19047,
+     24793
+    ],
+    [
+     "v_micro",
+     23285,
+     19463
+    ],
+    [
+     "ocio_nue",
+     21828,
+     19328
+    ]
+   ]
+  }
+ },
+ "con_D3": {
+  "n_config": 61162,
+  "top": [
+   {
+    "config": "ID-Sur→DEP · ID-La Paz→DEP · ID-Norte→INT · IP-Este→DEP · IP-Sur→DEP · IP-Norte→INT · IP-Noroeste→DEP · despacho coordinado",
+    "total": 96607,
+    "acceso": 58782,
+    "operacion": 19576,
+    "externalidad": 10906,
+    "transbordos": 528,
+    "fijos": 5500,
+    "sistema": 1180,
+    "andenes": 135,
+    "andenes_faltantes": 0.0
+   },
+   {
+    "config": "ID-Sur→DEP · ID-La Paz→DEP · ID-Norte→INT · IP-Este→DEP · IP-Sur→DEP · IP-Norte→INT · IP-Noroeste→INT · despacho coordinado",
+    "total": 96660,
+    "acceso": 58828,
+    "operacion": 19637,
+    "externalidad": 10940,
+    "transbordos": 575,
+    "fijos": 5500,
+    "sistema": 1180,
+    "andenes": 0,
+    "andenes_faltantes": 0.0
+   },
+   {
+    "config": "ID-Sur→DEP · ID-La Paz→DEP · ID-Norte→INT · IP-Este→DEP · IP-Sur→INT · IP-Norte→DEP · IP-Noroeste→DEP · despacho coordinado",
+    "total": 96818,
+    "acceso": 58805,
+    "operacion": 19768,
+    "externalidad": 11013,
+    "transbordos": 551,
+    "fijos": 5500,
+    "sistema": 1180,
+    "andenes": 0,
+    "andenes_faltantes": 0.0
+   },
+   {
+    "config": "ID-Sur→DEP · ID-La Paz→INT · ID-Norte→INT · IP-Este→DEP · IP-Sur→DEP · IP-Norte→DEP · IP-Noroeste→DEP · despacho coordinado",
+    "total": 96872,
+    "acceso": 58847,
+    "operacion": 19718,
+    "externalidad": 10985,
+    "transbordos": 641,
+    "fijos": 5500,
+    "sistema": 1180,
+    "andenes": 0,
+    "andenes_faltantes": 0.0
+   },
+   {
+    "config": "ID-Sur→DEP · ID-La Paz→DEP · ID-Norte→INT · IP-Este→DEP · IP-Sur→INT · IP-Norte→INT · IP-Noroeste→DEP · despacho coordinado",
+    "total": 96889,
+    "acceso": 58874,
+    "operacion": 19724,
+    "externalidad": 10988,
+    "transbordos": 622,
+    "fijos": 5500,
+    "sistema": 1180,
+    "andenes": 0,
+    "andenes_faltantes": 0.0
+   },
+   {
+    "config": "ID-Sur→DEP · ID-La Paz→INT · ID-Norte→INT · IP-Este→DEP · IP-Sur→DEP · IP-Norte→INT · IP-Noroeste→DEP · despacho coordinado",
+    "total": 96906,
+    "acceso": 58916,
+    "operacion": 19674,
+    "externalidad": 10961,
+    "transbordos": 675,
+    "fijos": 5500,
+    "sistema": 1180,
+    "andenes": 0,
+    "andenes_faltantes": 0.0
+   },
+   {
+    "config": "ID-Sur→DEP · ID-La Paz→DEP · ID-Norte→INT · IP-Este→DEP · IP-Sur→INT · IP-Norte→DEP · IP-Noroeste→INT · despacho coordinado",
+    "total": 97006,
+    "acceso": 58851,
+    "operacion": 19829,
+    "externalidad": 11047,
+    "transbordos": 599,
+    "fijos": 5500,
+    "sistema": 1180,
+    "andenes": 0,
+    "andenes_faltantes": 0.0
+   },
+   {
+    "config": "ID-Sur→DEP · ID-La Paz→INT · ID-Norte→INT · IP-Este→DEP · IP-Sur→DEP · IP-Norte→DEP · IP-Noroeste→INT · despacho coordinado",
+    "total": 97036,
+    "acceso": 58893,
+    "operacion": 19779,
+    "externalidad": 11019,
+    "transbordos": 664,
+    "fijos": 5500,
+    "sistema": 1180,
+    "andenes": 0,
+    "andenes_faltantes": 0.0
+   }
+  ],
+  "escenarios": {
+   "A0 Situación actual": {
+    "total": 111852,
+    "acceso": 58924,
+    "operacion": 19997,
+    "externalidad": 11140,
+    "transbordos": 1291,
+    "fijos": 5500,
+    "sistema": 0,
+    "andenes": 15000,
+    "andenes_faltantes": 5.0,
+    "puesto": 184
+   },
+   "A1 Continuidad optimizada (A0 + despacho coordinado)": {
+    "total": 99922,
+    "acceso": 58924,
+    "operacion": 19997,
+    "externalidad": 11140,
+    "transbordos": 931,
+    "fijos": 5500,
+    "sistema": 1180,
+    "andenes": 2250,
+    "andenes_faltantes": 0.8,
+    "puesto": 47
+   },
+   "B1 Diseño original: interdepartamental a la nueva": {
+    "total": 128198,
+    "acceso": 71202,
+    "operacion": 21270,
+    "externalidad": 11849,
+    "transbordos": 2029,
+    "fijos": 18418,
+    "sistema": 1180,
+    "andenes": 2250,
+    "andenes_faltantes": 0.8,
+    "puesto": 6279
+   },
+   "B2 Propuesta Brigada: interprovincial a la nueva": {
+    "total": 120751,
+    "acceso": 64025,
+    "operacion": 19848,
+    "externalidad": 11058,
+    "transbordos": 1972,
+    "fijos": 20418,
+    "sistema": 1180,
+    "andenes": 2250,
+    "andenes_faltantes": 0.8,
+    "puesto": 3186
+   },
+   "C1 Red por corredores (sur y este a la nueva)": {
+    "total": 124260,
+    "acceso": 72016,
+    "operacion": 18213,
+    "externalidad": 10147,
+    "transbordos": 1286,
+    "fijos": 21418,
+    "sistema": 1180,
+    "andenes": 0,
+    "andenes_faltantes": 0.0,
+    "puesto": 4864
+   },
+   "C2 Red por corredores + vía directa al sur": {
+    "total": 139634,
+    "acceso": 72016,
+    "operacion": 12746,
+    "externalidad": 7101,
+    "transbordos": 1286,
+    "fijos": 45304,
+    "sistema": 1180,
+    "andenes": 0,
+    "andenes_faltantes": 0.0,
+    "puesto": 21459
+   }
+  },
+  "montecarlo": {
+   "corridas": 1500,
+   "ganadoras": [
+    {
+     "config": "ID-Sur→DEP · ID-La Paz→DEP · ID-Norte→INT · IP-Este→INT · IP-Sur→INT · IP-Norte→INT · IP-Noroeste→INT · despacho coordinado",
+     "veces": 291,
+     "pct": 19.4
+    },
+    {
+     "config": "ID-Sur→DEP · ID-La Paz→INT · ID-Norte→INT · IP-Este→DEP · IP-Sur→DEP · IP-Norte→DEP · IP-Noroeste→DEP · despacho coordinado",
+     "veces": 184,
+     "pct": 12.3
+    },
+    {
+     "config": "ID-Sur→DEP · ID-La Paz→DEP · ID-Norte→INT · IP-Este→INT · IP-Sur→DEP · IP-Norte→INT · IP-Noroeste→DEP · despacho coordinado",
+     "veces": 150,
+     "pct": 10.0
+    },
+    {
+     "config": "ID-Sur→DEP · ID-La Paz→DEP · ID-Norte→INT · IP-Este→INT · IP-Sur→DEP · IP-Norte→DEP · IP-Noroeste→DEP · despacho coordinado",
+     "veces": 123,
+     "pct": 8.2
+    },
+    {
+     "config": "ID-Sur→DEP · ID-La Paz→DEP · ID-Norte→INT · IP-Este→INT · IP-Sur→INT · IP-Norte→INT · IP-Noroeste→DEP · despacho coordinado",
+     "veces": 102,
+     "pct": 6.8
+    },
+    {
+     "config": "ID-Sur→DEP · ID-La Paz→DEP · ID-Norte→INT · IP-Este→INT · IP-Sur→DEP · IP-Norte→INT · IP-Noroeste→INT · despacho coordinado",
+     "veces": 93,
+     "pct": 6.2
+    },
+    {
+     "config": "ID-Sur→DEP · ID-La Paz→INT · ID-Norte→INT · IP-Este→DEP · IP-Sur→DEP · IP-Norte→INT · IP-Noroeste→DEP · despacho coordinado",
+     "veces": 80,
+     "pct": 5.3
+    },
+    {
+     "config": "ID-Sur→DEP · ID-La Paz→DEP · ID-Norte→INT · IP-Este→DEP · IP-Sur→DEP · IP-Norte→DEP · IP-Noroeste→DEP · despacho coordinado",
+     "veces": 72,
+     "pct": 4.8
+    }
+   ],
+   "pct_optimo_usa_nueva": 1.3,
+   "escenarios": {
+    "A0 Situación actual": {
+     "medio": 159495,
+     "p10": 121164,
+     "p90": 200023,
+     "arrepentimiento_medio": 29605,
+     "pct_mejor_que_A1": 1.3
+    },
+    "A1 Continuidad optimizada (A0 + despacho coordinado)": {
+     "medio": 140048,
+     "p10": 105984,
+     "p90": 175601,
+     "arrepentimiento_medio": 10158,
+     "pct_mejor_que_A1": 0.0
+    },
+    "B1 Diseño original: interdepartamental a la nueva": {
+     "medio": 169055,
+     "p10": 131408,
+     "p90": 209212,
+     "arrepentimiento_medio": 39165,
+     "pct_mejor_que_A1": 0.3
+    },
+    "B2 Propuesta Brigada: interprovincial a la nueva": {
+     "medio": 163907,
+     "p10": 127374,
+     "p90": 202286,
+     "arrepentimiento_medio": 34017,
+     "pct_mejor_que_A1": 0.0
+    },
+    "C1 Red por corredores (sur y este a la nueva)": {
+     "medio": 164483,
+     "p10": 128685,
+     "p90": 203552,
+     "arrepentimiento_medio": 34593,
+     "pct_mejor_que_A1": 1.5
+    },
+    "C2 Red por corredores + vía directa al sur": {
+     "medio": 180361,
+     "p10": 144124,
+     "p90": 218715,
+     "arrepentimiento_medio": 50471,
+     "pct_mejor_que_A1": 0.1
+    }
+   }
+  },
+  "tornado_vs_A1": {
+   "B1 Diseño original: interdepartamental a la nueva": [
+    [
+     "vot",
+     21605,
+     34946
+    ],
+    [
+     "ocup_id",
+     24183,
+     33392
+    ],
+    [
+     "opex_nue",
+     25276,
+     34276
+    ],
+    [
+     "factor_salidas_id",
+     28276,
+     36832
+    ],
+    [
+     "v_micro",
+     33627,
+     25303
+    ],
+    [
+     "andenes_nue",
+     34276,
+     26026
+    ],
+    [
+     "capex_accesos",
+     24932,
+     31142
+    ],
+    [
+     "tasa",
+     26494,
+     32241
+    ]
+   ],
+   "C2 Red por corredores + vía directa al sur": [
+    [
+     "tasa",
+     34203,
+     51971
+    ],
+    [
+     "capex_via_sur",
+     34934,
+     49266
+    ],
+    [
+     "vot",
+     32932,
+     46491
+    ],
+    [
+     "opex_nue",
+     36712,
+     45712
+    ],
+    [
+     "externalidad",
+     42405,
+     33652
+    ],
+    [
+     "v_micro",
+     45196,
+     36665
+    ],
+    [
+     "ocup_id",
+     36462,
+     43774
+    ],
+    [
+     "capex_accesos",
+     36368,
+     42578
+    ]
+   ],
+   "B2 Propuesta Brigada: interprovincial a la nueva": [
+    [
+     "opex_nue",
+     17828,
+     26828
+    ],
+    [
+     "capex_accesos",
+     17484,
+     23694
+    ],
+    [
+     "salidas_ip",
+     18612,
+     24768
+    ],
+    [
+     "ocup_ip",
+     18781,
+     24923
+    ],
+    [
+     "vot",
+     17765,
+     23891
+    ],
+    [
+     "tasa",
+     19047,
+     24793
+    ],
+    [
+     "v_micro",
+     23285,
+     19463
+    ],
+    [
+     "ocio_nue",
+     21828,
+     19328
+    ]
+   ]
+  }
+ }
+}

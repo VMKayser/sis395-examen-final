@@ -1,0 +1,26 @@
+{
+ "factor_salidas_id": {
+  "desde": null,
+  "brecha_al_maximo_Bs_dia": 13608
+ },
+ "externalidad": {
+  "desde": null,
+  "brecha_al_maximo_Bs_dia": 5475
+ },
+ "andenes_int": {
+  "desde": null,
+  "brecha_al_maximo_Bs_dia": 16756
+ },
+ "opex_nue": {
+  "desde": null,
+  "brecha_al_maximo_Bs_dia": 10914
+ },
+ "capex_accesos": {
+  "desde": null,
+  "brecha_al_maximo_Bs_dia": 6404
+ },
+ "vot": {
+  "desde": null,
+  "brecha_al_maximo_Bs_dia": 11329
+ }
+}

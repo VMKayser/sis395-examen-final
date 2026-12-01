@@ -1,0 +1,67 @@
+{
+ "1.0": {
+  "optimo": "ID-Sur→DEP · ID-La Paz→DEP · ID-Norte→INT · IP-Este→DEP · IP-Sur→DEP · IP-Norte→INT · IP-Noroeste→DEP · despacho coordinado",
+  "costo_optimo": 96607,
+  "usa_caza_y_pesca": false,
+  "escenarios": {
+   "A0 Situación actual": 111852,
+   "A1 Continuidad optimizada (A0 + despacho coordinado)": 99922,
+   "B1 Diseño original: interdepartamental a la nueva": 128198,
+   "B2 Propuesta Brigada: interprovincial a la nueva": 120751,
+   "C1 Red por corredores (sur y este a la nueva)": 124260,
+   "C2 Red por corredores + vía directa al sur": 139634
+  }
+ },
+ "1.21": {
+  "optimo": "ID-Sur→DEP · ID-La Paz→DEP · ID-Norte→INT · IP-Este→INT · IP-Sur→INT · IP-Norte→INT · IP-Noroeste→INT · despacho coordinado",
+  "costo_optimo": 109770,
+  "usa_caza_y_pesca": false,
+  "escenarios": {
+   "A0 Situación actual": 134462,
+   "A1 Continuidad optimizada (A0 + despacho coordinado)": 119855,
+   "B1 Diseño original: interdepartamental a la nueva": 151125,
+   "B2 Propuesta Brigada: interprovincial a la nueva": 140683,
+   "C1 Red por corredores (sur y este a la nueva)": 143546,
+   "C2 Red por corredores + vía directa al sur": 157504
+  }
+ },
+ "1.48": {
+  "optimo": "ID-Sur→DEP · ID-La Paz→DEP · ID-Norte→INT · IP-Este→INT · IP-Sur→INT · IP-Norte→INT · IP-Noroeste→INT · despacho coordinado",
+  "costo_optimo": 132455,
+  "usa_caza_y_pesca": false,
+  "escenarios": {
+   "A0 Situación actual": 163532,
+   "A1 Continuidad optimizada (A0 + despacho coordinado)": 145482,
+   "B1 Diseño original: interdepartamental a la nueva": 180603,
+   "B2 Propuesta Brigada: interprovincial a la nueva": 166311,
+   "C1 Red por corredores (sur y este a la nueva)": 169209,
+   "C2 Red por corredores + vía directa al sur": 181347
+  }
+ },
+ "2.0": {
+  "optimo": "ID-Sur→DEP · ID-La Paz→DEP · ID-Norte→INT · IP-Este→INT · IP-Sur→DEP · IP-Norte→INT · IP-Noroeste→INT · despacho coordinado",
+  "costo_optimo": 178998,
+  "usa_caza_y_pesca": false,
+  "escenarios": {
+   "A0 Situación actual": 219519,
+   "A1 Continuidad optimizada (A0 + despacho coordinado)": 194839,
+   "B1 Diseño original: interdepartamental a la nueva": 237374,
+   "B2 Propuesta Brigada: interprovincial a la nueva": 215667,
+   "C1 Red por corredores (sur y este a la nueva)": 218634,
+   "C2 Red por corredores + vía directa al sur": 227268
+  }
+ },
+ "2.5": {
+  "optimo": "ID-Sur→DEP · ID-La Paz→DEP · ID-Norte→INT · IP-Este→DEP · IP-Sur→DEP · IP-Norte→INT · IP-Noroeste→INT · despacho coordinado",
+  "costo_optimo": 225913,
+  "usa_caza_y_pesca": false,
+  "escenarios": {
+   "A0 Situación actual": 273352,
+   "A1 Continuidad optimizada (A0 + despacho coordinado)": 242298,
+   "B1 Diseño original: interdepartamental a la nueva": 291963,
+   "B2 Propuesta Brigada: interprovincial a la nueva": 263126,
+   "C1 Red por corredores (sur y este a la nueva)": 266158,
+   "C2 Red por corredores + vía directa al sur": 271422
+  }
+ }
+}

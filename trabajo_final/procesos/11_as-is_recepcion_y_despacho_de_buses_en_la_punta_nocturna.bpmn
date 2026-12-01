@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="P11_defs" targetNamespace="http://usfx.bo/sis395/transporte-sucre" exporter="generar_procesos.py" exporterVersion="1.0">
+<bpmn:collaboration id="P11_colab">
+<bpmn:participant id="P11_pool0" name="Recepción y despacho de buses interdepartamentales (AS-IS)" processRef="P11_pool0_proc"/>
+</bpmn:collaboration>
+<bpmn:process id="P11_pool0_proc" name="Recepción y despacho de buses interdepartamentales (AS-IS)" isExecutable="false">
+<bpmn:laneSet id="P11_pool0_ls">
+<bpmn:lane id="P11_pool0_L0" name="Chofer">
+<bpmn:flowNodeRef>s</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>t1</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>t2</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>g3</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>t4</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>t9</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>e</bpmn:flowNodeRef>
+</bpmn:lane>
+<bpmn:lane id="P11_pool0_L1" name="Control de andén (administración)">
+<bpmn:flowNodeRef>m</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>g1</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>t3</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>t8</bpmn:flowNodeRef>
+</bpmn:lane>
+<bpmn:lane id="P11_pool0_L2" name="Oficina de la empresa">
+<bpmn:flowNodeRef>t5</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>t7</bpmn:flowNodeRef>
+</bpmn:lane>
+<bpmn:lane id="P11_pool0_L3" name="Control (ATT o Tránsito)">
+<bpmn:flowNodeRef>t6</bpmn:flowNodeRef>
+<bpmn:flowNodeRef>g2</bpmn:flowNodeRef>
+</bpmn:lane>
+</bpmn:laneSet>
+<bpmn:startEvent id="s" name="40 min antes de su salida">
+<bpmn:outgoing>P11_f0</bpmn:outgoing>
+<bpmn:timerEventDefinition id="s_def"/>
+</bpmn:startEvent>
+<bpmn:task id="t1" name="Llegar a la terminal por la Av. Ostria Gutiérrez">
+<bpmn:incoming>P11_f0</bpmn:incoming>
+<bpmn:outgoing>P11_f1</bpmn:outgoing>
+</bpmn:task>
+<bpmn:exclusiveGateway id="m" name="">
+<bpmn:incoming>P11_f1</bpmn:incoming>
+<bpmn:incoming>P11_f12</bpmn:incoming>
+<bpmn:outgoing>P11_f2</bpmn:outgoing>
+</bpmn:exclusiveGateway>
+<bpmn:exclusiveGateway id="g1" name="¿Hay andén libre?">
+<bpmn:incoming>P11_f2</bpmn:incoming>
+<bpmn:outgoing>P11_f11</bpmn:outgoing>
+<bpmn:outgoing>P11_f14</bpmn:outgoing>
+</bpmn:exclusiveGateway>
+<bpmn:task id="t2" name="Esperar en uno de 3 puestos al frente o fuera de la fila si se llena">
+<bpmn:incoming>P11_f11</bpmn:incoming>
+<bpmn:outgoing>P11_f3</bpmn:outgoing>
+</bpmn:task>
+<bpmn:exclusiveGateway id="g3" name="¿Embarque excepcional al frente?">
+<bpmn:incoming>P11_f3</bpmn:incoming>
+<bpmn:outgoing>P11_f12</bpmn:outgoing>
+<bpmn:outgoing>P11_f13</bpmn:outgoing>
+</bpmn:exclusiveGateway>
+<bpmn:task id="t3" name="Asignar andén a ojo, por orden de llegada">
+<bpmn:incoming>P11_f14</bpmn:incoming>
+<bpmn:outgoing>P11_f4</bpmn:outgoing>
+</bpmn:task>
+<bpmn:task id="t4" name="Estacionar en el andén">
+<bpmn:incoming>P11_f4</bpmn:incoming>
+<bpmn:outgoing>P11_f5</bpmn:outgoing>
+</bpmn:task>
+<bpmn:task id="t5" name="Embarcar y llenar hoja de ruta y planilla en papel">
+<bpmn:incoming>P11_f5</bpmn:incoming>
+<bpmn:incoming>P11_f13</bpmn:incoming>
+<bpmn:outgoing>P11_f6</bpmn:outgoing>
+</bpmn:task>
+<bpmn:task id="t6" name="Revisar hoja de ruta y planilla (por muestreo)">
+<bpmn:incoming>P11_f6</bpmn:incoming>
+<bpmn:outgoing>P11_f7</bpmn:outgoing>
+</bpmn:task>
+<bpmn:exclusiveGateway id="g2" name="¿Documentos en orden?">
+<bpmn:incoming>P11_f7</bpmn:incoming>
+<bpmn:outgoing>P11_f15</bpmn:outgoing>
+<bpmn:outgoing>P11_f16</bpmn:outgoing>
+</bpmn:exclusiveGateway>
+<bpmn:task id="t7" name="Corregir los documentos (la salida se atrasa)">
+<bpmn:incoming>P11_f15</bpmn:incoming>
+<bpmn:outgoing>P11_f8</bpmn:outgoing>
+</bpmn:task>
+<bpmn:task id="t8" name="Autorizar la salida y anotarla en el cuaderno">
+<bpmn:incoming>P11_f8</bpmn:incoming>
+<bpmn:incoming>P11_f16</bpmn:incoming>
+<bpmn:outgoing>P11_f9</bpmn:outgoing>
+</bpmn:task>
+<bpmn:task id="t9" name="Salir hacia la carretera">
+<bpmn:incoming>P11_f9</bpmn:incoming>
+<bpmn:outgoing>P11_f10</bpmn:outgoing>
+</bpmn:task>
+<bpmn:endEvent id="e" name="Bus despachado">
+<bpmn:incoming>P11_f10</bpmn:incoming>
+</bpmn:endEvent>
+<bpmn:sequenceFlow id="P11_f0" sourceRef="s" targetRef="t1"/>
+<bpmn:sequenceFlow id="P11_f1" sourceRef="t1" targetRef="m"/>
+<bpmn:sequenceFlow id="P11_f2" sourceRef="m" targetRef="g1"/>
+<bpmn:sequenceFlow id="P11_f3" sourceRef="t2" targetRef="g3"/>
+<bpmn:sequenceFlow id="P11_f4" sourceRef="t3" targetRef="t4"/>
+<bpmn:sequenceFlow id="P11_f5" sourceRef="t4" targetRef="t5"/>
+<bpmn:sequenceFlow id="P11_f6" sourceRef="t5" targetRef="t6"/>
+<bpmn:sequenceFlow id="P11_f7" sourceRef="t6" targetRef="g2"/>
+<bpmn:sequenceFlow id="P11_f8" sourceRef="t7" targetRef="t8"/>
+<bpmn:sequenceFlow id="P11_f9" sourceRef="t8" targetRef="t9"/>
+<bpmn:sequenceFlow id="P11_f10" sourceRef="t9" targetRef="e"/>
+<bpmn:sequenceFlow id="P11_f11" name="No" sourceRef="g1" targetRef="t2"/>
+<bpmn:sequenceFlow id="P11_f12" name="No" sourceRef="g3" targetRef="m"/>
+<bpmn:sequenceFlow id="P11_f13" name="Sí" sourceRef="g3" targetRef="t5"/>
+<bpmn:sequenceFlow id="P11_f14" name="Sí" sourceRef="g1" targetRef="t3"/>
+<bpmn:sequenceFlow id="P11_f15" name="No" sourceRef="g2" targetRef="t7"/>
+<bpmn:sequenceFlow id="P11_f16" name="Sí" sourceRef="g2" targetRef="t8"/>
+<bpmn:textAnnotation id="P11_n0"><bpmn:text>⑤ 12 andenes oficiales y tres puestos frontales de espera. El embarque allí se reporta en picos con retrasos.</bpmn:text></bpmn:textAnnotation>
+<bpmn:association id="P11_n0_a" sourceRef="g1" targetRef="P11_n0"/>
+<bpmn:textAnnotation id="P11_n1"><bpmn:text>⑥ Sin plan: la hora de llegada la decide cada chofer</bpmn:text></bpmn:textAnnotation>
+<bpmn:association id="P11_n1_a" sourceRef="t3" targetRef="P11_n1"/>
+<bpmn:textAnnotation id="P11_n2"><bpmn:text>⑦ Control en papel: no deja datos para planificar</bpmn:text></bpmn:textAnnotation>
+<bpmn:association id="P11_n2_a" sourceRef="t6" targetRef="P11_n2"/>
+</bpmn:process>
+<bpmndi:BPMNDiagram id="P11_dia" name="11 AS-IS Recepción y despacho de buses en la punta nocturna"><bpmndi:BPMNPlane id="P11_plane" bpmnElement="P11_colab">
+<bpmndi:BPMNShape id="P11_pool0_di" bpmnElement="P11_pool0" isHorizontal="true"><dc:Bounds x="0" y="0" width="1535" height="690"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="P11_pool0_L0_di" bpmnElement="P11_pool0_L0" isHorizontal="true"><dc:Bounds x="30" y="0" width="1505" height="230"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="P11_pool0_L1_di" bpmnElement="P11_pool0_L1" isHorizontal="true"><dc:Bounds x="30" y="230" width="1505" height="150"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="P11_pool0_L2_di" bpmnElement="P11_pool0_L2" isHorizontal="true"><dc:Bounds x="30" y="380" width="1505" height="160"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="P11_pool0_L3_di" bpmnElement="P11_pool0_L3" isHorizontal="true"><dc:Bounds x="30" y="540" width="1505" height="150"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="s_di" bpmnElement="s"><dc:Bounds x="87.0" y="142.0" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="40" y="182" width="130" height="34"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="t1_di" bpmnElement="t1"><dc:Bounds x="200.0" y="116.0" width="140" height="88"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="m_di" bpmnElement="m"><dc:Bounds x="410.0" y="280.0" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="370" y="334" width="130" height="34"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="g1_di" bpmnElement="g1"><dc:Bounds x="575.0" y="280.0" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="535" y="334" width="130" height="34"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="t2_di" bpmnElement="t2"><dc:Bounds x="530.0" y="116.0" width="140" height="88"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="g3_di" bpmnElement="g3"><dc:Bounds x="740.0" y="135.0" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="700" y="189" width="130" height="34"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="t3_di" bpmnElement="t3"><dc:Bounds x="695.0" y="261.0" width="140" height="88"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="t4_di" bpmnElement="t4"><dc:Bounds x="860.0" y="116.0" width="140" height="88"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="t5_di" bpmnElement="t5"><dc:Bounds x="860.0" y="416.0" width="140" height="88"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="t6_di" bpmnElement="t6"><dc:Bounds x="860.0" y="571.0" width="140" height="88"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="g2_di" bpmnElement="g2"><dc:Bounds x="1070.0" y="590.0" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="1030" y="644" width="130" height="34"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="t7_di" bpmnElement="t7"><dc:Bounds x="1025.0" y="416.0" width="140" height="88"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="t8_di" bpmnElement="t8"><dc:Bounds x="1190.0" y="261.0" width="140" height="88"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="t9_di" bpmnElement="t9"><dc:Bounds x="1190.0" y="116.0" width="140" height="88"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="e_di" bpmnElement="e"><dc:Bounds x="1407.0" y="142.0" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1360" y="182" width="130" height="34"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNEdge id="P11_f0_di" bpmnElement="P11_f0"><di:waypoint x="123" y="160"/><di:waypoint x="200" y="160"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P11_f1_di" bpmnElement="P11_f1"><di:waypoint x="340" y="160"/><di:waypoint x="375" y="160"/><di:waypoint x="375" y="305"/><di:waypoint x="410" y="305"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P11_f2_di" bpmnElement="P11_f2"><di:waypoint x="460" y="305"/><di:waypoint x="575" y="305"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P11_f3_di" bpmnElement="P11_f3"><di:waypoint x="670" y="160"/><di:waypoint x="740" y="160"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P11_f4_di" bpmnElement="P11_f4"><di:waypoint x="835" y="305"/><di:waypoint x="848" y="305"/><di:waypoint x="848" y="160"/><di:waypoint x="860" y="160"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P11_f5_di" bpmnElement="P11_f5"><di:waypoint x="930" y="204"/><di:waypoint x="930" y="416"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P11_f6_di" bpmnElement="P11_f6"><di:waypoint x="930" y="504"/><di:waypoint x="930" y="571"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P11_f7_di" bpmnElement="P11_f7"><di:waypoint x="1000" y="615"/><di:waypoint x="1070" y="615"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P11_f8_di" bpmnElement="P11_f8"><di:waypoint x="1165" y="460"/><di:waypoint x="1178" y="460"/><di:waypoint x="1178" y="305"/><di:waypoint x="1190" y="305"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P11_f9_di" bpmnElement="P11_f9"><di:waypoint x="1260" y="261"/><di:waypoint x="1260" y="204"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P11_f10_di" bpmnElement="P11_f10"><di:waypoint x="1330" y="160"/><di:waypoint x="1407" y="160"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P11_f11_di" bpmnElement="P11_f11"><di:waypoint x="600" y="280"/><di:waypoint x="600" y="204"/><bpmndi:BPMNLabel><dc:Bounds x="606" y="245" width="22" height="16"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P11_f12_di" bpmnElement="P11_f12"><di:waypoint x="765" y="135"/><di:waypoint x="765" y="75"/><di:waypoint x="435" y="75"/><di:waypoint x="435" y="280"/><bpmndi:BPMNLabel><dc:Bounds x="771" y="111" width="60" height="16"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P11_f13_di" bpmnElement="P11_f13"><di:waypoint x="790" y="160"/><di:waypoint x="853" y="160"/><di:waypoint x="853" y="460"/><di:waypoint x="860" y="460"/><bpmndi:BPMNLabel><dc:Bounds x="801" y="145" width="22" height="16"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P11_f14_di" bpmnElement="P11_f14"><di:waypoint x="625" y="305"/><di:waypoint x="695" y="305"/><bpmndi:BPMNLabel><dc:Bounds x="630" y="283" width="22" height="16"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P11_f15_di" bpmnElement="P11_f15"><di:waypoint x="1095" y="590"/><di:waypoint x="1095" y="504"/><bpmndi:BPMNLabel><dc:Bounds x="1101" y="555" width="22" height="16"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="P11_f16_di" bpmnElement="P11_f16"><di:waypoint x="1120" y="615"/><di:waypoint x="1260" y="615"/><di:waypoint x="1260" y="349"/><bpmndi:BPMNLabel><dc:Bounds x="1125" y="593" width="22" height="16"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNShape id="P11_n0_di" bpmnElement="P11_n0"><dc:Bounds x="386" y="416" width="215" height="98"/></bpmndi:BPMNShape>
+<bpmndi:BPMNEdge id="P11_n0_a_di" bpmnElement="P11_n0_a"><di:waypoint x="600" y="330"/><di:waypoint x="494" y="416"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNShape id="P11_n1_di" bpmnElement="P11_n1"><dc:Bounds x="675" y="427" width="180" height="66"/></bpmndi:BPMNShape>
+<bpmndi:BPMNEdge id="P11_n1_a_di" bpmnElement="P11_n1_a"><di:waypoint x="765" y="349"/><di:waypoint x="765" y="427"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNShape id="P11_n2_di" bpmnElement="P11_n2"><dc:Bounds x="670" y="590" width="160" height="50"/></bpmndi:BPMNShape>
+<bpmndi:BPMNEdge id="P11_n2_a_di" bpmnElement="P11_n2_a"><di:waypoint x="930" y="571"/><di:waypoint x="750" y="590"/></bpmndi:BPMNEdge>
+</bpmndi:BPMNPlane></bpmndi:BPMNDiagram></bpmn:definitions>

@@ -1,0 +1,96 @@
+{
+ "calibracion": {
+  "modelo_pax_salen_dia": 1272,
+  "att_2021_pax_dia_rango": [
+   1537,
+   1881
+  ],
+  "factor_implicito": [
+   1.21,
+   1.48
+  ],
+  "nota": "2021 todavía tuvo restricciones por la pandemia: a nivel nacional se registró un 43 % menos que en 2019."
+ },
+ "tendencias_pct_anual": {
+  "nacional_2014_2019": -2.08,
+  "nacional_2016_2019": -7.64,
+  "poblacion_sucre_2012_2024": 1.07
+ },
+ "escenarios_crecimiento": {
+  "Bajo (tendencia ATT 2014-2019)": -2.08,
+  "Base (crece como la población)": 1.07,
+  "Alto (recuperación + turismo)": 3.0
+ },
+ "indice_demanda_2026_100": {
+  "Bajo (tendencia ATT 2014-2019)": {
+   "2026": 100,
+   "2031": 90,
+   "2036": 81,
+   "2041": 73,
+   "2046": 66
+  },
+  "Base (crece como la población)": {
+   "2026": 100,
+   "2031": 105,
+   "2036": 111,
+   "2041": 117,
+   "2046": 124
+  },
+  "Alto (recuperación + turismo)": {
+   "2026": 100,
+   "2031": 116,
+   "2036": 134,
+   "2041": 156,
+   "2046": 181
+  }
+ },
+ "factor_saturacion": {
+  "A1: departamental sola con despacho (12 andenes)": 2.0,
+  "Propuesta: complejo noreste con despacho (12 + 8)": 2.7,
+  "Propuesta + Caza y Pesca activa (12 + 8 + 12)": null
+ },
+ "anio_saturacion": {
+  "A1: departamental sola con despacho (12 andenes)": {
+   "día normal": {
+    "margen": 2.0,
+    "Bajo (tendencia ATT 2014-2019)": "nunca (la demanda baja)",
+    "Base (crece como la población)": 2092,
+    "Alto (recuperación + turismo)": 2050
+   },
+   "temporada alta (x2 en la noche)": {
+    "margen": 1.0,
+    "Bajo (tendencia ATT 2014-2019)": "nunca (la demanda baja)",
+    "Base (crece como la población)": 2026,
+    "Alto (recuperación + turismo)": 2026
+   }
+  },
+  "Propuesta: complejo noreste con despacho (12 + 8)": {
+   "día normal": {
+    "margen": 2.7,
+    "Bajo (tendencia ATT 2014-2019)": "nunca (la demanda baja)",
+    "Base (crece como la población)": 2120,
+    "Alto (recuperación + turismo)": 2060
+   },
+   "temporada alta (x2 en la noche)": {
+    "margen": 1.35,
+    "Bajo (tendencia ATT 2014-2019)": "nunca (la demanda baja)",
+    "Base (crece como la población)": 2055,
+    "Alto (recuperación + turismo)": 2037
+   }
+  },
+  "Propuesta + Caza y Pesca activa (12 + 8 + 12)": {
+   "día normal": {
+    "margen": null,
+    "Bajo (tendencia ATT 2014-2019)": null,
+    "Base (crece como la población)": null,
+    "Alto (recuperación + turismo)": null
+   },
+   "temporada alta (x2 en la noche)": {
+    "margen": null,
+    "Bajo (tendencia ATT 2014-2019)": null,
+    "Base (crece como la población)": null,
+    "Alto (recuperación + turismo)": null
+   }
+  }
+ }
+}

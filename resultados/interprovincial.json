@@ -1,0 +1,223 @@
+{
+ "supuestos": {
+  "asientos": 40,
+  "ocupacion_asis": 0.3,
+  "informados_asis": 0.3,
+  "informados_tobe": 0.7,
+  "costo_km_Bs": 8.08,
+  "tipos": {
+   "corto (hasta 80 km)": {
+    "pax": 288,
+    "km": 65,
+    "operadores": 6
+   },
+   "medio (80 a 200 km)": {
+    "pax": 202,
+    "km": 140,
+    "operadores": 5
+   },
+   "largo (más de 200 km)": {
+    "pax": 86,
+    "km": 300,
+    "operadores": 3
+   }
+  },
+  "dias_simulados": 400
+ },
+ "tipos": {
+  "corto (hasta 80 km)": {
+   "AS-IS": {
+    "salidas_dia": 24.0,
+    "ocupacion_pct": 29.6,
+    "espera_media_min": 24.6,
+    "espera_p95_min": 39.4,
+    "costo_por_pasajero_Bs": 88.8,
+    "costo_dia_Bs": 25202
+   },
+   "Solo información (horarios de hoy publicados)": {
+    "salidas_dia": 24.0,
+    "ocupacion_pct": 29.9,
+    "espera_media_min": 17.9,
+    "espera_p95_min": 30.8,
+    "costo_por_pasajero_Bs": 87.8,
+    "costo_dia_Bs": 25202
+   },
+   "Rol compartido, ocupación meta 40 %": {
+    "salidas_dia": 18.0,
+    "ocupacion_pct": 39.8,
+    "espera_media_min": 20.9,
+    "espera_p95_min": 41.4,
+    "costo_por_pasajero_Bs": 66.0,
+    "costo_dia_Bs": 18901
+   },
+   "Rol compartido, ocupación meta 50 %": {
+    "salidas_dia": 14.0,
+    "ocupacion_pct": 51.0,
+    "espera_media_min": 24.0,
+    "espera_p95_min": 54.0,
+    "costo_por_pasajero_Bs": 51.4,
+    "costo_dia_Bs": 14701
+   },
+   "Rol compartido, ocupación meta 60 %": {
+    "salidas_dia": 12.0,
+    "ocupacion_pct": 59.4,
+    "espera_media_min": 26.6,
+    "espera_p95_min": 63.4,
+    "costo_por_pasajero_Bs": 44.2,
+    "costo_dia_Bs": 12601
+   },
+   "Rol compartido, ocupación meta 70 %": {
+    "salidas_dia": 10.0,
+    "ocupacion_pct": 71.1,
+    "espera_media_min": 30.2,
+    "espera_p95_min": 74.9,
+    "costo_por_pasajero_Bs": 36.9,
+    "costo_dia_Bs": 10501
+   }
+  },
+  "medio (80 a 200 km)": {
+   "AS-IS": {
+    "salidas_dia": 17.0,
+    "ocupacion_pct": 28.9,
+    "espera_media_min": 33.2,
+    "espera_p95_min": 56.2,
+    "costo_por_pasajero_Bs": 195.5,
+    "costo_dia_Bs": 38449
+   },
+   "Solo información (horarios de hoy publicados)": {
+    "salidas_dia": 17.0,
+    "ocupacion_pct": 29.3,
+    "espera_media_min": 21.9,
+    "espera_p95_min": 44.5,
+    "costo_por_pasajero_Bs": 193.0,
+    "costo_dia_Bs": 38449
+   },
+   "Rol compartido, ocupación meta 40 %": {
+    "salidas_dia": 13.0,
+    "ocupacion_pct": 38.2,
+    "espera_media_min": 25.7,
+    "espera_p95_min": 57.9,
+    "costo_por_pasajero_Bs": 148.0,
+    "costo_dia_Bs": 29402
+   },
+   "Rol compartido, ocupación meta 50 %": {
+    "salidas_dia": 10.0,
+    "ocupacion_pct": 49.5,
+    "espera_media_min": 30.2,
+    "espera_p95_min": 73.8,
+    "costo_por_pasajero_Bs": 114.2,
+    "costo_dia_Bs": 22617
+   },
+   "Rol compartido, ocupación meta 60 %": {
+    "salidas_dia": 8.0,
+    "ocupacion_pct": 61.6,
+    "espera_media_min": 35.3,
+    "espera_p95_min": 99.7,
+    "costo_por_pasajero_Bs": 91.8,
+    "costo_dia_Bs": 18094
+   },
+   "Rol compartido, ocupación meta 70 %": {
+    "salidas_dia": 7.0,
+    "ocupacion_pct": 70.3,
+    "espera_media_min": 39.0,
+    "espera_p95_min": 116.0,
+    "costo_por_pasajero_Bs": 80.5,
+    "costo_dia_Bs": 15832
+   }
+  },
+  "largo (más de 200 km)": {
+   "AS-IS": {
+    "salidas_dia": 7.0,
+    "ocupacion_pct": 28.8,
+    "espera_media_min": 72.6,
+    "espera_p95_min": 601.2,
+    "costo_por_pasajero_Bs": 420.5,
+    "costo_dia_Bs": 33926
+   },
+   "Solo información (horarios de hoy publicados)": {
+    "salidas_dia": 7.0,
+    "ocupacion_pct": 29.9,
+    "espera_media_min": 37.7,
+    "espera_p95_min": 112.4,
+    "costo_por_pasajero_Bs": 405.2,
+    "costo_dia_Bs": 33926
+   },
+   "Rol compartido, ocupación meta 40 %": {
+    "salidas_dia": 5.0,
+    "ocupacion_pct": 41.5,
+    "espera_media_min": 48.3,
+    "espera_p95_min": 157.2,
+    "costo_por_pasajero_Bs": 291.9,
+    "costo_dia_Bs": 24232
+   },
+   "Rol compartido, ocupación meta 50 %": {
+    "salidas_dia": 4.0,
+    "ocupacion_pct": 51.5,
+    "espera_media_min": 58.1,
+    "espera_p95_min": 210.4,
+    "costo_por_pasajero_Bs": 235.4,
+    "costo_dia_Bs": 19386
+   },
+   "Rol compartido, ocupación meta 60 %": {
+    "salidas_dia": 4.0,
+    "ocupacion_pct": 51.5,
+    "espera_media_min": 58.1,
+    "espera_p95_min": 210.4,
+    "costo_por_pasajero_Bs": 235.4,
+    "costo_dia_Bs": 19386
+   },
+   "Rol compartido, ocupación meta 70 %": {
+    "salidas_dia": 3.0,
+    "ocupacion_pct": 67.6,
+    "espera_media_min": 75.1,
+    "espera_p95_min": 603.3,
+    "costo_por_pasajero_Bs": 179.2,
+    "costo_dia_Bs": 14540
+   }
+  }
+ },
+ "total": {
+  "AS-IS": {
+   "salidas_dia": 48.0,
+   "ocupacion_pct": 30.0,
+   "espera_media_min": 34.8,
+   "costo_dia_Bs": 97577,
+   "ahorro_dia_Bs": 0
+  },
+  "Solo información (horarios de hoy publicados)": {
+   "salidas_dia": 48.0,
+   "ocupacion_pct": 30.0,
+   "espera_media_min": 22.3,
+   "costo_dia_Bs": 97577,
+   "ahorro_dia_Bs": 0
+  },
+  "Rol compartido, ocupación meta 40 %": {
+   "salidas_dia": 36.0,
+   "ocupacion_pct": 40.0,
+   "espera_media_min": 26.7,
+   "costo_dia_Bs": 72535,
+   "ahorro_dia_Bs": 25042
+  },
+  "Rol compartido, ocupación meta 50 %": {
+   "salidas_dia": 28.0,
+   "ocupacion_pct": 51.4,
+   "espera_media_min": 31.3,
+   "costo_dia_Bs": 56704,
+   "ahorro_dia_Bs": 40873
+  },
+  "Rol compartido, ocupación meta 60 %": {
+   "salidas_dia": 24.0,
+   "ocupacion_pct": 60.0,
+   "espera_media_min": 34.4,
+   "costo_dia_Bs": 50081,
+   "ahorro_dia_Bs": 47496
+  },
+  "Rol compartido, ocupación meta 70 %": {
+   "salidas_dia": 20.0,
+   "ocupacion_pct": 72.0,
+   "espera_media_min": 40.0,
+   "costo_dia_Bs": 40873,
+   "ahorro_dia_Bs": 56704
+  }
+ }
+}
