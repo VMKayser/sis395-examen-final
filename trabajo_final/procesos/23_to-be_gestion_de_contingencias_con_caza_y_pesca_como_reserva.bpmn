@@ -86,6 +86,8 @@
 <bpmn:sequenceFlow id="P23_f11" sourceRef="t4" targetRef="m"/>
 <bpmn:textAnnotation id="P23_n0"><bpmn:text>Con el plan, si la departamental no está disponible no queda ningún bus en la calle (simulación E5)</bpmn:text></bpmn:textAnnotation>
 <bpmn:association id="P23_n0_a" sourceRef="t6" targetRef="P23_n0"/>
+<bpmn:textAnnotation id="P23_n1"><bpmn:text>Más grande no basta: aun con andenes ilimitados cuesta Bs 26 mil por día más que la continuidad. Como sede fija conviene recién con 2,2 veces las salidas de hoy (caza_y_pesca.py)</bpmn:text></bpmn:textAnnotation>
+<bpmn:association id="P23_n1_a" sourceRef="t3" targetRef="P23_n1"/>
 </bpmn:process>
 <bpmndi:BPMNDiagram id="P23_dia" name="23 TO-BE Gestión de contingencias con Caza y Pesca como reserva"><bpmndi:BPMNPlane id="P23_plane" bpmnElement="P23_colab">
 <bpmndi:BPMNShape id="P23_pool0_di" bpmnElement="P23_pool0" isHorizontal="true"><dc:Bounds x="0" y="0" width="1535" height="710"/></bpmndi:BPMNShape>
@@ -118,4 +120,6 @@
 <bpmndi:BPMNEdge id="P23_f11_di" bpmnElement="P23_f11"><di:waypoint x="670" y="498"/><di:waypoint x="705" y="498"/><di:waypoint x="705" y="245"/><di:waypoint x="740" y="245"/></bpmndi:BPMNEdge>
 <bpmndi:BPMNShape id="P23_n0_di" bpmnElement="P23_n0"><dc:Bounds x="1235" y="594" width="220" height="82"/></bpmndi:BPMNShape>
 <bpmndi:BPMNEdge id="P23_n0_a_di" bpmnElement="P23_n0_a"><di:waypoint x="1095" y="591"/><di:waypoint x="1345" y="594"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNShape id="P23_n1_di" bpmnElement="P23_n1"><dc:Bounds x="710" y="417" width="300" height="130"/></bpmndi:BPMNShape>
+<bpmndi:BPMNEdge id="P23_n1_a_di" bpmnElement="P23_n1_a"><di:waypoint x="600" y="426"/><di:waypoint x="860" y="417"/></bpmndi:BPMNEdge>
 </bpmndi:BPMNPlane></bpmndi:BPMNDiagram></bpmn:definitions>

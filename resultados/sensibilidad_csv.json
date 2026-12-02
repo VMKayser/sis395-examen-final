@@ -1,0 +1,126 @@
+{
+ "filas": 53,
+ "filas_que_comparten_destino_y_hora": 35,
+ "repetidas": [
+  {
+   "destino": "Potosí",
+   "hora": "07:00",
+   "filas": 2
+  },
+  {
+   "destino": "Potosí",
+   "hora": "10:00",
+   "filas": 2
+  },
+  {
+   "destino": "Potosí",
+   "hora": "17:00",
+   "filas": 2
+  },
+  {
+   "destino": "Potosí",
+   "hora": "18:00",
+   "filas": 2
+  },
+  {
+   "destino": "Uyuni",
+   "hora": "21:00",
+   "filas": 3
+  },
+  {
+   "destino": "Tupiza",
+   "hora": "19:30",
+   "filas": 2
+  },
+  {
+   "destino": "Villazón",
+   "hora": "20:30",
+   "filas": 3
+  },
+  {
+   "destino": "Oruro",
+   "hora": "21:00",
+   "filas": 2
+  },
+  {
+   "destino": "La Paz",
+   "hora": "19:30",
+   "filas": 2
+  },
+  {
+   "destino": "La Paz",
+   "hora": "20:00",
+   "filas": 4
+  },
+  {
+   "destino": "Santa Cruz",
+   "hora": "16:30",
+   "filas": 2
+  },
+  {
+   "destino": "Santa Cruz",
+   "hora": "19:00",
+   "filas": 2
+  },
+  {
+   "destino": "Santa Cruz",
+   "hora": "20:00",
+   "filas": 3
+  },
+  {
+   "destino": "Cochabamba",
+   "hora": "21:00",
+   "filas": 4
+  }
+ ],
+ "lecturas": [
+  {
+   "lectura": "Cada fila es un servicio distinto (documento)",
+   "salidas": 53,
+   "pico_40min": 17,
+   "bus_min_fuera_de_anden_asis": 75.4,
+   "mejor": "ID-Sur→DEP · ID-La Paz→DEP · ID-Norte→INT · IP-Este→DEP · IP-Sur→DEP · IP-Norte→INT · IP-Noroeste→DEP · despacho coordinado",
+   "mejor_bs_dia": 96607,
+   "hoy_bs_dia": 111852,
+   "b1_bs_dia": 128198,
+   "ahorro_vs_hoy_bs_anio": 5564425,
+   "montecarlo_usa_caza_y_pesca_pct": 2.5
+  },
+  {
+   "lectura": "Se fusionan las repetidas listadas en las dos plataformas",
+   "salidas": 37,
+   "pico_40min": 11,
+   "bus_min_fuera_de_anden_asis": 0.0,
+   "mejor": "ID-Sur→DEP · ID-La Paz→DEP · ID-Norte→DEP · IP-Este→DEP · IP-Sur→DEP · IP-Norte→DEP · IP-Noroeste→DEP · despacho coordinado",
+   "mejor_bs_dia": 77719,
+   "hoy_bs_dia": 79750,
+   "b1_bs_dia": 103717,
+   "ahorro_vs_hoy_bs_anio": 741315,
+   "montecarlo_usa_caza_y_pesca_pct": 0.0
+  },
+  {
+   "lectura": "Se fusiona todo lo que comparte destino y hora",
+   "salidas": 32,
+   "pico_40min": 10,
+   "bus_min_fuera_de_anden_asis": 0.0,
+   "mejor": "ID-Sur→DEP · ID-La Paz→DEP · ID-Norte→DEP · IP-Este→DEP · IP-Sur→DEP · IP-Norte→DEP · IP-Noroeste→DEP · despacho coordinado",
+   "mejor_bs_dia": 72368,
+   "hoy_bs_dia": 74399,
+   "b1_bs_dia": 97343,
+   "ahorro_vs_hoy_bs_anio": 741315,
+   "montecarlo_usa_caza_y_pesca_pct": 0.0
+  },
+  {
+   "lectura": "Con empresa: una salida por empresa publicada; las horas solo de 12Go, una",
+   "salidas": 49,
+   "pico_40min": 15,
+   "bus_min_fuera_de_anden_asis": 26.3,
+   "mejor": "ID-Sur→DEP · ID-La Paz→INT · ID-Norte→DEP · IP-Este→DEP · IP-Sur→DEP · IP-Norte→DEP · IP-Noroeste→DEP · despacho coordinado",
+   "mejor_bs_dia": 92008,
+   "hoy_bs_dia": 101557,
+   "b1_bs_dia": 120541,
+   "ahorro_vs_hoy_bs_anio": 3485385,
+   "montecarlo_usa_caza_y_pesca_pct": 2.2
+  }
+ ]
+}

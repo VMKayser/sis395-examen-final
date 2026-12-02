@@ -1,0 +1,48 @@
+destino,operador,salida,llegada,clase,precio_usd,url
+Potosí,Transtin Dil Rey,07:00,11:00,Normal,8,https://www.ticketsbolivia.com/travel-by-bus/sucre-potosi.php
+Potosí,Transtin Dil Rey,17:00,21:00,Normal,8,https://www.ticketsbolivia.com/travel-by-bus/sucre-potosi.php
+Potosí,Transtin Dil Rey,10:00,14:00,Normal,8,https://www.ticketsbolivia.com/travel-by-bus/sucre-potosi.php
+Potosí,Transtin Dil Rey,13:00,17:00,Normal,8,https://www.ticketsbolivia.com/travel-by-bus/sucre-potosi.php
+Potosí,Transtin Dil Rey,18:00,22:00,Normal,8,https://www.ticketsbolivia.com/travel-by-bus/sucre-potosi.php
+Potosí,Trans Emperador,16:00,20:00,Normal,7,https://www.ticketsbolivia.com/travel-by-bus/sucre-potosi.php
+Potosí,Trans Emperador,18:00,22:00,Normal,7,https://www.ticketsbolivia.com/travel-by-bus/sucre-potosi.php
+Potosí,Trans Emperador,07:00,11:00,Normal,7,https://www.ticketsbolivia.com/travel-by-bus/sucre-potosi.php
+Potosí,Trans Emperador,12:30,16:30,Normal,7,https://www.ticketsbolivia.com/travel-by-bus/sucre-potosi.php
+Potosí,Trans Emperador,17:00,21:00,Normal,7,https://www.ticketsbolivia.com/travel-by-bus/sucre-potosi.php
+Potosí,Trans Emperador,19:00,23:00,Normal,7,https://www.ticketsbolivia.com/travel-by-bus/sucre-potosi.php
+Potosí,Trans Emperador,06:00,10:00,Normal,7,https://www.ticketsbolivia.com/travel-by-bus/sucre-potosi.php
+Potosí,Trans Emperador,10:00,14:00,Normal,7,https://www.ticketsbolivia.com/travel-by-bus/sucre-potosi.php
+Uyuni,Exp. 11 de Julio,20:00,04:00,Cama,25,https://www.ticketsbolivia.com/travel-by-bus/sucre-uyuni.php
+Uyuni,Autobuses Emperador,22:00,06:00,Cama,24,https://www.ticketsbolivia.com/travel-by-bus/sucre-uyuni.php
+Uyuni,6 de Octubre,21:00,05:00,Cama,24,https://www.ticketsbolivia.com/travel-by-bus/sucre-uyuni.php
+Tupiza,Trans Villazon,20:30,05:30,,,https://www.ticketsbolivia.com/travel-by-bus/sucre-tupiza.php
+Tupiza,Trans del Sur 1,20:30,05:30,,,https://www.ticketsbolivia.com/travel-by-bus/sucre-tupiza.php
+Tupiza,Real Audiencia,20:00,04:30,,,https://www.ticketsbolivia.com/travel-by-bus/sucre-tupiza.php
+Tupiza,6 de Octubre,19:30,04:30,,,https://www.ticketsbolivia.com/travel-by-bus/sucre-tupiza.php
+Tupiza,6 de Octubre,19:30,04:30,,,https://www.ticketsbolivia.com/travel-by-bus/sucre-tupiza.php
+Villazón,Trans Villazon,20:30,06:30,,,https://www.ticketsbolivia.com/travel-by-bus/sucre-villazon.php
+Villazón,Trans del Sur 1,20:30,06:30,,,https://www.ticketsbolivia.com/travel-by-bus/sucre-villazon.php
+Villazón,Real Audiencia,20:00,06:00,,,https://www.ticketsbolivia.com/travel-by-bus/sucre-villazon.php
+Villazón,6 de Octubre,20:30,06:30,,,https://www.ticketsbolivia.com/travel-by-bus/sucre-villazon.php
+Tarija,Linea Emperador,20:00,06:00,,,https://www.ticketsbolivia.com/travel-by-bus/sucre-tarija.php
+Tarija,Andes Bus,19:30,05:30,,,https://www.ticketsbolivia.com/travel-by-bus/sucre-tarija.php
+Oruro,Trans Azul,21:00,05:00,,,https://www.ticketsbolivia.com/travel-by-bus/sucre-oruro.php
+Oruro,Flota Challapata,21:00,05:00,,,https://www.ticketsbolivia.com/travel-by-bus/sucre-oruro.php
+Oruro,Andes Bus,21:30,05:30,,,https://www.ticketsbolivia.com/travel-by-bus/sucre-oruro.php
+La Paz,Transportes el Dorado,20:00,07:00,Cama,31,https://www.ticketsbolivia.com/travel-by-bus/sucre-la_paz.php
+La Paz,Trans Copacabana S.A.,19:30,06:30,Cama,31,https://www.ticketsbolivia.com/travel-by-bus/sucre-la_paz.php
+La Paz,Trans Copacabana 1 MEM,19:30,06:30,Cama,31,https://www.ticketsbolivia.com/travel-by-bus/sucre-la_paz.php
+La Paz,Flota Emperador,20:00,07:00,Cama,28,https://www.ticketsbolivia.com/travel-by-bus/sucre-la_paz.php
+La Paz,Expreso Tequila Pluss,20:00,07:00,Cama,23,https://www.ticketsbolivia.com/travel-by-bus/sucre-la_paz.php
+La Paz,Expreso Tequila Pluss,19:00,06:00,Cama,23,https://www.ticketsbolivia.com/travel-by-bus/sucre-la_paz.php
+Santa Cruz,Sin Fronteras,20:00,09:00,,,https://www.ticketsbolivia.com/travel-by-bus/sucre-santa_cruz.php
+Santa Cruz,Flota Emperador,19:00,08:00,,,https://www.ticketsbolivia.com/travel-by-bus/sucre-santa_cruz.php
+Santa Cruz,Flota Capital,16:00,05:00,,,https://www.ticketsbolivia.com/travel-by-bus/sucre-santa_cruz.php
+Santa Cruz,Expreso Tequila Pluss,19:00,06:00,,,https://www.ticketsbolivia.com/travel-by-bus/sucre-santa_cruz.php
+Santa Cruz,Expreso Tequila Pluss,20:00,07:00,,,https://www.ticketsbolivia.com/travel-by-bus/sucre-santa_cruz.php
+Santa Cruz,El Chaqueño,18:00,07:00,,,https://www.ticketsbolivia.com/travel-by-bus/sucre-santa_cruz.php
+Santa Cruz,El Chaqueño,19:00,08:00,,,https://www.ticketsbolivia.com/travel-by-bus/sucre-santa_cruz.php
+Santa Cruz,6 de Octubre,16:30,05:30,,,https://www.ticketsbolivia.com/travel-by-bus/sucre-santa_cruz.php
+Cochabamba,Transportes el Dorado,21:00,05:30,,,https://www.ticketsbolivia.com/travel-by-bus/sucre-cochabamba.php
+Cochabamba,Trans Copacabana S.A.,21:00,05:30,,,https://www.ticketsbolivia.com/travel-by-bus/sucre-cochabamba.php
+Cochabamba,Real Audiencia,21:00,04:00,,,https://www.ticketsbolivia.com/travel-by-bus/sucre-cochabamba.php

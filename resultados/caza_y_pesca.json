@@ -1,0 +1,683 @@
+{
+ "fuentes": "Correo del Sur 11-01-2017, 02-07-2023, 14-04-2026; ANV 08-07-2025; Wikipedia (terminal actual: 10 carriles, 20 buses)",
+ "tamanos": {
+  "12": {
+   "mejor": "ID-Sur→DEP · ID-La Paz→DEP · ID-Norte→INT · IP-Este→DEP · IP-Sur→DEP · IP-Norte→INT · IP-Noroeste→DEP · despacho coordinado",
+   "mejor_usa_nueva": false,
+   "mejor_bs_dia": 96607,
+   "A1": {
+    "bs_dia": 99922,
+    "puesto": 47,
+    "andenes_faltantes": 0.8,
+    "acceso": 58924,
+    "operacion": 19997,
+    "externalidad": 11140,
+    "transbordos": 931,
+    "fijos": 5500,
+    "sistema": 1180,
+    "andenes": 2250
+   },
+   "B1": {
+    "bs_dia": 128198,
+    "puesto": 2917,
+    "andenes_faltantes": 0.8,
+    "acceso": 71202,
+    "operacion": 21270,
+    "externalidad": 11849,
+    "transbordos": 2029,
+    "fijos": 18418,
+    "sistema": 1180,
+    "andenes": 2250
+   },
+   "C1": {
+    "bs_dia": 124260,
+    "puesto": 2093,
+    "andenes_faltantes": 0.0,
+    "acceso": 72016,
+    "operacion": 18213,
+    "externalidad": 10147,
+    "transbordos": 1286,
+    "fijos": 21418,
+    "sistema": 1180,
+    "andenes": 0
+   }
+  },
+  "20": {
+   "mejor": "ID-Sur→DEP · ID-La Paz→DEP · ID-Norte→INT · IP-Este→DEP · IP-Sur→DEP · IP-Norte→INT · IP-Noroeste→DEP · despacho coordinado",
+   "mejor_usa_nueva": false,
+   "mejor_bs_dia": 96607,
+   "A1": {
+    "bs_dia": 99922,
+    "puesto": 47,
+    "andenes_faltantes": 0.8,
+    "acceso": 58924,
+    "operacion": 19997,
+    "externalidad": 11140,
+    "transbordos": 931,
+    "fijos": 5500,
+    "sistema": 1180,
+    "andenes": 2250
+   },
+   "B1": {
+    "bs_dia": 125948,
+    "puesto": 2686,
+    "andenes_faltantes": 0.0,
+    "acceso": 71202,
+    "operacion": 21270,
+    "externalidad": 11849,
+    "transbordos": 2029,
+    "fijos": 18418,
+    "sistema": 1180,
+    "andenes": 0
+   },
+   "C1": {
+    "bs_dia": 124260,
+    "puesto": 2256,
+    "andenes_faltantes": 0.0,
+    "acceso": 72016,
+    "operacion": 18213,
+    "externalidad": 10147,
+    "transbordos": 1286,
+    "fijos": 21418,
+    "sistema": 1180,
+    "andenes": 0
+   }
+  },
+  "30": {
+   "mejor": "ID-Sur→DEP · ID-La Paz→DEP · ID-Norte→INT · IP-Este→DEP · IP-Sur→DEP · IP-Norte→INT · IP-Noroeste→DEP · despacho coordinado",
+   "mejor_usa_nueva": false,
+   "mejor_bs_dia": 96607,
+   "A1": {
+    "bs_dia": 99922,
+    "puesto": 47,
+    "andenes_faltantes": 0.8,
+    "acceso": 58924,
+    "operacion": 19997,
+    "externalidad": 11140,
+    "transbordos": 931,
+    "fijos": 5500,
+    "sistema": 1180,
+    "andenes": 2250
+   },
+   "B1": {
+    "bs_dia": 125948,
+    "puesto": 2686,
+    "andenes_faltantes": 0.0,
+    "acceso": 71202,
+    "operacion": 21270,
+    "externalidad": 11849,
+    "transbordos": 2029,
+    "fijos": 18418,
+    "sistema": 1180,
+    "andenes": 0
+   },
+   "C1": {
+    "bs_dia": 124260,
+    "puesto": 2256,
+    "andenes_faltantes": 0.0,
+    "acceso": 72016,
+    "operacion": 18213,
+    "externalidad": 10147,
+    "transbordos": 1286,
+    "fijos": 21418,
+    "sistema": 1180,
+    "andenes": 0
+   }
+  },
+  "40": {
+   "mejor": "ID-Sur→DEP · ID-La Paz→DEP · ID-Norte→INT · IP-Este→DEP · IP-Sur→DEP · IP-Norte→INT · IP-Noroeste→DEP · despacho coordinado",
+   "mejor_usa_nueva": false,
+   "mejor_bs_dia": 96607,
+   "A1": {
+    "bs_dia": 99922,
+    "puesto": 47,
+    "andenes_faltantes": 0.8,
+    "acceso": 58924,
+    "operacion": 19997,
+    "externalidad": 11140,
+    "transbordos": 931,
+    "fijos": 5500,
+    "sistema": 1180,
+    "andenes": 2250
+   },
+   "B1": {
+    "bs_dia": 125948,
+    "puesto": 2686,
+    "andenes_faltantes": 0.0,
+    "acceso": 71202,
+    "operacion": 21270,
+    "externalidad": 11849,
+    "transbordos": 2029,
+    "fijos": 18418,
+    "sistema": 1180,
+    "andenes": 0
+   },
+   "C1": {
+    "bs_dia": 124260,
+    "puesto": 2256,
+    "andenes_faltantes": 0.0,
+    "acceso": 72016,
+    "operacion": 18213,
+    "externalidad": 10147,
+    "transbordos": 1286,
+    "fijos": 21418,
+    "sistema": 1180,
+    "andenes": 0
+   }
+  },
+  "60": {
+   "mejor": "ID-Sur→DEP · ID-La Paz→DEP · ID-Norte→INT · IP-Este→DEP · IP-Sur→DEP · IP-Norte→INT · IP-Noroeste→DEP · despacho coordinado",
+   "mejor_usa_nueva": false,
+   "mejor_bs_dia": 96607,
+   "A1": {
+    "bs_dia": 99922,
+    "puesto": 47,
+    "andenes_faltantes": 0.8,
+    "acceso": 58924,
+    "operacion": 19997,
+    "externalidad": 11140,
+    "transbordos": 931,
+    "fijos": 5500,
+    "sistema": 1180,
+    "andenes": 2250
+   },
+   "B1": {
+    "bs_dia": 125948,
+    "puesto": 2686,
+    "andenes_faltantes": 0.0,
+    "acceso": 71202,
+    "operacion": 21270,
+    "externalidad": 11849,
+    "transbordos": 2029,
+    "fijos": 18418,
+    "sistema": 1180,
+    "andenes": 0
+   },
+   "C1": {
+    "bs_dia": 124260,
+    "puesto": 2256,
+    "andenes_faltantes": 0.0,
+    "acceso": 72016,
+    "operacion": 18213,
+    "externalidad": 10147,
+    "transbordos": 1286,
+    "fijos": 21418,
+    "sistema": 1180,
+    "andenes": 0
+   }
+  },
+  "999": {
+   "mejor": "ID-Sur→DEP · ID-La Paz→DEP · ID-Norte→INT · IP-Este→DEP · IP-Sur→DEP · IP-Norte→INT · IP-Noroeste→DEP · despacho coordinado",
+   "mejor_usa_nueva": false,
+   "mejor_bs_dia": 96607,
+   "A1": {
+    "bs_dia": 99922,
+    "puesto": 47,
+    "andenes_faltantes": 0.8,
+    "acceso": 58924,
+    "operacion": 19997,
+    "externalidad": 11140,
+    "transbordos": 931,
+    "fijos": 5500,
+    "sistema": 1180,
+    "andenes": 2250
+   },
+   "B1": {
+    "bs_dia": 125948,
+    "puesto": 2686,
+    "andenes_faltantes": 0.0,
+    "acceso": 71202,
+    "operacion": 21270,
+    "externalidad": 11849,
+    "transbordos": 2029,
+    "fijos": 18418,
+    "sistema": 1180,
+    "andenes": 0
+   },
+   "C1": {
+    "bs_dia": 124260,
+    "puesto": 2256,
+    "andenes_faltantes": 0.0,
+    "acceso": 72016,
+    "operacion": 18213,
+    "externalidad": 10147,
+    "transbordos": 1286,
+    "fijos": 21418,
+    "sistema": 1180,
+    "andenes": 0
+   }
+  }
+ },
+ "montecarlo": {
+  "12": 1.8,
+  "40": 2.7,
+  "999": 3.9
+ },
+ "crecimiento": {
+  "1.0": {
+   "12": {
+    "mejor": "ID-Sur→DEP · ID-La Paz→DEP · ID-Norte→INT · IP-Este→DEP · IP-Sur→DEP · IP-Norte→INT · IP-Noroeste→DEP · despacho coordinado",
+    "mejor_usa_nueva": false,
+    "mejor_bs_dia": 96607,
+    "A1": {
+     "bs_dia": 99922,
+     "puesto": 47,
+     "andenes_faltantes": 0.8,
+     "acceso": 58924,
+     "operacion": 19997,
+     "externalidad": 11140,
+     "transbordos": 931,
+     "fijos": 5500,
+     "sistema": 1180,
+     "andenes": 2250
+    },
+    "B1": {
+     "bs_dia": 128198,
+     "puesto": 2917,
+     "andenes_faltantes": 0.8,
+     "acceso": 71202,
+     "operacion": 21270,
+     "externalidad": 11849,
+     "transbordos": 2029,
+     "fijos": 18418,
+     "sistema": 1180,
+     "andenes": 2250
+    },
+    "C1": {
+     "bs_dia": 124260,
+     "puesto": 2093,
+     "andenes_faltantes": 0.0,
+     "acceso": 72016,
+     "operacion": 18213,
+     "externalidad": 10147,
+     "transbordos": 1286,
+     "fijos": 21418,
+     "sistema": 1180,
+     "andenes": 0
+    }
+   },
+   "40": {
+    "mejor": "ID-Sur→DEP · ID-La Paz→DEP · ID-Norte→INT · IP-Este→DEP · IP-Sur→DEP · IP-Norte→INT · IP-Noroeste→DEP · despacho coordinado",
+    "mejor_usa_nueva": false,
+    "mejor_bs_dia": 96607,
+    "A1": {
+     "bs_dia": 99922,
+     "puesto": 47,
+     "andenes_faltantes": 0.8,
+     "acceso": 58924,
+     "operacion": 19997,
+     "externalidad": 11140,
+     "transbordos": 931,
+     "fijos": 5500,
+     "sistema": 1180,
+     "andenes": 2250
+    },
+    "B1": {
+     "bs_dia": 125948,
+     "puesto": 2686,
+     "andenes_faltantes": 0.0,
+     "acceso": 71202,
+     "operacion": 21270,
+     "externalidad": 11849,
+     "transbordos": 2029,
+     "fijos": 18418,
+     "sistema": 1180,
+     "andenes": 0
+    },
+    "C1": {
+     "bs_dia": 124260,
+     "puesto": 2256,
+     "andenes_faltantes": 0.0,
+     "acceso": 72016,
+     "operacion": 18213,
+     "externalidad": 10147,
+     "transbordos": 1286,
+     "fijos": 21418,
+     "sistema": 1180,
+     "andenes": 0
+    }
+   }
+  },
+  "1.5": {
+   "12": {
+    "mejor": "ID-Sur→DEP · ID-La Paz→DEP · ID-Norte→INT · IP-Este→INT · IP-Sur→INT · IP-Norte→INT · IP-Noroeste→INT · despacho coordinado",
+    "mejor_usa_nueva": false,
+    "mejor_bs_dia": 134180,
+    "A1": {
+     "bs_dia": 147381,
+     "puesto": 91,
+     "andenes_faltantes": 7.1,
+     "acceso": 79045,
+     "operacion": 25271,
+     "externalidad": 14079,
+     "transbordos": 931,
+     "fijos": 5500,
+     "sistema": 1180,
+     "andenes": 21375
+    },
+    "B1": {
+     "bs_dia": 182786,
+     "puesto": 4354,
+     "andenes_faltantes": 7.1,
+     "acceso": 97462,
+     "operacion": 27180,
+     "externalidad": 15142,
+     "transbordos": 2029,
+     "fijos": 18418,
+     "sistema": 1180,
+     "andenes": 21375
+    },
+    "C1": {
+     "bs_dia": 171110,
+     "puesto": 2143,
+     "andenes_faltantes": 4.6,
+     "acceso": 96770,
+     "operacion": 23289,
+     "externalidad": 12974,
+     "transbordos": 1528,
+     "fijos": 21418,
+     "sistema": 1180,
+     "andenes": 13950
+    }
+   },
+   "40": {
+    "mejor": "ID-Sur→DEP · ID-La Paz→DEP · ID-Norte→INT · IP-Este→INT · IP-Sur→INT · IP-Norte→INT · IP-Noroeste→INT · despacho coordinado",
+    "mejor_usa_nueva": false,
+    "mejor_bs_dia": 134180,
+    "A1": {
+     "bs_dia": 147381,
+     "puesto": 91,
+     "andenes_faltantes": 7.1,
+     "acceso": 79045,
+     "operacion": 25271,
+     "externalidad": 14079,
+     "transbordos": 931,
+     "fijos": 5500,
+     "sistema": 1180,
+     "andenes": 21375
+    },
+    "B1": {
+     "bs_dia": 161411,
+     "puesto": 1569,
+     "andenes_faltantes": 0.0,
+     "acceso": 97462,
+     "operacion": 27180,
+     "externalidad": 15142,
+     "transbordos": 2029,
+     "fijos": 18418,
+     "sistema": 1180,
+     "andenes": 0
+    },
+    "C1": {
+     "bs_dia": 157160,
+     "puesto": 940,
+     "andenes_faltantes": 0.0,
+     "acceso": 96770,
+     "operacion": 23289,
+     "externalidad": 12974,
+     "transbordos": 1528,
+     "fijos": 21418,
+     "sistema": 1180,
+     "andenes": 0
+    }
+   }
+  },
+  "2.0": {
+   "12": {
+    "mejor": "ID-Sur→DEP · ID-La Paz→DEP · ID-Norte→INT · IP-Este→INT · IP-Sur→DEP · IP-Norte→INT · IP-Noroeste→INT · despacho coordinado",
+    "mejor_usa_nueva": false,
+    "mejor_bs_dia": 178998,
+    "A1": {
+     "bs_dia": 194839,
+     "puesto": 156,
+     "andenes_faltantes": 13.5,
+     "acceso": 99166,
+     "operacion": 30545,
+     "externalidad": 17017,
+     "transbordos": 931,
+     "fijos": 5500,
+     "sistema": 1180,
+     "andenes": 40500
+    },
+    "B1": {
+     "bs_dia": 237374,
+     "puesto": 4761,
+     "andenes_faltantes": 13.5,
+     "acceso": 123722,
+     "operacion": 33090,
+     "externalidad": 18435,
+     "transbordos": 2029,
+     "fijos": 18418,
+     "sistema": 1180,
+     "andenes": 40500
+    },
+    "C1": {
+     "bs_dia": 218634,
+     "puesto": 1942,
+     "andenes_faltantes": 9.5,
+     "acceso": 121525,
+     "operacion": 28364,
+     "externalidad": 15802,
+     "transbordos": 1770,
+     "fijos": 21418,
+     "sistema": 1180,
+     "andenes": 28575
+    }
+   },
+   "40": {
+    "mejor": "ID-Sur→DEP · ID-La Paz→DEP · ID-Norte→INT · IP-Este→INT · IP-Sur→DEP · IP-Norte→INT · IP-Noroeste→INT · despacho coordinado",
+    "mejor_usa_nueva": false,
+    "mejor_bs_dia": 178998,
+    "A1": {
+     "bs_dia": 194839,
+     "puesto": 634,
+     "andenes_faltantes": 13.5,
+     "acceso": 99166,
+     "operacion": 30545,
+     "externalidad": 17017,
+     "transbordos": 931,
+     "fijos": 5500,
+     "sistema": 1180,
+     "andenes": 40500
+    },
+    "B1": {
+     "bs_dia": 196874,
+     "puesto": 857,
+     "andenes_faltantes": 0.0,
+     "acceso": 123722,
+     "operacion": 33090,
+     "externalidad": 18435,
+     "transbordos": 2029,
+     "fijos": 18418,
+     "sistema": 1180,
+     "andenes": 0
+    },
+    "C1": {
+     "bs_dia": 190059,
+     "puesto": 348,
+     "andenes_faltantes": 0.0,
+     "acceso": 121525,
+     "operacion": 28364,
+     "externalidad": 15802,
+     "transbordos": 1770,
+     "fijos": 21418,
+     "sistema": 1180,
+     "andenes": 0
+    }
+   }
+  },
+  "2.5": {
+   "12": {
+    "mejor": "ID-Sur→DEP · ID-La Paz→DEP · ID-Norte→INT · IP-Este→DEP · IP-Sur→DEP · IP-Norte→INT · IP-Noroeste→INT · despacho coordinado",
+    "mejor_usa_nueva": false,
+    "mejor_bs_dia": 225913,
+    "A1": {
+     "bs_dia": 242298,
+     "puesto": 165,
+     "andenes_faltantes": 19.9,
+     "acceso": 119287,
+     "operacion": 35819,
+     "externalidad": 19955,
+     "transbordos": 931,
+     "fijos": 5500,
+     "sistema": 1180,
+     "andenes": 59625
+    },
+    "B1": {
+     "bs_dia": 291963,
+     "puesto": 4863,
+     "andenes_faltantes": 19.9,
+     "acceso": 149982,
+     "operacion": 39001,
+     "externalidad": 21727,
+     "transbordos": 2029,
+     "fijos": 18418,
+     "sistema": 1180,
+     "andenes": 59625
+    },
+    "C1": {
+     "bs_dia": 266158,
+     "puesto": 1828,
+     "andenes_faltantes": 14.4,
+     "acceso": 146279,
+     "operacion": 33440,
+     "externalidad": 18630,
+     "transbordos": 2012,
+     "fijos": 21418,
+     "sistema": 1180,
+     "andenes": 43200
+    }
+   },
+   "40": {
+    "mejor": "ID-Sur→NUE · ID-La Paz→DEP · ID-Norte→INT · IP-Este→NUE · IP-Sur→DEP · IP-Norte→INT · IP-Noroeste→DEP · despacho coordinado",
+    "mejor_usa_nueva": true,
+    "mejor_bs_dia": 218417,
+    "A1": {
+     "bs_dia": 242298,
+     "puesto": 1610,
+     "andenes_faltantes": 19.9,
+     "acceso": 119287,
+     "operacion": 35819,
+     "externalidad": 19955,
+     "transbordos": 931,
+     "fijos": 5500,
+     "sistema": 1180,
+     "andenes": 59625
+    },
+    "B1": {
+     "bs_dia": 232338,
+     "puesto": 846,
+     "andenes_faltantes": 0.0,
+     "acceso": 149982,
+     "operacion": 39001,
+     "externalidad": 21727,
+     "transbordos": 2029,
+     "fijos": 18418,
+     "sistema": 1180,
+     "andenes": 0
+    },
+    "C1": {
+     "bs_dia": 222958,
+     "puesto": 176,
+     "andenes_faltantes": 0.0,
+     "acceso": 146279,
+     "operacion": 33440,
+     "externalidad": 18630,
+     "transbordos": 2012,
+     "fijos": 21418,
+     "sistema": 1180,
+     "andenes": 0
+    }
+   }
+  },
+  "3.0": {
+   "12": {
+    "mejor": "ID-Sur→DEP · ID-La Paz→DEP · ID-Norte→INT · IP-Este→DEP · IP-Sur→DEP · IP-Norte→DEP · IP-Noroeste→DEP · despacho coordinado",
+    "mejor_usa_nueva": false,
+    "mejor_bs_dia": 273288,
+    "A1": {
+     "bs_dia": 289756,
+     "puesto": 167,
+     "andenes_faltantes": 26.2,
+     "acceso": 139408,
+     "operacion": 41093,
+     "externalidad": 22893,
+     "transbordos": 931,
+     "fijos": 5500,
+     "sistema": 1180,
+     "andenes": 78750
+    },
+    "B1": {
+     "bs_dia": 346551,
+     "puesto": 4711,
+     "andenes_faltantes": 26.2,
+     "acceso": 176242,
+     "operacion": 44911,
+     "externalidad": 25020,
+     "transbordos": 2029,
+     "fijos": 18418,
+     "sistema": 1180,
+     "andenes": 78750
+    },
+    "C1": {
+     "bs_dia": 313683,
+     "puesto": 1617,
+     "andenes_faltantes": 19.3,
+     "acceso": 171033,
+     "operacion": 38516,
+     "externalidad": 21457,
+     "transbordos": 2254,
+     "fijos": 21418,
+     "sistema": 1180,
+     "andenes": 57825
+    }
+   },
+   "40": {
+    "mejor": "ID-Sur→NUE · ID-La Paz→NUE · ID-Norte→DEP · IP-Este→DEP · IP-Sur→DEP · IP-Norte→DEP · IP-Noroeste→DEP · despacho coordinado",
+    "mejor_usa_nueva": true,
+    "mejor_bs_dia": 252956,
+    "A1": {
+     "bs_dia": 289756,
+     "puesto": 1949,
+     "andenes_faltantes": 26.2,
+     "acceso": 139408,
+     "operacion": 41093,
+     "externalidad": 22893,
+     "transbordos": 931,
+     "fijos": 5500,
+     "sistema": 1180,
+     "andenes": 78750
+    },
+    "B1": {
+     "bs_dia": 267801,
+     "puesto": 596,
+     "andenes_faltantes": 0.0,
+     "acceso": 176242,
+     "operacion": 44911,
+     "externalidad": 25020,
+     "transbordos": 2029,
+     "fijos": 18418,
+     "sistema": 1180,
+     "andenes": 0
+    },
+    "C1": {
+     "bs_dia": 255858,
+     "puesto": 55,
+     "andenes_faltantes": 0.0,
+     "acceso": 171033,
+     "operacion": 38516,
+     "externalidad": 21457,
+     "transbordos": 2254,
+     "fijos": 21418,
+     "sistema": 1180,
+     "andenes": 0
+    }
+   }
+  }
+ },
+ "disparador": {
+  "20": 2.2,
+  "40": 2.2,
+  "999": 2.2
+ }
+}
