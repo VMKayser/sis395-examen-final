@@ -42,11 +42,18 @@
 - *Pasajes en terminales suben entre 80 y 250 %* (19-12-2025).
 - Notas sobre la nueva terminal del 31-03, 07-04, 08-04, 14-04, 15-04, 16-04 y 17-04-2026; *Repuestos todos los viajes por tierra desde Sucre, pero hay pocos pasajeros* (21-06-2026); *Preparan pruebas de circulación de buses desde y hacia la nueva terminal* (21-07-2026); *El nuevo precio del diésel en Bolivia es de Bs 17,95 el litro* (19-09-2026); *Micreros mantienen tarifa de Bs 4,50* (05-10-2026); *Alcaldía anuncia inserción de recursos para terminal* (06-10-2026); *Gobernación decreta incremento del 35 % en tarifas del transporte interprovincial* (16-10-2026). https://correodelsur.com
 
+- *Alcaldía: Nueva terminal se construirá en Caza y Pesca* (11-01-2017). https://correodelsur.com/local/20170111_alcaldia-nueva-terminal-se-construira-en-caza-y-pesca.html
+- *Prevén para agosto entrega de nueva terminal de buses* (02-07-2023). https://correodelsur.com/local/20230702/preven-para-agosto-entrega-de-nueva-terminal-de-buses.html
+- Agencia de Noticias Violeta. (2025, 8 de julio). *Obra terminada, pero sin acceso ni servicios; Nueva Terminal de Sucre sigue inutilizable*. https://noticiasvioleta.com/obra-terminada-pero-sin-acceso-ni-servicios-nueva-terminal-de-sucre-sigue-inutilizable/
+
 **Datos abiertos y plataformas**
 
 - Colaboradores de OpenStreetMap. (2026). *Red de calles de Sucre* (consulta Overpass del 29-11-2026). Licencia ODbL.
 - 12Go. (2026). *Estación de buses de Sucre*. https://12go.asia/es/station/70559-sucre-bus-station (consulta del 29-11-2026).
 - Tickets Bolivia. (2026). *Rutas desde Sucre*. https://www.ticketsbolivia.com (consulta del 29-11-2026).
+- Tickets Bolivia. (2026). *Horarios por empresa de Sucre a diez destinos y de nueve ciudades a Sucre* (páginas sucre-*.php y *-sucre.php). https://www.ticketsbolivia.com/travel-by-bus/ (consulta del 02-12-2026).
+- Mendoza Silva, C. C. (2023). *Terminal terrestre – Uyuni* [Proyecto de grado, Universidad Mayor de San Andrés]. https://repositorio.umsa.bo/xmlui/handle/123456789/41413
+- Wikipedia. (2026). *Terminal de Ómnibus de Sucre*. https://es.wikipedia.org/wiki/Terminal_de_%C3%93mnibus_de_Sucre (consulta del 02-12-2026).
 - Google. (2025). *GTFS Static Reference*. https://gtfs.org/documentation/schedule/reference/
 
 **Métodos**

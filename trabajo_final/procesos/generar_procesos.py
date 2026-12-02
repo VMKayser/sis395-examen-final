@@ -134,7 +134,7 @@ def p20():
                ["Operador (portal)", "Plataforma de coordinación (sistema)", "Despachador de andén", "Chofer"], [180, 150, 150, 150])
     a.nodo("s", "inicio_tiempo", "Día anterior, 18:00", 0, 0, dy=20)
     a.nodo("t1", "usuario", "Confirmar en el portal las salidas y buses de mañana", 0, 1, dy=20)
-    a.nodo("t2", "servicio", "Asignar turnos de andén por franja", 1, 1)
+    a.nodo("t2", "servicio", "Asignar turnos de andén por franja sin llegar al destino antes de las 05:00", 1, 1)
     a.nodo("t3", "servicio", "Publicar horario y andén en todos los canales", 1, 2)
     a.nodo("ti", "tiempo", "25 min antes de la salida", 1, 3)
     a.nodo("t4", "envio", "Enviar el llamado a andén al chofer", 1, 4)
@@ -144,18 +144,28 @@ def p20():
     a.nodo("t7", "usuario", "Embarcar pasajeros con la lista digital", 0, 6, dy=20)
     a.nodo("t8", "usuario", "Autorizar la salida en la tableta", 2, 6)
     a.nodo("t9", "tarea", "Salir hacia la carretera", 3, 7)
-    a.nodo("t10", "servicio", "Registrar la salida y enviar la planilla a la ATT", 1, 7)
-    a.nodo("e", "fin", "Salida registrada", 1, 8)
+    a.nodo("t10", "envio", "Registrar la salida, enviar la planilla a la ATT y la hora estimada al destino", 1, 8)
+    a.nodo("t11", "recepcion", "Recibir el andén confirmado en destino y avisar al chofer y a los pasajeros", 1, 10)
+    a.nodo("e", "fin", "Salida registrada y llegada coordinada", 1, 11)
+    d = p.pool("Terminal de destino", ["Recepción"], [170])
+    d.nodo("ds", "inicio_mensaje", "Hora estimada recibida", 0, 8)
+    d.nodo("d1", "servicio", "Reservar posición de desembarque; si no hay, prestar un andén de salida vacío", 0, 9)
+    d.nodo("d2", "envio", "Confirmar el andén al origen", 0, 10)
+    d.nodo("de", "fin", "Llegada esperada", 0, 11)
     N = p.nodos
     for x, y in (("s", "t1"), ("t1", "t2"), ("t2", "t3"), ("t3", "ti"), ("ti", "t4"), ("t4", "t5"), ("t5", "g1"),
-                 ("t7", "t8"), ("t8", "t9"), ("t9", "t10"), ("t10", "e")):
+                 ("t7", "t8"), ("t8", "t9"), ("t9", "t10"), ("t10", "t11"), ("t11", "e"), ("ds", "d1"), ("d1", "d2"), ("d2", "de")):
         p.flujo(x, y)
+    p.mensaje("t10", "ds", "hora estimada de llegada", etq_xy=(N["t10"].cx + 8, N["t10"].cy + 250))
+    p.mensaje("d2", "t11", "andén confirmado", etq_xy=(N["d2"].cx + 8, N["t10"].cy + 250))
     p.flujo("g1", "t6", "No", salida="n", entrada="s", etq_xy=(N["g1"].cx + 6, N["g1"].cy - 60))
     p.flujo("g1", "t7", "Sí", salida="e", entrada="o", via=[(N["g1"].cx + 86, N["g1"].cy), (N["g1"].cx + 86, N["t7"].cy)],
             etq_xy=(N["g1"].cx + 32, N["g1"].cy - 22))
     p.flujo("t6", "t7", None, salida="n", entrada="o", via=[(N["t6"].cx, N["t7"].cy)])
     p.nota("t4", "Llamado 25 min antes en vez de 40. Con 12 andenes, la punta estimada baja de 17 a 11 solicitudes simultáneas.", dx=-30, dy=-135, w=250)
     p.nota("e", "Un solo registro digital alimenta a la ATT, al tablero y al plan del mes", dx=-10, dy=150, w=200)
+    p.nota("t2", "El turno casi siempre atrasa la salida unos 20 min; ese atraso cae en La Paz, Villazón y Oruro (red_destinos.py)", dx=40, dy=215, w=300)
+    p.nota("ds", "Con este aviso, en temporada alta Sucre–La Paz la espera fuera de andén en destino baja de 964 a 244 bus-min por noche (viaje_completo.py)", dx=-600, dy=15, w=560, h=70)
     return p
 
 
@@ -243,6 +253,7 @@ def p23():
     for t in ("t2", "t3", "t4"):
         p.flujo(t, "m", None, salida="e", entrada="o", via=[(N["m"].cx - 60, N[t].cy), (N["m"].cx - 60, N["m"].cy)])
     p.nota("t6", "Con el plan, si la departamental no está disponible no queda ningún bus en la calle (simulación E5)", dx=250, dy=0, w=220)
+    p.nota("t3", "Más grande no basta: aun con andenes ilimitados cuesta Bs 26 mil por día más que la continuidad. Como sede fija conviene recién con 2,2 veces las salidas de hoy (caza_y_pesca.py)", dx=260, dy=100, w=300, h=130)
     return p
 
 

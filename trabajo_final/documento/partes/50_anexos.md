@@ -113,3 +113,37 @@ Tabla: #archivos Archivos entregados
 **Gemelo digital.** El archivo `trabajo_final/gemelo/index.html` funciona sin conexión. Compara 12 andenes en la departamental con los 20 previstos del complejo. Distingue los tres puestos de espera, muestra el acceso por zona y permite ajustar los supuestos en las 8.492 configuraciones. Con los parámetros base, la propuesta cuesta Bs 96.607 por día.
 
 **Feed GTFS.** El prototipo incluye 53 viajes, 10 rutas y 11 paradas. Por viaje registra origen y destino, con coordenadas y duraciones aproximadas. Las paradas intermedias se incorporan cuando el operador confirma su orden, horarios y permisos de embarque o desembarque.
+
+## Anexo E. Red de destinos, viaje completo y capacidad de Caza y Pesca
+
+Este anexo se agregó para la defensa. Responde tres preguntas que el cuerpo del trabajo dejaba abiertas: por qué estudiar unos corredores y no otros, si la mejora de Sucre se sostiene en la ciudad de destino y si una terminal de Caza y Pesca más grande cambiaría la conclusión. Los números salen de `modelo/red_destinos.py`, `modelo/viaje_completo.py`, `modelo/sensibilidad_csv.py` y `modelo/caza_y_pesca.py`, con los horarios por empresa publicados por Tickets Bolivia (consulta del 02-12-2026).
+
+**Elección de corredores por mecanismo.** Se revisaron las diez rutas del CSV y se eligió, para cada mecanismo, la ruta donde es más fuerte.
+
+| Mecanismo | Corredor | Dato |
+|---|---|---|
+| Peso en la punta de Sucre | La Paz | 6 de los 17 buses del pico de las 19:20 |
+| Llegadas juntas en destino | La Paz | 4 buses de Sucre en 30 min, entre las 06:00 y las 07:00 |
+| Rotación del vehículo | Potosí | Llega a las 11:00; la vuelta publicada sale a las 12:30 |
+| Llegada de madrugada | Tupiza | 3 de 4 buses llegan antes de las 05:00 |
+| Medición en las dos puntas | Rutas con RutaStar | Registra despacho y recepción en varias rutas del país |
+
+Oruro no tiene ningún bus en el pico de Sucre, porque sus salidas son a las 21:00 y 21:30. Por eso deja de ser un caso de estudio.
+
+**La punta de Sucre se decide en el destino.** En los 34 servicios nocturnos, cada hora más de viaje adelanta la salida unos 32 minutos (pendiente −0,53; R² = 0,59). 31 de los 34 llegan entre las 04:00 y las 07:00. Mover una salida en Sucre mueve una llegada en otra ciudad.
+
+**El despacho visto desde el destino.** El algoritmo de turnos prueba primero adelantar la salida ante un empate (`simular_andenes.py`, línea 40). Se sospechaba que eso hacía llegar buses de madrugada, y resultó falso. En el escenario E3, con la propuesta, corre unas 28 salidas por noche, casi todas hacia más tarde y con un promedio de unos 21 minutos. Esos minutos caen sobre todo en La Paz, Villazón y Oruro, de modo que el acuerdo de turnos debe incluir a la terminal de destino. El proceso 20 TO-BE ya lo incluye.
+
+**Las salidas repetidas del CSV.** Contrastadas con los horarios por empresa, la mayoría de las horas repetidas corresponden a empresas distintas; solo Tupiza 19:30 parece un duplicado. Contando una salida por empresa quedan 49 salidas y un pico de 15 buses para 12 andenes. El ahorro anual baja de Bs 5,6 M a Bs 3,5 M, y la configuración recomendada no cambia.
+
+**El viaje completo en nueve corredores.** Se simularon 2.000 noches por política en los nueve corredores con horario publicado, con las mismas reglas para todos. En temporada alta, la coordinación entre terminales baja la espera fuera de andén en destino entre 65 y 81 % en los ocho corredores nocturnos; en Sucre–La Paz, de 964 a 244 bus-minutos por noche. En Potosí sube un 23 %, porque ahí no se supusieron andenes prestables. La capacidad de las terminales de destino es un supuesto: la prensa no publica el número de andenes de La Paz, Santa Cruz, Oruro, Potosí ni Tarija, y en Uyuni los buses llegan a la calle, hasta 300 por día (Mendoza Silva, 2023).
+
+**¿Y si Caza y Pesca fuera mucho más grande?** No hay cifra oficial de sus andenes; la prensa informa un lote de 7 ha, cinco módulos, una inversión de Bs 150 M y la falta de accesos externos, agua, alcantarillado y electricidad. Por eso se le dieron 12, 20, 30, 40, 60 y andenes ilimitados.
+
+| Andenes de Caza y Pesca | Todo el interdepartamental allá (B1), Bs/día | Continuidad con despacho (A1), Bs/día | Diferencia |
+|---|---:|---:|---:|
+| 12 | 128.198 | 99.922 | +28.276 |
+| 20 a ilimitados | 125.948 | 99.922 | +26.026 |
+
+Con andenes ilimitados, la diferencia se explica por el viaje extra de los pasajeros (Bs 12.278 por día) y por los accesos y la operación de la terminal (Bs 12.918 por día). En Monte Carlo, la configuración óptima usa Caza y Pesca en el 3,9 % de 1.000 corridas. Su tamaño empieza a pagar como sede permanente cuando las salidas nocturnas sean 2,2 veces las actuales: hacia 2053 si la demanda crece un 3 % al año y hacia 2100 si crece como la población. Hasta entonces, su lugar es la reserva para temporada alta y contingencias (proceso 23 TO-BE).
+
