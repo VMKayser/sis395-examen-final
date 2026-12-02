@@ -138,7 +138,7 @@ Tabla: #sistemas Inventario de sistemas de información y clasificación para el
 | Talonarios de pasajes | Empresas pequeñas | Vender | Sin datos; doble registro | **Reemplazar** por una app ligera de registro | Es la fuente del triple registro |
 | Sistemas de venta propios | Empresas medianas y grandes | Vender, controlar caja | Aislados; formatos distintos | **Integrar** por API con un adaptador | Funcionan y son de cada empresa |
 | Plataformas en línea (12Go, Tickets Bolivia) | Empresas y pasajeros | Vender a distancia | Cubren solo parte de la oferta | **Integrar** (lectura de oferta) | Ya tienen usuarios |
-| RutaStar (encomiendas) | Empresas interdepartamentales en varias rutas del país (en crecimiento) | Registrar y rastrear encomiendas en origen y destino | Aún no cubre pasajes | **Conservar e integrar** como primer adaptador | Ya opera en la terminal; es software propio de un integrante del equipo* |
+| RutaStar (encomiendas) | Empresas interdepartamentales en varias rutas del país (en crecimiento) | Registrar y rastrear encomiendas en origen y destino | Aún no vende pasajes (módulo previsto) | **Conservar e integrar** como primer adaptador; con el módulo de pasajes, primer operador con venta integrada | Ya opera en la terminal; es software propio de un integrante del equipo* |
 | Planillas de pasajeros y hojas de ruta en papel | Empresas, ATT | Control | Papel; muestreo; sin datos | **Reemplazar** por planilla digital | Es exigencia de la ATT y se puede digitalizar sin cambiar la norma |
 | Cuaderno de control de andenes | Administración | Registrar salidas | Sin datos útiles | **Retirar** | El despacho registra solo |
 | SITRANS (ATT) | ATT | Estadísticas y reclamos | Nivel nacional, no operativo | **Conservar** y alimentar | Es del regulador |
@@ -146,7 +146,7 @@ Tabla: #sistemas Inventario de sistemas de información y clasificación para el
 | Línea gratuita y WhatsApp de la ATT | Pasajeros | Reclamos | Fuera del sistema local | **Conservar** y enlazar | Canal oficial |
 | Pantallas o pizarras de salidas | Administración | Informar | Manuales o inexistentes | **Reemplazar** por pantallas conectadas | Bajo costo |
 
-\* RutaStar es el sistema de encomiendas que desarrolló un integrante del equipo. Lo usan empresas que operan en la terminal departamental y en otras ciudades del país, y registra el despacho y la recepción en las dos puntas. Aquí se usa solo como ejemplo de arquitectura. Usar sus datos requiere el permiso de la empresa y presentarlos agregados y anónimos.
+\* RutaStar es el sistema de encomiendas que desarrolló un integrante del equipo. Lo usan empresas que operan en la terminal departamental y en otras ciudades del país, y registra el despacho y la recepción en las dos puntas. Hoy cubre encomiendas; su expansión prevista a la venta de pasajes lo convertiría en el primer operador conectado a la plataforma de coordinación (proceso 21 TO-BE). Aquí se usa solo como ejemplo de arquitectura. Usar sus datos requiere el permiso de la empresa y presentarlos agregados y anónimos.
 
 Tabla: #datos_maestros Datos maestros y compartidos que el sistema necesita
 
