@@ -408,12 +408,12 @@ function renderPlataformas() {
 function renderRutastar() {
   return `
   <div class="sheet">
-    <div class="card"><h3>Qué puede hacer RutaStar</h3>${list(["Ser el primer operador integrado al piloto, a partir de su uso actual en encomiendas y de su futuro módulo de pasajes.", "Que la ventanilla y el canal digital consulten el mismo inventario de asientos del operador.", "Que un cambio de bus, sede u horario llegue al pasajero y a las dos terminales desde el mismo registro del viaje. Cada terminal sigue asignando sus andenes."])}</div>
+    <div class="card"><h3>Qué puede hacer RutaStar</h3>${list(["Ser el primer operador integrado al piloto: hoy registra encomiendas y su expansión prevista es la venta de pasajes. Con ese módulo, la venta llega a la plataforma sin adaptador.", "Que la ventanilla y el canal digital consulten el mismo inventario de asientos del operador.", "Que un cambio de bus, sede u horario llegue al pasajero y a las dos terminales desde el mismo registro del viaje. Cada terminal sigue asignando sus andenes."])}</div>
     <div class="card"><h3>Qué decisión desencadena la información</h3>${list(["Cambia la hora de llegada → el destino confirma otro andén o comunica la espera prevista.", "El operador revisa la siguiente salida del vehículo: otro bus o aviso.", "El pasajero recibe la actualización por el canal que usa."])}</div>
     <div class="card check wide"><h3>Revisión</h3><ul>
       <li>${stTag("p")}No encontramos el «modelo conceptual de la ATT» con un manifiesto digital y QR. Sí consta que la ATT controla con hoja de ruta y lista de pasajeros, y que sancionó en 2024 a empresas por planillas incompletas. Llevar el documento o no citarlo.</li>
       <li>${stTag("n")}RutaStar ya registra despachos y recepciones de encomiendas en las dos puntas, en varias rutas del país, y sigue sumando empresas. Con permiso de la empresa y en forma agregada, esas horas medirían la duración real del viaje, el primer parámetro de este modelo.</li>
-      <li>${stTag("v")}RutaStar es software del autor; el documento lo declara y lo usa solo como ejemplo de arquitectura.</li></ul></div>
+      <li>${stTag("v")}RutaStar es software de un integrante del equipo; el documento lo declara y lo usa solo como ejemplo de arquitectura.</li></ul></div>
   </div>`;
 }
 
