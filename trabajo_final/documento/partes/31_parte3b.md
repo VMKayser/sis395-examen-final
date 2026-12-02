@@ -21,7 +21,7 @@ Tabla: #roles Qué hace cada instalación, para quién, por qué y con qué requ
 
 Se rediseñaron los tres procesos críticos y se agregó la gestión de contingencias, que hoy no existe como proceso.
 
-![#bpmn20|h BPMN 2.0 TO-BE 20: despacho coordinado con turno de andén. Fuente: diseño del equipo; tiempos de la simulación de andenes. Herramienta: BPMN 2.0 (XML validado contra el XSD de la OMG; bpmn-js).](../procesos/vista_previa/20_to-be_despacho_coordinado_con_turno_de_anden.png)
+![#bpmn20|h BPMN 2.0 TO-BE 20: despacho coordinado con turno de andén y aviso a la terminal de destino. Fuente: diseño del equipo; tiempos de la simulación de andenes. Herramienta: BPMN 2.0 (XML validado contra el XSD de la OMG; bpmn-js).](../procesos/vista_previa/20_to-be_despacho_coordinado_con_turno_de_anden.png)
 
 **Despacho coordinado.** El día anterior, cada operador confirma sus salidas en el portal. La plataforma asigna los turnos de andén por franja con el algoritmo de corrimiento mínimo y publica el horario en todos los canales. Veinticinco minutos antes de cada salida, envía el llamado al chofer. El despachador confirma el embarque en una tableta, y la salida queda registrada y genera la planilla digital para la ATT. En la simulación, la espera fuera de andén es casi nula en un día normal. La plataforma reemplaza la asignación a ojo y reduce la duplicación en papel. En caso de saturación, la fila frontal queda para espera y se confirma un andén para llamar al embarque.
 

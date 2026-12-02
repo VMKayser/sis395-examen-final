@@ -1,0 +1,1700 @@
+{
+ "fuentes": {
+  "salidas": "datos/salidas_interdepartamentales.csv",
+  "horarios": "datos/horarios_ticketsbolivia.csv (Tickets Bolivia, 02-12-2026)"
+ },
+ "duracion_mediana_h": {
+  "Cochabamba": 8.5,
+  "La Paz": 11.0,
+  "Oruro": 8.0,
+  "Potosí": 4.0,
+  "Santa Cruz": 13.0,
+  "Tarija": 10.0,
+  "Tupiza": 9.0,
+  "Uyuni": 8.0,
+  "Villazón": 10.0
+ },
+ "pico_sucre": {
+  "buses": 17,
+  "minuto": "19:20"
+ },
+ "ficha": [
+  {
+   "destino": "Potosí",
+   "grupo": "ID-Sur",
+   "salidas": 13,
+   "salidas_de_dia": 7,
+   "empresas": [
+    "Trans Emperador",
+    "Transtin Dil Rey"
+   ],
+   "duracion_h": 4.0,
+   "primera_salida": "06:00",
+   "ultima_salida": "19:00",
+   "llegada_min": "10:00",
+   "llegada_max": "23:00",
+   "llegadas_antes_05": 0,
+   "max_llegadas_en_30min": 2,
+   "buses_en_el_pico_de_sucre": 0,
+   "bus_min_de_exceso_atribuidos": 0
+  },
+  {
+   "destino": "Santa Cruz",
+   "grupo": "ID-Norte",
+   "salidas": 9,
+   "salidas_de_dia": 0,
+   "empresas": [
+    "6 de Octubre",
+    "El Chaqueño",
+    "Expreso Tequila Pluss",
+    "Flota Capital",
+    "Flota Emperador",
+    "Sin Fronteras"
+   ],
+   "duracion_h": 13.0,
+   "primera_salida": "16:00",
+   "ultima_salida": "20:00",
+   "llegada_min": "05:00",
+   "llegada_max": "09:00",
+   "llegadas_antes_05": 0,
+   "max_llegadas_en_30min": 2,
+   "buses_en_el_pico_de_sucre": 4,
+   "bus_min_de_exceso_atribuidos": 19.3
+  },
+  {
+   "destino": "La Paz",
+   "grupo": "ID-La Paz",
+   "salidas": 7,
+   "salidas_de_dia": 0,
+   "empresas": [
+    "Expreso Tequila Pluss",
+    "Flota Emperador",
+    "Trans Copacabana 1 MEM",
+    "Trans Copacabana S.A.",
+    "Transportes el Dorado"
+   ],
+   "duracion_h": 11.0,
+   "primera_salida": "19:00",
+   "ultima_salida": "20:00",
+   "llegada_min": "06:00",
+   "llegada_max": "07:00",
+   "llegadas_antes_05": 0,
+   "max_llegadas_en_30min": 4,
+   "buses_en_el_pico_de_sucre": 6,
+   "bus_min_de_exceso_atribuidos": 27.6
+  },
+  {
+   "destino": "Uyuni",
+   "grupo": "ID-Sur",
+   "salidas": 6,
+   "salidas_de_dia": 0,
+   "empresas": [
+    "6 de Octubre",
+    "Autobuses Emperador",
+    "Exp. 11 de Julio"
+   ],
+   "duracion_h": 8.0,
+   "primera_salida": "20:00",
+   "ultima_salida": "22:00",
+   "llegada_min": "04:00",
+   "llegada_max": "06:00",
+   "llegadas_antes_05": 2,
+   "max_llegadas_en_30min": 3,
+   "buses_en_el_pico_de_sucre": 1,
+   "bus_min_de_exceso_atribuidos": 13.7
+  },
+  {
+   "destino": "Villazón",
+   "grupo": "ID-Sur",
+   "salidas": 4,
+   "salidas_de_dia": 0,
+   "empresas": [
+    "6 de Octubre",
+    "Real Audiencia",
+    "Trans Villazon",
+    "Trans del Sur 1"
+   ],
+   "duracion_h": 10.0,
+   "primera_salida": "20:00",
+   "ultima_salida": "20:30",
+   "llegada_min": "06:00",
+   "llegada_max": "06:30",
+   "llegadas_antes_05": 0,
+   "max_llegadas_en_30min": 3,
+   "buses_en_el_pico_de_sucre": 1,
+   "bus_min_de_exceso_atribuidos": 17.2
+  },
+  {
+   "destino": "Cochabamba",
+   "grupo": "ID-Norte",
+   "salidas": 4,
+   "salidas_de_dia": 0,
+   "empresas": [
+    "Real Audiencia",
+    "Trans Copacabana S.A.",
+    "Transportes el Dorado"
+   ],
+   "duracion_h": 8.5,
+   "primera_salida": "21:00",
+   "ultima_salida": "21:00",
+   "llegada_min": "04:00",
+   "llegada_max": "05:30",
+   "llegadas_antes_05": 1,
+   "max_llegadas_en_30min": 3,
+   "buses_en_el_pico_de_sucre": 0,
+   "bus_min_de_exceso_atribuidos": 5.7
+  },
+  {
+   "destino": "Tupiza",
+   "grupo": "ID-Sur",
+   "salidas": 4,
+   "salidas_de_dia": 0,
+   "empresas": [
+    "6 de Octubre",
+    "Real Audiencia",
+    "Trans Villazon",
+    "Trans del Sur 1"
+   ],
+   "duracion_h": 9.0,
+   "primera_salida": "19:30",
+   "ultima_salida": "20:30",
+   "llegada_min": "04:30",
+   "llegada_max": "05:30",
+   "llegadas_antes_05": 3,
+   "max_llegadas_en_30min": 3,
+   "buses_en_el_pico_de_sucre": 3,
+   "bus_min_de_exceso_atribuidos": 15.3
+  },
+  {
+   "destino": "Oruro",
+   "grupo": "ID-Sur",
+   "salidas": 3,
+   "salidas_de_dia": 0,
+   "empresas": [
+    "Andes Bus",
+    "Flota Challapata",
+    "Trans Azul"
+   ],
+   "duracion_h": 8.0,
+   "primera_salida": "21:00",
+   "ultima_salida": "21:30",
+   "llegada_min": "05:00",
+   "llegada_max": "05:30",
+   "llegadas_antes_05": 0,
+   "max_llegadas_en_30min": 2,
+   "buses_en_el_pico_de_sucre": 0,
+   "bus_min_de_exceso_atribuidos": 2.9
+  },
+  {
+   "destino": "Tarija",
+   "grupo": "ID-Sur",
+   "salidas": 2,
+   "salidas_de_dia": 0,
+   "empresas": [
+    "Andes Bus",
+    "Linea Emperador"
+   ],
+   "duracion_h": 10.0,
+   "primera_salida": "19:30",
+   "ultima_salida": "20:00",
+   "llegada_min": "05:30",
+   "llegada_max": "06:00",
+   "llegadas_antes_05": 0,
+   "max_llegadas_en_30min": 1,
+   "buses_en_el_pico_de_sucre": 2,
+   "bus_min_de_exceso_atribuidos": 8.4
+  },
+  {
+   "destino": "Yacuiba",
+   "grupo": "ID-Sur",
+   "salidas": 1,
+   "salidas_de_dia": 0,
+   "empresas": [],
+   "duracion_h": null,
+   "primera_salida": "19:00",
+   "ultima_salida": "19:00",
+   "llegada_min": null,
+   "llegada_max": null,
+   "llegadas_antes_05": 0,
+   "max_llegadas_en_30min": 0,
+   "buses_en_el_pico_de_sucre": 0,
+   "bus_min_de_exceso_atribuidos": 0
+  }
+ ],
+ "repetidas": {
+  "horas_repetidas": 14,
+  "filas_en_horas_repetidas": 35,
+  "filas_confirmadas_empresas_distintas": 17,
+  "salidas_lectura_con_empresa": 49,
+  "detalle": [
+   {
+    "destino": "Cochabamba",
+    "hora": "21:00",
+    "filas_csv": 4,
+    "empresas_publicadas": [
+     "Real Audiencia",
+     "Trans Copacabana S.A.",
+     "Transportes el Dorado"
+    ],
+    "veredicto": "en parte: 3 de 4 con empresa conocida"
+   },
+   {
+    "destino": "La Paz",
+    "hora": "19:30",
+    "filas_csv": 2,
+    "empresas_publicadas": [
+     "Trans Copacabana 1 MEM",
+     "Trans Copacabana S.A."
+    ],
+    "veredicto": "empresas distintas"
+   },
+   {
+    "destino": "La Paz",
+    "hora": "20:00",
+    "filas_csv": 4,
+    "empresas_publicadas": [
+     "Expreso Tequila Pluss",
+     "Flota Emperador",
+     "Transportes el Dorado"
+    ],
+    "veredicto": "en parte: 3 de 4 con empresa conocida"
+   },
+   {
+    "destino": "Oruro",
+    "hora": "21:00",
+    "filas_csv": 2,
+    "empresas_publicadas": [
+     "Flota Challapata",
+     "Trans Azul"
+    ],
+    "veredicto": "empresas distintas"
+   },
+   {
+    "destino": "Potosí",
+    "hora": "07:00",
+    "filas_csv": 2,
+    "empresas_publicadas": [
+     "Trans Emperador",
+     "Transtin Dil Rey"
+    ],
+    "veredicto": "empresas distintas"
+   },
+   {
+    "destino": "Potosí",
+    "hora": "10:00",
+    "filas_csv": 2,
+    "empresas_publicadas": [
+     "Trans Emperador",
+     "Transtin Dil Rey"
+    ],
+    "veredicto": "empresas distintas"
+   },
+   {
+    "destino": "Potosí",
+    "hora": "17:00",
+    "filas_csv": 2,
+    "empresas_publicadas": [
+     "Trans Emperador",
+     "Transtin Dil Rey"
+    ],
+    "veredicto": "empresas distintas"
+   },
+   {
+    "destino": "Potosí",
+    "hora": "18:00",
+    "filas_csv": 2,
+    "empresas_publicadas": [
+     "Trans Emperador",
+     "Transtin Dil Rey"
+    ],
+    "veredicto": "empresas distintas"
+   },
+   {
+    "destino": "Santa Cruz",
+    "hora": "16:30",
+    "filas_csv": 2,
+    "empresas_publicadas": [
+     "6 de Octubre"
+    ],
+    "veredicto": "en parte: 1 de 2 con empresa conocida"
+   },
+   {
+    "destino": "Santa Cruz",
+    "hora": "19:00",
+    "filas_csv": 2,
+    "empresas_publicadas": [
+     "El Chaqueño",
+     "Expreso Tequila Pluss",
+     "Flota Emperador"
+    ],
+    "veredicto": "empresas distintas"
+   },
+   {
+    "destino": "Santa Cruz",
+    "hora": "20:00",
+    "filas_csv": 3,
+    "empresas_publicadas": [
+     "Expreso Tequila Pluss",
+     "Sin Fronteras"
+    ],
+    "veredicto": "en parte: 2 de 3 con empresa conocida"
+   },
+   {
+    "destino": "Tupiza",
+    "hora": "19:30",
+    "filas_csv": 2,
+    "empresas_publicadas": [
+     "6 de Octubre"
+    ],
+    "veredicto": "posible duplicado: la misma empresa publicada dos veces"
+   },
+   {
+    "destino": "Uyuni",
+    "hora": "21:00",
+    "filas_csv": 3,
+    "empresas_publicadas": [
+     "6 de Octubre"
+    ],
+    "veredicto": "en parte: 1 de 3 con empresa conocida"
+   },
+   {
+    "destino": "Villazón",
+    "hora": "20:30",
+    "filas_csv": 3,
+    "empresas_publicadas": [
+     "6 de Octubre",
+     "Trans Villazon",
+     "Trans del Sur 1"
+    ],
+    "veredicto": "empresas distintas"
+   }
+  ]
+ },
+ "punta_importada": {
+  "servicios_nocturnos": 34,
+  "pendiente_h_por_h": -0.53,
+  "ordenada_h": 25.25,
+  "r2": 0.59,
+  "salida_media": "19:53",
+  "desv_salida_min": 73,
+  "desv_llegada_min": 68,
+  "llegan_entre_04_y_07": 31,
+  "puntos": [
+   {
+    "destino": "Uyuni",
+    "empresa": "Exp. 11 de Julio",
+    "salida": "20:00",
+    "llegada": "04:00",
+    "duracion_h": 8.0
+   },
+   {
+    "destino": "Uyuni",
+    "empresa": "Autobuses Emperador",
+    "salida": "22:00",
+    "llegada": "06:00",
+    "duracion_h": 8.0
+   },
+   {
+    "destino": "Uyuni",
+    "empresa": "6 de Octubre",
+    "salida": "21:00",
+    "llegada": "05:00",
+    "duracion_h": 8.0
+   },
+   {
+    "destino": "Tupiza",
+    "empresa": "Trans Villazon",
+    "salida": "20:30",
+    "llegada": "05:30",
+    "duracion_h": 9.0
+   },
+   {
+    "destino": "Tupiza",
+    "empresa": "Trans del Sur 1",
+    "salida": "20:30",
+    "llegada": "05:30",
+    "duracion_h": 9.0
+   },
+   {
+    "destino": "Tupiza",
+    "empresa": "Real Audiencia",
+    "salida": "20:00",
+    "llegada": "04:30",
+    "duracion_h": 8.5
+   },
+   {
+    "destino": "Tupiza",
+    "empresa": "6 de Octubre",
+    "salida": "19:30",
+    "llegada": "04:30",
+    "duracion_h": 9.0
+   },
+   {
+    "destino": "Tupiza",
+    "empresa": "6 de Octubre",
+    "salida": "19:30",
+    "llegada": "04:30",
+    "duracion_h": 9.0
+   },
+   {
+    "destino": "Villazón",
+    "empresa": "Trans Villazon",
+    "salida": "20:30",
+    "llegada": "06:30",
+    "duracion_h": 10.0
+   },
+   {
+    "destino": "Villazón",
+    "empresa": "Trans del Sur 1",
+    "salida": "20:30",
+    "llegada": "06:30",
+    "duracion_h": 10.0
+   },
+   {
+    "destino": "Villazón",
+    "empresa": "Real Audiencia",
+    "salida": "20:00",
+    "llegada": "06:00",
+    "duracion_h": 10.0
+   },
+   {
+    "destino": "Villazón",
+    "empresa": "6 de Octubre",
+    "salida": "20:30",
+    "llegada": "06:30",
+    "duracion_h": 10.0
+   },
+   {
+    "destino": "Tarija",
+    "empresa": "Linea Emperador",
+    "salida": "20:00",
+    "llegada": "06:00",
+    "duracion_h": 10.0
+   },
+   {
+    "destino": "Tarija",
+    "empresa": "Andes Bus",
+    "salida": "19:30",
+    "llegada": "05:30",
+    "duracion_h": 10.0
+   },
+   {
+    "destino": "Oruro",
+    "empresa": "Trans Azul",
+    "salida": "21:00",
+    "llegada": "05:00",
+    "duracion_h": 8.0
+   },
+   {
+    "destino": "Oruro",
+    "empresa": "Flota Challapata",
+    "salida": "21:00",
+    "llegada": "05:00",
+    "duracion_h": 8.0
+   },
+   {
+    "destino": "Oruro",
+    "empresa": "Andes Bus",
+    "salida": "21:30",
+    "llegada": "05:30",
+    "duracion_h": 8.0
+   },
+   {
+    "destino": "La Paz",
+    "empresa": "Transportes el Dorado",
+    "salida": "20:00",
+    "llegada": "07:00",
+    "duracion_h": 11.0
+   },
+   {
+    "destino": "La Paz",
+    "empresa": "Trans Copacabana S.A.",
+    "salida": "19:30",
+    "llegada": "06:30",
+    "duracion_h": 11.0
+   },
+   {
+    "destino": "La Paz",
+    "empresa": "Trans Copacabana 1 MEM",
+    "salida": "19:30",
+    "llegada": "06:30",
+    "duracion_h": 11.0
+   },
+   {
+    "destino": "La Paz",
+    "empresa": "Flota Emperador",
+    "salida": "20:00",
+    "llegada": "07:00",
+    "duracion_h": 11.0
+   },
+   {
+    "destino": "La Paz",
+    "empresa": "Expreso Tequila Pluss",
+    "salida": "20:00",
+    "llegada": "07:00",
+    "duracion_h": 11.0
+   },
+   {
+    "destino": "La Paz",
+    "empresa": "Expreso Tequila Pluss",
+    "salida": "19:00",
+    "llegada": "06:00",
+    "duracion_h": 11.0
+   },
+   {
+    "destino": "Santa Cruz",
+    "empresa": "Sin Fronteras",
+    "salida": "20:00",
+    "llegada": "09:00",
+    "duracion_h": 13.0
+   },
+   {
+    "destino": "Santa Cruz",
+    "empresa": "Flota Emperador",
+    "salida": "19:00",
+    "llegada": "08:00",
+    "duracion_h": 13.0
+   },
+   {
+    "destino": "Santa Cruz",
+    "empresa": "Flota Capital",
+    "salida": "16:00",
+    "llegada": "05:00",
+    "duracion_h": 13.0
+   },
+   {
+    "destino": "Santa Cruz",
+    "empresa": "Expreso Tequila Pluss",
+    "salida": "19:00",
+    "llegada": "06:00",
+    "duracion_h": 11.0
+   },
+   {
+    "destino": "Santa Cruz",
+    "empresa": "Expreso Tequila Pluss",
+    "salida": "20:00",
+    "llegada": "07:00",
+    "duracion_h": 11.0
+   },
+   {
+    "destino": "Santa Cruz",
+    "empresa": "El Chaqueño",
+    "salida": "18:00",
+    "llegada": "07:00",
+    "duracion_h": 13.0
+   },
+   {
+    "destino": "Santa Cruz",
+    "empresa": "El Chaqueño",
+    "salida": "19:00",
+    "llegada": "08:00",
+    "duracion_h": 13.0
+   },
+   {
+    "destino": "Santa Cruz",
+    "empresa": "6 de Octubre",
+    "salida": "16:30",
+    "llegada": "05:30",
+    "duracion_h": 13.0
+   },
+   {
+    "destino": "Cochabamba",
+    "empresa": "Transportes el Dorado",
+    "salida": "21:00",
+    "llegada": "05:30",
+    "duracion_h": 8.5
+   },
+   {
+    "destino": "Cochabamba",
+    "empresa": "Trans Copacabana S.A.",
+    "salida": "21:00",
+    "llegada": "05:30",
+    "duracion_h": 8.5
+   },
+   {
+    "destino": "Cochabamba",
+    "empresa": "Real Audiencia",
+    "salida": "21:00",
+    "llegada": "04:00",
+    "duracion_h": 7.0
+   }
+  ]
+ },
+ "despacho": [
+  {
+   "bus_min_en_calle": 0.3,
+   "salidas": 53.0,
+   "salidas_corridas": 0.0,
+   "adelantadas": 0.0,
+   "atrasadas": 0.0,
+   "corrimiento_medio_abs_min": 0.0,
+   "llegadas_antes_05_sin_corrimiento": 6.0,
+   "llegadas_antes_05": 6.0,
+   "adelantadas_que_llegan_antes_05": 0.0,
+   "por_destino": {},
+   "escenario": "E1 Día normal",
+   "configuracion": "A1 (12 andenes)",
+   "regla": "documento (empate: adelantar)",
+   "minimo": null
+  },
+  {
+   "bus_min_en_calle": 0.3,
+   "salidas": 53.0,
+   "salidas_corridas": 0.0,
+   "adelantadas": 0.0,
+   "atrasadas": 0.0,
+   "corrimiento_medio_abs_min": 0.0,
+   "llegadas_antes_05_sin_corrimiento": 6.0,
+   "llegadas_antes_05": 6.0,
+   "adelantadas_que_llegan_antes_05": 0.0,
+   "por_destino": {},
+   "escenario": "E1 Día normal",
+   "configuracion": "A1 (12 andenes)",
+   "regla": "llegada no antes de 04:00",
+   "minimo": "04:00"
+  },
+  {
+   "bus_min_en_calle": 0.3,
+   "salidas": 53.0,
+   "salidas_corridas": 0.0,
+   "adelantadas": 0.0,
+   "atrasadas": 0.0,
+   "corrimiento_medio_abs_min": 0.0,
+   "llegadas_antes_05_sin_corrimiento": 6.0,
+   "llegadas_antes_05": 6.0,
+   "adelantadas_que_llegan_antes_05": 0.0,
+   "por_destino": {},
+   "escenario": "E1 Día normal",
+   "configuracion": "A1 (12 andenes)",
+   "regla": "llegada no antes de 04:30",
+   "minimo": "04:30"
+  },
+  {
+   "bus_min_en_calle": 0.3,
+   "salidas": 53.0,
+   "salidas_corridas": 0.0,
+   "adelantadas": 0.0,
+   "atrasadas": 0.0,
+   "corrimiento_medio_abs_min": 0.0,
+   "llegadas_antes_05_sin_corrimiento": 6.0,
+   "llegadas_antes_05": 6.0,
+   "adelantadas_que_llegan_antes_05": 0.0,
+   "por_destino": {},
+   "escenario": "E1 Día normal",
+   "configuracion": "A1 (12 andenes)",
+   "regla": "llegada no antes de 05:00",
+   "minimo": "05:00"
+  },
+  {
+   "bus_min_en_calle": 0.3,
+   "salidas": 53.0,
+   "salidas_corridas": 0.0,
+   "adelantadas": 0.0,
+   "atrasadas": 0.0,
+   "corrimiento_medio_abs_min": 0.0,
+   "llegadas_antes_05_sin_corrimiento": 6.0,
+   "llegadas_antes_05": 6.0,
+   "adelantadas_que_llegan_antes_05": 0.0,
+   "por_destino": {},
+   "escenario": "E1 Día normal",
+   "configuracion": "A1 (12 andenes)",
+   "regla": "llegada no antes de 05:30",
+   "minimo": "05:30"
+  },
+  {
+   "bus_min_en_calle": 0.0,
+   "salidas": 53.0,
+   "salidas_corridas": 0.0,
+   "adelantadas": 0.0,
+   "atrasadas": 0.0,
+   "corrimiento_medio_abs_min": 0.0,
+   "llegadas_antes_05_sin_corrimiento": 6.0,
+   "llegadas_antes_05": 6.0,
+   "adelantadas_que_llegan_antes_05": 0.0,
+   "por_destino": {},
+   "escenario": "E1 Día normal",
+   "configuracion": "Propuesta (complejo noreste)",
+   "regla": "documento (empate: adelantar)",
+   "minimo": null
+  },
+  {
+   "bus_min_en_calle": 0.0,
+   "salidas": 53.0,
+   "salidas_corridas": 0.0,
+   "adelantadas": 0.0,
+   "atrasadas": 0.0,
+   "corrimiento_medio_abs_min": 0.0,
+   "llegadas_antes_05_sin_corrimiento": 6.0,
+   "llegadas_antes_05": 6.0,
+   "adelantadas_que_llegan_antes_05": 0.0,
+   "por_destino": {},
+   "escenario": "E1 Día normal",
+   "configuracion": "Propuesta (complejo noreste)",
+   "regla": "llegada no antes de 04:00",
+   "minimo": "04:00"
+  },
+  {
+   "bus_min_en_calle": 0.0,
+   "salidas": 53.0,
+   "salidas_corridas": 0.0,
+   "adelantadas": 0.0,
+   "atrasadas": 0.0,
+   "corrimiento_medio_abs_min": 0.0,
+   "llegadas_antes_05_sin_corrimiento": 6.0,
+   "llegadas_antes_05": 6.0,
+   "adelantadas_que_llegan_antes_05": 0.0,
+   "por_destino": {},
+   "escenario": "E1 Día normal",
+   "configuracion": "Propuesta (complejo noreste)",
+   "regla": "llegada no antes de 04:30",
+   "minimo": "04:30"
+  },
+  {
+   "bus_min_en_calle": 0.0,
+   "salidas": 53.0,
+   "salidas_corridas": 0.0,
+   "adelantadas": 0.0,
+   "atrasadas": 0.0,
+   "corrimiento_medio_abs_min": 0.0,
+   "llegadas_antes_05_sin_corrimiento": 6.0,
+   "llegadas_antes_05": 6.0,
+   "adelantadas_que_llegan_antes_05": 0.0,
+   "por_destino": {},
+   "escenario": "E1 Día normal",
+   "configuracion": "Propuesta (complejo noreste)",
+   "regla": "llegada no antes de 05:00",
+   "minimo": "05:00"
+  },
+  {
+   "bus_min_en_calle": 0.0,
+   "salidas": 53.0,
+   "salidas_corridas": 0.0,
+   "adelantadas": 0.0,
+   "atrasadas": 0.0,
+   "corrimiento_medio_abs_min": 0.0,
+   "llegadas_antes_05_sin_corrimiento": 6.0,
+   "llegadas_antes_05": 6.0,
+   "adelantadas_que_llegan_antes_05": 0.0,
+   "por_destino": {},
+   "escenario": "E1 Día normal",
+   "configuracion": "Propuesta (complejo noreste)",
+   "regla": "llegada no antes de 05:30",
+   "minimo": "05:30"
+  },
+  {
+   "bus_min_en_calle": 134.2,
+   "salidas": 99.0,
+   "salidas_corridas": 32.0,
+   "adelantadas": 0.0,
+   "atrasadas": 32.0,
+   "corrimiento_medio_abs_min": 20.3,
+   "llegadas_antes_05_sin_corrimiento": 12.0,
+   "llegadas_antes_05": 12.0,
+   "adelantadas_que_llegan_antes_05": 0.0,
+   "por_destino": {
+    "Cochabamba": {
+     "adelantadas": 0.0,
+     "atrasadas": 6.0,
+     "corrimiento_neto_min": 130.0
+    },
+    "La Paz": {
+     "adelantadas": 0.0,
+     "atrasadas": 4.0,
+     "corrimiento_neto_min": 100.0
+    },
+    "Oruro": {
+     "adelantadas": 0.0,
+     "atrasadas": 6.0,
+     "corrimiento_neto_min": 80.0
+    },
+    "Santa Cruz": {
+     "adelantadas": 0.0,
+     "atrasadas": 6.0,
+     "corrimiento_neto_min": 150.0
+    },
+    "Tupiza": {
+     "adelantadas": 0.0,
+     "atrasadas": 2.0,
+     "corrimiento_neto_min": 40.0
+    },
+    "Uyuni": {
+     "adelantadas": 0.0,
+     "atrasadas": 2.0,
+     "corrimiento_neto_min": 30.0
+    },
+    "Villazón": {
+     "adelantadas": 0.0,
+     "atrasadas": 6.0,
+     "corrimiento_neto_min": 120.0
+    }
+   },
+   "escenario": "E2 Temporada alta (noche x2)",
+   "configuracion": "A1 (12 andenes)",
+   "regla": "documento (empate: adelantar)",
+   "minimo": null
+  },
+  {
+   "bus_min_en_calle": 134.2,
+   "salidas": 99.0,
+   "salidas_corridas": 32.0,
+   "adelantadas": 0.0,
+   "atrasadas": 32.0,
+   "corrimiento_medio_abs_min": 20.3,
+   "llegadas_antes_05_sin_corrimiento": 12.0,
+   "llegadas_antes_05": 12.0,
+   "adelantadas_que_llegan_antes_05": 0.0,
+   "por_destino": {
+    "Cochabamba": {
+     "adelantadas": 0.0,
+     "atrasadas": 6.0,
+     "corrimiento_neto_min": 130.0
+    },
+    "La Paz": {
+     "adelantadas": 0.0,
+     "atrasadas": 4.0,
+     "corrimiento_neto_min": 100.0
+    },
+    "Oruro": {
+     "adelantadas": 0.0,
+     "atrasadas": 6.0,
+     "corrimiento_neto_min": 80.0
+    },
+    "Santa Cruz": {
+     "adelantadas": 0.0,
+     "atrasadas": 6.0,
+     "corrimiento_neto_min": 150.0
+    },
+    "Tupiza": {
+     "adelantadas": 0.0,
+     "atrasadas": 2.0,
+     "corrimiento_neto_min": 40.0
+    },
+    "Uyuni": {
+     "adelantadas": 0.0,
+     "atrasadas": 2.0,
+     "corrimiento_neto_min": 30.0
+    },
+    "Villazón": {
+     "adelantadas": 0.0,
+     "atrasadas": 6.0,
+     "corrimiento_neto_min": 120.0
+    }
+   },
+   "escenario": "E2 Temporada alta (noche x2)",
+   "configuracion": "A1 (12 andenes)",
+   "regla": "llegada no antes de 04:00",
+   "minimo": "04:00"
+  },
+  {
+   "bus_min_en_calle": 134.2,
+   "salidas": 99.0,
+   "salidas_corridas": 32.0,
+   "adelantadas": 0.0,
+   "atrasadas": 32.0,
+   "corrimiento_medio_abs_min": 20.3,
+   "llegadas_antes_05_sin_corrimiento": 12.0,
+   "llegadas_antes_05": 12.0,
+   "adelantadas_que_llegan_antes_05": 0.0,
+   "por_destino": {
+    "Cochabamba": {
+     "adelantadas": 0.0,
+     "atrasadas": 6.0,
+     "corrimiento_neto_min": 130.0
+    },
+    "La Paz": {
+     "adelantadas": 0.0,
+     "atrasadas": 4.0,
+     "corrimiento_neto_min": 100.0
+    },
+    "Oruro": {
+     "adelantadas": 0.0,
+     "atrasadas": 6.0,
+     "corrimiento_neto_min": 80.0
+    },
+    "Santa Cruz": {
+     "adelantadas": 0.0,
+     "atrasadas": 6.0,
+     "corrimiento_neto_min": 150.0
+    },
+    "Tupiza": {
+     "adelantadas": 0.0,
+     "atrasadas": 2.0,
+     "corrimiento_neto_min": 40.0
+    },
+    "Uyuni": {
+     "adelantadas": 0.0,
+     "atrasadas": 2.0,
+     "corrimiento_neto_min": 30.0
+    },
+    "Villazón": {
+     "adelantadas": 0.0,
+     "atrasadas": 6.0,
+     "corrimiento_neto_min": 120.0
+    }
+   },
+   "escenario": "E2 Temporada alta (noche x2)",
+   "configuracion": "A1 (12 andenes)",
+   "regla": "llegada no antes de 04:30",
+   "minimo": "04:30"
+  },
+  {
+   "bus_min_en_calle": 134.2,
+   "salidas": 99.0,
+   "salidas_corridas": 32.0,
+   "adelantadas": 0.0,
+   "atrasadas": 32.0,
+   "corrimiento_medio_abs_min": 20.3,
+   "llegadas_antes_05_sin_corrimiento": 12.0,
+   "llegadas_antes_05": 12.0,
+   "adelantadas_que_llegan_antes_05": 0.0,
+   "por_destino": {
+    "Cochabamba": {
+     "adelantadas": 0.0,
+     "atrasadas": 6.0,
+     "corrimiento_neto_min": 130.0
+    },
+    "La Paz": {
+     "adelantadas": 0.0,
+     "atrasadas": 4.0,
+     "corrimiento_neto_min": 100.0
+    },
+    "Oruro": {
+     "adelantadas": 0.0,
+     "atrasadas": 6.0,
+     "corrimiento_neto_min": 80.0
+    },
+    "Santa Cruz": {
+     "adelantadas": 0.0,
+     "atrasadas": 6.0,
+     "corrimiento_neto_min": 150.0
+    },
+    "Tupiza": {
+     "adelantadas": 0.0,
+     "atrasadas": 2.0,
+     "corrimiento_neto_min": 40.0
+    },
+    "Uyuni": {
+     "adelantadas": 0.0,
+     "atrasadas": 2.0,
+     "corrimiento_neto_min": 30.0
+    },
+    "Villazón": {
+     "adelantadas": 0.0,
+     "atrasadas": 6.0,
+     "corrimiento_neto_min": 120.0
+    }
+   },
+   "escenario": "E2 Temporada alta (noche x2)",
+   "configuracion": "A1 (12 andenes)",
+   "regla": "llegada no antes de 05:00",
+   "minimo": "05:00"
+  },
+  {
+   "bus_min_en_calle": 134.2,
+   "salidas": 99.0,
+   "salidas_corridas": 32.0,
+   "adelantadas": 0.0,
+   "atrasadas": 32.0,
+   "corrimiento_medio_abs_min": 20.3,
+   "llegadas_antes_05_sin_corrimiento": 12.0,
+   "llegadas_antes_05": 12.0,
+   "adelantadas_que_llegan_antes_05": 0.0,
+   "por_destino": {
+    "Cochabamba": {
+     "adelantadas": 0.0,
+     "atrasadas": 6.0,
+     "corrimiento_neto_min": 130.0
+    },
+    "La Paz": {
+     "adelantadas": 0.0,
+     "atrasadas": 4.0,
+     "corrimiento_neto_min": 100.0
+    },
+    "Oruro": {
+     "adelantadas": 0.0,
+     "atrasadas": 6.0,
+     "corrimiento_neto_min": 80.0
+    },
+    "Santa Cruz": {
+     "adelantadas": 0.0,
+     "atrasadas": 6.0,
+     "corrimiento_neto_min": 150.0
+    },
+    "Tupiza": {
+     "adelantadas": 0.0,
+     "atrasadas": 2.0,
+     "corrimiento_neto_min": 40.0
+    },
+    "Uyuni": {
+     "adelantadas": 0.0,
+     "atrasadas": 2.0,
+     "corrimiento_neto_min": 30.0
+    },
+    "Villazón": {
+     "adelantadas": 0.0,
+     "atrasadas": 6.0,
+     "corrimiento_neto_min": 120.0
+    }
+   },
+   "escenario": "E2 Temporada alta (noche x2)",
+   "configuracion": "A1 (12 andenes)",
+   "regla": "llegada no antes de 05:30",
+   "minimo": "05:30"
+  },
+  {
+   "bus_min_en_calle": 10.3,
+   "salidas": 99.0,
+   "salidas_corridas": 4.0,
+   "adelantadas": 2.0,
+   "atrasadas": 2.0,
+   "corrimiento_medio_abs_min": 25.0,
+   "llegadas_antes_05_sin_corrimiento": 12.0,
+   "llegadas_antes_05": 12.0,
+   "adelantadas_que_llegan_antes_05": 0.0,
+   "por_destino": {
+    "La Paz": {
+     "adelantadas": 2.0,
+     "atrasadas": 2.0,
+     "corrimiento_neto_min": 0.0
+    }
+   },
+   "escenario": "E2 Temporada alta (noche x2)",
+   "configuracion": "Propuesta (complejo noreste)",
+   "regla": "documento (empate: adelantar)",
+   "minimo": null
+  },
+  {
+   "bus_min_en_calle": 10.3,
+   "salidas": 99.0,
+   "salidas_corridas": 4.0,
+   "adelantadas": 2.0,
+   "atrasadas": 2.0,
+   "corrimiento_medio_abs_min": 25.0,
+   "llegadas_antes_05_sin_corrimiento": 12.0,
+   "llegadas_antes_05": 12.0,
+   "adelantadas_que_llegan_antes_05": 0.0,
+   "por_destino": {
+    "La Paz": {
+     "adelantadas": 2.0,
+     "atrasadas": 2.0,
+     "corrimiento_neto_min": 0.0
+    }
+   },
+   "escenario": "E2 Temporada alta (noche x2)",
+   "configuracion": "Propuesta (complejo noreste)",
+   "regla": "llegada no antes de 04:00",
+   "minimo": "04:00"
+  },
+  {
+   "bus_min_en_calle": 10.3,
+   "salidas": 99.0,
+   "salidas_corridas": 4.0,
+   "adelantadas": 2.0,
+   "atrasadas": 2.0,
+   "corrimiento_medio_abs_min": 25.0,
+   "llegadas_antes_05_sin_corrimiento": 12.0,
+   "llegadas_antes_05": 12.0,
+   "adelantadas_que_llegan_antes_05": 0.0,
+   "por_destino": {
+    "La Paz": {
+     "adelantadas": 2.0,
+     "atrasadas": 2.0,
+     "corrimiento_neto_min": 0.0
+    }
+   },
+   "escenario": "E2 Temporada alta (noche x2)",
+   "configuracion": "Propuesta (complejo noreste)",
+   "regla": "llegada no antes de 04:30",
+   "minimo": "04:30"
+  },
+  {
+   "bus_min_en_calle": 10.3,
+   "salidas": 99.0,
+   "salidas_corridas": 4.0,
+   "adelantadas": 2.0,
+   "atrasadas": 2.0,
+   "corrimiento_medio_abs_min": 25.0,
+   "llegadas_antes_05_sin_corrimiento": 12.0,
+   "llegadas_antes_05": 12.0,
+   "adelantadas_que_llegan_antes_05": 0.0,
+   "por_destino": {
+    "La Paz": {
+     "adelantadas": 2.0,
+     "atrasadas": 2.0,
+     "corrimiento_neto_min": 0.0
+    }
+   },
+   "escenario": "E2 Temporada alta (noche x2)",
+   "configuracion": "Propuesta (complejo noreste)",
+   "regla": "llegada no antes de 05:00",
+   "minimo": "05:00"
+  },
+  {
+   "bus_min_en_calle": 10.3,
+   "salidas": 99.0,
+   "salidas_corridas": 4.0,
+   "adelantadas": 2.0,
+   "atrasadas": 2.0,
+   "corrimiento_medio_abs_min": 25.0,
+   "llegadas_antes_05_sin_corrimiento": 12.0,
+   "llegadas_antes_05": 12.0,
+   "adelantadas_que_llegan_antes_05": 0.0,
+   "por_destino": {
+    "La Paz": {
+     "adelantadas": 2.0,
+     "atrasadas": 2.0,
+     "corrimiento_neto_min": 0.0
+    }
+   },
+   "escenario": "E2 Temporada alta (noche x2)",
+   "configuracion": "Propuesta (complejo noreste)",
+   "regla": "llegada no antes de 05:30",
+   "minimo": "05:30"
+  },
+  {
+   "bus_min_en_calle": 811.2,
+   "salidas": 121.6,
+   "salidas_corridas": 42.0,
+   "adelantadas": 1.0,
+   "atrasadas": 41.0,
+   "corrimiento_medio_abs_min": 18.7,
+   "llegadas_antes_05_sin_corrimiento": 14.9,
+   "llegadas_antes_05": 14.9,
+   "adelantadas_que_llegan_antes_05": 0.0,
+   "por_destino": {
+    "Cochabamba": {
+     "adelantadas": 0.0,
+     "atrasadas": 0.4,
+     "corrimiento_neto_min": 8.0
+    },
+    "La Paz": {
+     "adelantadas": 0.1,
+     "atrasadas": 10.0,
+     "corrimiento_neto_min": 239.0
+    },
+    "Oruro": {
+     "adelantadas": 0.0,
+     "atrasadas": 7.0,
+     "corrimiento_neto_min": 82.0
+    },
+    "Santa Cruz": {
+     "adelantadas": 0.9,
+     "atrasadas": 3.7,
+     "corrimiento_neto_min": 70.0
+    },
+    "Tarija": {
+     "adelantadas": 0.0,
+     "atrasadas": 1.0,
+     "corrimiento_neto_min": 19.0
+    },
+    "Tupiza": {
+     "adelantadas": 0.0,
+     "atrasadas": 2.5,
+     "corrimiento_neto_min": 47.0
+    },
+    "Uyuni": {
+     "adelantadas": 0.0,
+     "atrasadas": 9.6,
+     "corrimiento_neto_min": 133.0
+    },
+    "Villazón": {
+     "adelantadas": 0.0,
+     "atrasadas": 6.9,
+     "corrimiento_neto_min": 138.0
+    }
+   },
+   "escenario": "E3 Retorno de Todos Santos (noche x2,5)",
+   "configuracion": "A1 (12 andenes)",
+   "regla": "documento (empate: adelantar)",
+   "minimo": null
+  },
+  {
+   "bus_min_en_calle": 811.2,
+   "salidas": 121.6,
+   "salidas_corridas": 42.0,
+   "adelantadas": 1.0,
+   "atrasadas": 41.0,
+   "corrimiento_medio_abs_min": 18.7,
+   "llegadas_antes_05_sin_corrimiento": 14.9,
+   "llegadas_antes_05": 14.9,
+   "adelantadas_que_llegan_antes_05": 0.0,
+   "por_destino": {
+    "Cochabamba": {
+     "adelantadas": 0.0,
+     "atrasadas": 0.4,
+     "corrimiento_neto_min": 8.0
+    },
+    "La Paz": {
+     "adelantadas": 0.1,
+     "atrasadas": 10.0,
+     "corrimiento_neto_min": 239.0
+    },
+    "Oruro": {
+     "adelantadas": 0.0,
+     "atrasadas": 7.0,
+     "corrimiento_neto_min": 82.0
+    },
+    "Santa Cruz": {
+     "adelantadas": 0.9,
+     "atrasadas": 3.7,
+     "corrimiento_neto_min": 70.0
+    },
+    "Tarija": {
+     "adelantadas": 0.0,
+     "atrasadas": 1.0,
+     "corrimiento_neto_min": 19.0
+    },
+    "Tupiza": {
+     "adelantadas": 0.0,
+     "atrasadas": 2.5,
+     "corrimiento_neto_min": 47.0
+    },
+    "Uyuni": {
+     "adelantadas": 0.0,
+     "atrasadas": 9.6,
+     "corrimiento_neto_min": 133.0
+    },
+    "Villazón": {
+     "adelantadas": 0.0,
+     "atrasadas": 6.9,
+     "corrimiento_neto_min": 138.0
+    }
+   },
+   "escenario": "E3 Retorno de Todos Santos (noche x2,5)",
+   "configuracion": "A1 (12 andenes)",
+   "regla": "llegada no antes de 04:00",
+   "minimo": "04:00"
+  },
+  {
+   "bus_min_en_calle": 811.2,
+   "salidas": 121.6,
+   "salidas_corridas": 42.0,
+   "adelantadas": 1.0,
+   "atrasadas": 41.0,
+   "corrimiento_medio_abs_min": 18.7,
+   "llegadas_antes_05_sin_corrimiento": 14.9,
+   "llegadas_antes_05": 14.9,
+   "adelantadas_que_llegan_antes_05": 0.0,
+   "por_destino": {
+    "Cochabamba": {
+     "adelantadas": 0.0,
+     "atrasadas": 0.4,
+     "corrimiento_neto_min": 8.0
+    },
+    "La Paz": {
+     "adelantadas": 0.1,
+     "atrasadas": 10.0,
+     "corrimiento_neto_min": 239.0
+    },
+    "Oruro": {
+     "adelantadas": 0.0,
+     "atrasadas": 7.0,
+     "corrimiento_neto_min": 82.0
+    },
+    "Santa Cruz": {
+     "adelantadas": 0.9,
+     "atrasadas": 3.7,
+     "corrimiento_neto_min": 70.0
+    },
+    "Tarija": {
+     "adelantadas": 0.0,
+     "atrasadas": 1.0,
+     "corrimiento_neto_min": 19.0
+    },
+    "Tupiza": {
+     "adelantadas": 0.0,
+     "atrasadas": 2.5,
+     "corrimiento_neto_min": 47.0
+    },
+    "Uyuni": {
+     "adelantadas": 0.0,
+     "atrasadas": 9.6,
+     "corrimiento_neto_min": 133.0
+    },
+    "Villazón": {
+     "adelantadas": 0.0,
+     "atrasadas": 6.9,
+     "corrimiento_neto_min": 138.0
+    }
+   },
+   "escenario": "E3 Retorno de Todos Santos (noche x2,5)",
+   "configuracion": "A1 (12 andenes)",
+   "regla": "llegada no antes de 04:30",
+   "minimo": "04:30"
+  },
+  {
+   "bus_min_en_calle": 811.2,
+   "salidas": 121.6,
+   "salidas_corridas": 42.0,
+   "adelantadas": 1.0,
+   "atrasadas": 41.0,
+   "corrimiento_medio_abs_min": 18.7,
+   "llegadas_antes_05_sin_corrimiento": 14.9,
+   "llegadas_antes_05": 14.9,
+   "adelantadas_que_llegan_antes_05": 0.0,
+   "por_destino": {
+    "Cochabamba": {
+     "adelantadas": 0.0,
+     "atrasadas": 0.4,
+     "corrimiento_neto_min": 8.0
+    },
+    "La Paz": {
+     "adelantadas": 0.1,
+     "atrasadas": 10.0,
+     "corrimiento_neto_min": 239.0
+    },
+    "Oruro": {
+     "adelantadas": 0.0,
+     "atrasadas": 7.0,
+     "corrimiento_neto_min": 82.0
+    },
+    "Santa Cruz": {
+     "adelantadas": 0.9,
+     "atrasadas": 3.7,
+     "corrimiento_neto_min": 70.0
+    },
+    "Tarija": {
+     "adelantadas": 0.0,
+     "atrasadas": 1.0,
+     "corrimiento_neto_min": 19.0
+    },
+    "Tupiza": {
+     "adelantadas": 0.0,
+     "atrasadas": 2.5,
+     "corrimiento_neto_min": 47.0
+    },
+    "Uyuni": {
+     "adelantadas": 0.0,
+     "atrasadas": 9.6,
+     "corrimiento_neto_min": 133.0
+    },
+    "Villazón": {
+     "adelantadas": 0.0,
+     "atrasadas": 6.9,
+     "corrimiento_neto_min": 138.0
+    }
+   },
+   "escenario": "E3 Retorno de Todos Santos (noche x2,5)",
+   "configuracion": "A1 (12 andenes)",
+   "regla": "llegada no antes de 05:00",
+   "minimo": "05:00"
+  },
+  {
+   "bus_min_en_calle": 811.2,
+   "salidas": 121.6,
+   "salidas_corridas": 42.0,
+   "adelantadas": 1.0,
+   "atrasadas": 41.0,
+   "corrimiento_medio_abs_min": 18.7,
+   "llegadas_antes_05_sin_corrimiento": 14.9,
+   "llegadas_antes_05": 14.9,
+   "adelantadas_que_llegan_antes_05": 0.0,
+   "por_destino": {
+    "Cochabamba": {
+     "adelantadas": 0.0,
+     "atrasadas": 0.4,
+     "corrimiento_neto_min": 8.0
+    },
+    "La Paz": {
+     "adelantadas": 0.1,
+     "atrasadas": 10.0,
+     "corrimiento_neto_min": 239.0
+    },
+    "Oruro": {
+     "adelantadas": 0.0,
+     "atrasadas": 7.0,
+     "corrimiento_neto_min": 82.0
+    },
+    "Santa Cruz": {
+     "adelantadas": 0.9,
+     "atrasadas": 3.7,
+     "corrimiento_neto_min": 70.0
+    },
+    "Tarija": {
+     "adelantadas": 0.0,
+     "atrasadas": 1.0,
+     "corrimiento_neto_min": 19.0
+    },
+    "Tupiza": {
+     "adelantadas": 0.0,
+     "atrasadas": 2.5,
+     "corrimiento_neto_min": 47.0
+    },
+    "Uyuni": {
+     "adelantadas": 0.0,
+     "atrasadas": 9.6,
+     "corrimiento_neto_min": 133.0
+    },
+    "Villazón": {
+     "adelantadas": 0.0,
+     "atrasadas": 6.9,
+     "corrimiento_neto_min": 138.0
+    }
+   },
+   "escenario": "E3 Retorno de Todos Santos (noche x2,5)",
+   "configuracion": "A1 (12 andenes)",
+   "regla": "llegada no antes de 05:30",
+   "minimo": "05:30"
+  },
+  {
+   "bus_min_en_calle": 61.4,
+   "salidas": 121.6,
+   "salidas_corridas": 27.9,
+   "adelantadas": 3.0,
+   "atrasadas": 24.9,
+   "corrimiento_medio_abs_min": 20.7,
+   "llegadas_antes_05_sin_corrimiento": 14.9,
+   "llegadas_antes_05": 14.9,
+   "adelantadas_que_llegan_antes_05": 0.1,
+   "por_destino": {
+    "Cochabamba": {
+     "adelantadas": 2.0,
+     "atrasadas": 0.0,
+     "corrimiento_neto_min": -50.0
+    },
+    "La Paz": {
+     "adelantadas": 0.9,
+     "atrasadas": 7.7,
+     "corrimiento_neto_min": 170.0
+    },
+    "Oruro": {
+     "adelantadas": 0.0,
+     "atrasadas": 5.4,
+     "corrimiento_neto_min": 88.0
+    },
+    "Santa Cruz": {
+     "adelantadas": 0.1,
+     "atrasadas": 0.0,
+     "corrimiento_neto_min": -2.0
+    },
+    "Tupiza": {
+     "adelantadas": 0.0,
+     "atrasadas": 0.9,
+     "corrimiento_neto_min": 18.0
+    },
+    "Uyuni": {
+     "adelantadas": 0.0,
+     "atrasadas": 3.7,
+     "corrimiento_neto_min": 55.0
+    },
+    "Villazón": {
+     "adelantadas": 0.0,
+     "atrasadas": 7.2,
+     "corrimiento_neto_min": 147.0
+    }
+   },
+   "escenario": "E3 Retorno de Todos Santos (noche x2,5)",
+   "configuracion": "Propuesta (complejo noreste)",
+   "regla": "documento (empate: adelantar)",
+   "minimo": null
+  },
+  {
+   "bus_min_en_calle": 65.1,
+   "salidas": 121.6,
+   "salidas_corridas": 27.9,
+   "adelantadas": 1.0,
+   "atrasadas": 26.9,
+   "corrimiento_medio_abs_min": 20.7,
+   "llegadas_antes_05_sin_corrimiento": 14.9,
+   "llegadas_antes_05": 14.9,
+   "adelantadas_que_llegan_antes_05": 0.0,
+   "por_destino": {
+    "Cochabamba": {
+     "adelantadas": 0.0,
+     "atrasadas": 2.0,
+     "corrimiento_neto_min": 50.0
+    },
+    "La Paz": {
+     "adelantadas": 0.9,
+     "atrasadas": 7.7,
+     "corrimiento_neto_min": 170.0
+    },
+    "Oruro": {
+     "adelantadas": 0.0,
+     "atrasadas": 5.4,
+     "corrimiento_neto_min": 88.0
+    },
+    "Santa Cruz": {
+     "adelantadas": 0.1,
+     "atrasadas": 0.0,
+     "corrimiento_neto_min": -2.0
+    },
+    "Tupiza": {
+     "adelantadas": 0.0,
+     "atrasadas": 0.9,
+     "corrimiento_neto_min": 18.0
+    },
+    "Uyuni": {
+     "adelantadas": 0.0,
+     "atrasadas": 3.7,
+     "corrimiento_neto_min": 55.0
+    },
+    "Villazón": {
+     "adelantadas": 0.0,
+     "atrasadas": 7.2,
+     "corrimiento_neto_min": 147.0
+    }
+   },
+   "escenario": "E3 Retorno de Todos Santos (noche x2,5)",
+   "configuracion": "Propuesta (complejo noreste)",
+   "regla": "llegada no antes de 04:00",
+   "minimo": "04:00"
+  },
+  {
+   "bus_min_en_calle": 65.1,
+   "salidas": 121.6,
+   "salidas_corridas": 27.9,
+   "adelantadas": 1.0,
+   "atrasadas": 26.9,
+   "corrimiento_medio_abs_min": 20.7,
+   "llegadas_antes_05_sin_corrimiento": 14.9,
+   "llegadas_antes_05": 14.9,
+   "adelantadas_que_llegan_antes_05": 0.0,
+   "por_destino": {
+    "Cochabamba": {
+     "adelantadas": 0.0,
+     "atrasadas": 2.0,
+     "corrimiento_neto_min": 50.0
+    },
+    "La Paz": {
+     "adelantadas": 0.9,
+     "atrasadas": 7.7,
+     "corrimiento_neto_min": 170.0
+    },
+    "Oruro": {
+     "adelantadas": 0.0,
+     "atrasadas": 5.4,
+     "corrimiento_neto_min": 88.0
+    },
+    "Santa Cruz": {
+     "adelantadas": 0.1,
+     "atrasadas": 0.0,
+     "corrimiento_neto_min": -2.0
+    },
+    "Tupiza": {
+     "adelantadas": 0.0,
+     "atrasadas": 0.9,
+     "corrimiento_neto_min": 18.0
+    },
+    "Uyuni": {
+     "adelantadas": 0.0,
+     "atrasadas": 3.7,
+     "corrimiento_neto_min": 55.0
+    },
+    "Villazón": {
+     "adelantadas": 0.0,
+     "atrasadas": 7.2,
+     "corrimiento_neto_min": 147.0
+    }
+   },
+   "escenario": "E3 Retorno de Todos Santos (noche x2,5)",
+   "configuracion": "Propuesta (complejo noreste)",
+   "regla": "llegada no antes de 04:30",
+   "minimo": "04:30"
+  },
+  {
+   "bus_min_en_calle": 65.1,
+   "salidas": 121.6,
+   "salidas_corridas": 27.9,
+   "adelantadas": 1.0,
+   "atrasadas": 26.9,
+   "corrimiento_medio_abs_min": 20.7,
+   "llegadas_antes_05_sin_corrimiento": 14.9,
+   "llegadas_antes_05": 14.9,
+   "adelantadas_que_llegan_antes_05": 0.0,
+   "por_destino": {
+    "Cochabamba": {
+     "adelantadas": 0.0,
+     "atrasadas": 2.0,
+     "corrimiento_neto_min": 50.0
+    },
+    "La Paz": {
+     "adelantadas": 0.9,
+     "atrasadas": 7.7,
+     "corrimiento_neto_min": 170.0
+    },
+    "Oruro": {
+     "adelantadas": 0.0,
+     "atrasadas": 5.4,
+     "corrimiento_neto_min": 88.0
+    },
+    "Santa Cruz": {
+     "adelantadas": 0.1,
+     "atrasadas": 0.0,
+     "corrimiento_neto_min": -2.0
+    },
+    "Tupiza": {
+     "adelantadas": 0.0,
+     "atrasadas": 0.9,
+     "corrimiento_neto_min": 18.0
+    },
+    "Uyuni": {
+     "adelantadas": 0.0,
+     "atrasadas": 3.7,
+     "corrimiento_neto_min": 55.0
+    },
+    "Villazón": {
+     "adelantadas": 0.0,
+     "atrasadas": 7.2,
+     "corrimiento_neto_min": 147.0
+    }
+   },
+   "escenario": "E3 Retorno de Todos Santos (noche x2,5)",
+   "configuracion": "Propuesta (complejo noreste)",
+   "regla": "llegada no antes de 05:00",
+   "minimo": "05:00"
+  },
+  {
+   "bus_min_en_calle": 65.1,
+   "salidas": 121.6,
+   "salidas_corridas": 27.9,
+   "adelantadas": 1.0,
+   "atrasadas": 26.9,
+   "corrimiento_medio_abs_min": 20.7,
+   "llegadas_antes_05_sin_corrimiento": 14.9,
+   "llegadas_antes_05": 14.9,
+   "adelantadas_que_llegan_antes_05": 0.0,
+   "por_destino": {
+    "Cochabamba": {
+     "adelantadas": 0.0,
+     "atrasadas": 2.0,
+     "corrimiento_neto_min": 50.0
+    },
+    "La Paz": {
+     "adelantadas": 0.9,
+     "atrasadas": 7.7,
+     "corrimiento_neto_min": 170.0
+    },
+    "Oruro": {
+     "adelantadas": 0.0,
+     "atrasadas": 5.4,
+     "corrimiento_neto_min": 88.0
+    },
+    "Santa Cruz": {
+     "adelantadas": 0.1,
+     "atrasadas": 0.0,
+     "corrimiento_neto_min": -2.0
+    },
+    "Tupiza": {
+     "adelantadas": 0.0,
+     "atrasadas": 0.9,
+     "corrimiento_neto_min": 18.0
+    },
+    "Uyuni": {
+     "adelantadas": 0.0,
+     "atrasadas": 3.7,
+     "corrimiento_neto_min": 55.0
+    },
+    "Villazón": {
+     "adelantadas": 0.0,
+     "atrasadas": 7.2,
+     "corrimiento_neto_min": 147.0
+    }
+   },
+   "escenario": "E3 Retorno de Todos Santos (noche x2,5)",
+   "configuracion": "Propuesta (complejo noreste)",
+   "regla": "llegada no antes de 05:30",
+   "minimo": "05:30"
+  }
+ ]
+}
