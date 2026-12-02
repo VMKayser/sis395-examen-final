@@ -21,7 +21,7 @@ RAIZ = AQUI.parent.parent                     # examen_final/: lo sirve el HTTP 
 SALIDA = AQUI / "Examen_final_SIS395_ValenciaMedinaFreddyDaniel.pdf"
 TITULO = "Reingeniería del sistema de transporte terrestre de Sucre"
 SUBTITULO = "Una terminal en tres edificios: de tres instalaciones sueltas a un sistema coordinado"
-AUTOR = "Valencia Medina Freddy Daniel"
+INTEGRANTES = ["Choque Barrientos Juan Manuel", "Gutiérrez Montiel Daniel", "Valencia Medina Freddy Daniel"]
 DOCENTE = "[Docente de la materia]"
 FECHA = "Sucre, diciembre de 2026"
 
@@ -34,7 +34,7 @@ CARATULA = f"""
   <p class="titulo">{TITULO.upper()}</p>
   <p class="subtitulo">{SUBTITULO}</p>
   <table class="datos">
-    <tr><td>APELLIDOS Y NOMBRES:</td><td>{AUTOR}</td></tr>
+    <tr><td>INTEGRANTES:</td><td>{"<br>".join(INTEGRANTES)}</td></tr>
     <tr><td>CARRERA:</td><td>Ingeniería de Sistemas</td></tr>
     <tr><td>MATERIA:</td><td>SIS-395 Reingeniería de Sistemas</td></tr>
     <tr><td>DOCENTE:</td><td>{DOCENTE}</td></tr>

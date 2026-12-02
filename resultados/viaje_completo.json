@@ -1,0 +1,1339 @@
+{
+ "param": {
+  "descarga": {
+   "valor": [
+    12,
+    20,
+    30
+   ],
+   "estado": "supuesto",
+   "fuente": "Desembarque + entrega de equipaje + salida del andén (min, triangular)"
+  },
+  "calle_min": {
+   "valor": 10,
+   "estado": "supuesto",
+   "fuente": "Si la espera supera 10 min, los pasajeros bajan en la calle"
+  },
+  "margen_conexion": {
+   "valor": 15,
+   "estado": "supuesto",
+   "fuente": "Minutos para cambiar de bus con equipaje"
+  },
+  "pax_conexion": {
+   "valor": 4,
+   "estado": "supuesto",
+   "fuente": "Pasajeros por bus que siguen viaje (≈15 % de 40 asientos al 60 %)"
+  },
+  "deteccion": {
+   "valor": 0.8,
+   "estado": "supuesto",
+   "fuente": "Probabilidad de que el atraso se conozca al menos 1 h antes de llegar (QR de salida, control en ruta)"
+  },
+  "bus_reserva": {
+   "valor": 0.5,
+   "estado": "supuesto",
+   "fuente": "Probabilidad de que el operador tenga otro bus para cubrir la vuelta si sabe a tiempo"
+  },
+  "atraso_salida_alta": {
+   "valor": [
+    0.21,
+    [
+     5,
+     10,
+     35
+    ]
+   ],
+   "estado": "estimado",
+   "fuente": "Temporada alta HOY: 20,8 de 99 salidas atrasadas > 5 min, atraso medio 3,46 min (resultados/estres.json, E2)"
+  }
+ },
+ "corredores": {
+  "lapaz": {
+   "nombre": "Sucre–La Paz",
+   "larga": true,
+   "semilla": 211,
+   "salidas": [
+    "20:00",
+    "20:00",
+    "20:00",
+    "20:00",
+    "19:00",
+    "19:30",
+    "19:30"
+   ],
+   "dur": {
+    "valor": 660,
+    "estado": "dato",
+    "fuente": "19:00 → 06:00, 19:30 → 06:30 y 20:00 → 07:00 publicados; Tickets Bolivia, 02-12-2026 (datos/horarios_ticketsbolivia.csv y _regreso.csv)"
+   },
+   "K": {
+    "valor": 4,
+    "estado": "supuesto",
+    "fuente": "Posiciones de desembarque en la franja de la mañana"
+   },
+   "R": {
+    "valor": 2,
+    "estado": "supuesto",
+    "fuente": "Andenes de salida ociosos de mañana que el destino puede prestar"
+   },
+   "conexion": {
+    "valor": "08:00",
+    "estado": "supuesto",
+    "fuente": "Enlace de la mañana que toma parte del pasaje"
+   },
+   "regreso": {
+    "valor": "18:45",
+    "estado": "dato",
+    "fuente": "Vuelta La Paz–Sucre más temprana publicada (Flota Emperador); Tickets Bolivia, 02-12-2026 (datos/horarios_ticketsbolivia.csv y _regreso.csv)"
+   },
+   "prep": {
+    "valor": [
+     60,
+     90,
+     150
+    ],
+    "estado": "supuesto",
+    "fuente": "Limpieza, revisión y relevo antes de la vuelta (min)"
+   },
+   "otras": {
+    "valor": [
+     330,
+     345,
+     360,
+     370,
+     380,
+     400,
+     410,
+     425,
+     435,
+     450,
+     450,
+     465,
+     480,
+     495,
+     510
+    ],
+    "estado": "supuesto",
+    "fuente": "15 llegadas de otros orígenes entre 05:30 y 08:30"
+   }
+  },
+  "potosi": {
+   "nombre": "Sucre–Potosí",
+   "larga": false,
+   "semilla": 101,
+   "salidas": [
+    "07:00",
+    "07:00"
+   ],
+   "dur": {
+    "valor": 240,
+    "estado": "dato",
+    "fuente": "07:00 → 11:00 de Transtin Dil Rey y de Trans Emperador; Tickets Bolivia, 02-12-2026 (datos/horarios_ticketsbolivia.csv y _regreso.csv)"
+   },
+   "K": {
+    "valor": 4,
+    "estado": "supuesto",
+    "fuente": "Posiciones de desembarque a media mañana"
+   },
+   "R": {
+    "valor": 0,
+    "estado": "supuesto",
+    "fuente": "Sin andenes prestables de día"
+   },
+   "conexion": {
+    "valor": null,
+    "estado": "",
+    "fuente": "No se modela"
+   },
+   "regreso": {
+    "valor": "12:30",
+    "estado": "dato",
+    "fuente": "Primera vuelta Potosí–Sucre de la misma empresa tras llegar (Trans Emperador 12:30; Dil Rey 13:00); Tickets Bolivia, 02-12-2026 (datos/horarios_ticketsbolivia.csv y _regreso.csv)"
+   },
+   "prep": {
+    "valor": [
+     15,
+     25,
+     40
+    ],
+    "estado": "supuesto",
+    "fuente": "Preparación del bus antes de volver (min)"
+   },
+   "otras": {
+    "valor": [
+     620,
+     645,
+     670,
+     690,
+     715,
+     740
+    ],
+    "estado": "supuesto",
+    "fuente": "6 llegadas de otros orígenes entre 10:20 y 12:20"
+   }
+  },
+  "oruro": {
+   "nombre": "Sucre–Oruro",
+   "larga": true,
+   "semilla": 0,
+   "salidas": [
+    "21:00",
+    "21:00",
+    "21:30"
+   ],
+   "dur": {
+    "valor": 480,
+    "estado": "dato",
+    "fuente": "21:00 → 05:00 (Trans Azul, Flota Challapata) y 21:30 → 05:30 (Andes Bus); Tickets Bolivia, 02-12-2026 (datos/horarios_ticketsbolivia.csv y _regreso.csv)"
+   },
+   "K": {
+    "valor": 4,
+    "estado": "supuesto",
+    "fuente": "Posiciones de desembarque en la franja de madrugada"
+   },
+   "R": {
+    "valor": 2,
+    "estado": "supuesto",
+    "fuente": "Andenes de salida ociosos de madrugada que el destino puede prestar"
+   },
+   "conexion": {
+    "valor": "06:30",
+    "estado": "supuesto",
+    "fuente": "Enlace de madrugada que toma parte del pasaje"
+   },
+   "regreso": {
+    "valor": "21:30",
+    "estado": "dato",
+    "fuente": "Vuelta Oruro–Sucre más temprana publicada (Flota Challapata, Andes Bus); Tickets Bolivia, 02-12-2026 (datos/horarios_ticketsbolivia.csv y _regreso.csv)"
+   },
+   "prep": {
+    "valor": [
+     60,
+     90,
+     150
+    ],
+    "estado": "supuesto",
+    "fuente": "Limpieza, revisión y relevo antes de la vuelta (min)"
+   },
+   "otras": {
+    "valor": [
+     240,
+     255,
+     270,
+     280,
+     290,
+     310,
+     320,
+     335,
+     345,
+     360,
+     360,
+     375,
+     390,
+     405,
+     420
+    ],
+    "estado": "supuesto",
+    "fuente": "15 llegadas de otros orígenes entre 04:00 y 07:00"
+   }
+  },
+  "santacruz": {
+   "nombre": "Sucre–Santa Cruz",
+   "larga": true,
+   "semilla": 307,
+   "salidas": [
+    "20:00",
+    "20:00",
+    "20:00",
+    "19:00",
+    "19:00",
+    "16:30",
+    "16:30",
+    "19:30",
+    "16:00"
+   ],
+   "durs": [
+    780,
+    660,
+    780.0,
+    780,
+    660,
+    780,
+    780.0,
+    780.0,
+    780
+   ],
+   "dur": {
+    "valor": 780,
+    "estado": "dato",
+    "fuente": "Llegadas publicadas por empresa; Tickets Bolivia, 02-12-2026 (datos/horarios_ticketsbolivia.csv y _regreso.csv)"
+   },
+   "K": {
+    "valor": 4,
+    "estado": "supuesto",
+    "fuente": "Igual que en los demás corredores nocturnos"
+   },
+   "R": {
+    "valor": 2,
+    "estado": "supuesto",
+    "fuente": "Igual que en los demás corredores nocturnos"
+   },
+   "conexion": {
+    "valor": "10:00",
+    "estado": "supuesto",
+    "fuente": "Regla común: 1 h después de la última llegada programada"
+   },
+   "regreso": {
+    "valor": "16:00",
+    "estado": "dato",
+    "fuente": "Vuelta más temprana publicada hacia Sucre; Tickets Bolivia, 02-12-2026 (datos/horarios_ticketsbolivia.csv y _regreso.csv)"
+   },
+   "prep": {
+    "valor": [
+     60,
+     90,
+     150
+    ],
+    "estado": "supuesto",
+    "fuente": "Igual que en los demás corredores nocturnos"
+   },
+   "otras": {
+    "valor": [
+     360,
+     375,
+     390,
+     400,
+     410,
+     430,
+     440,
+     455,
+     465,
+     480,
+     480,
+     495,
+     510,
+     525,
+     540
+    ],
+    "estado": "supuesto",
+    "fuente": "Patrón de Oruro centrado en la llegada media de Sucre"
+   }
+  },
+  "cochabamba": {
+   "nombre": "Sucre–Cochabamba",
+   "larga": true,
+   "semilla": 407,
+   "salidas": [
+    "21:00",
+    "21:00",
+    "21:00",
+    "21:00"
+   ],
+   "durs": [
+    510,
+    510,
+    420,
+    510
+   ],
+   "dur": {
+    "valor": 510,
+    "estado": "dato",
+    "fuente": "Llegadas publicadas por empresa; Tickets Bolivia, 02-12-2026 (datos/horarios_ticketsbolivia.csv y _regreso.csv)"
+   },
+   "K": {
+    "valor": 4,
+    "estado": "supuesto",
+    "fuente": "Igual que en los demás corredores nocturnos"
+   },
+   "R": {
+    "valor": 2,
+    "estado": "supuesto",
+    "fuente": "Igual que en los demás corredores nocturnos"
+   },
+   "conexion": {
+    "valor": "06:30",
+    "estado": "supuesto",
+    "fuente": "Regla común: 1 h después de la última llegada programada"
+   },
+   "regreso": {
+    "valor": "21:00",
+    "estado": "dato",
+    "fuente": "Vuelta más temprana publicada hacia Sucre; Tickets Bolivia, 02-12-2026 (datos/horarios_ticketsbolivia.csv y _regreso.csv)"
+   },
+   "prep": {
+    "valor": [
+     60,
+     90,
+     150
+    ],
+    "estado": "supuesto",
+    "fuente": "Igual que en los demás corredores nocturnos"
+   },
+   "otras": {
+    "valor": [
+     240,
+     255,
+     270,
+     280,
+     290,
+     310,
+     320,
+     335,
+     345,
+     360,
+     360,
+     375,
+     390,
+     405,
+     420
+    ],
+    "estado": "supuesto",
+    "fuente": "Patrón de Oruro centrado en la llegada media de Sucre"
+   }
+  },
+  "uyuni": {
+   "nombre": "Sucre–Uyuni",
+   "larga": true,
+   "semilla": 507,
+   "salidas": [
+    "21:00",
+    "21:00",
+    "21:00",
+    "22:00",
+    "20:30",
+    "20:00"
+   ],
+   "durs": [
+    480,
+    480,
+    480,
+    480,
+    480,
+    480
+   ],
+   "dur": {
+    "valor": 480,
+    "estado": "dato",
+    "fuente": "Llegadas publicadas por empresa; Tickets Bolivia, 02-12-2026 (datos/horarios_ticketsbolivia.csv y _regreso.csv)"
+   },
+   "K": {
+    "valor": 4,
+    "estado": "supuesto",
+    "fuente": "Igual que en los demás corredores nocturnos"
+   },
+   "R": {
+    "valor": 2,
+    "estado": "supuesto",
+    "fuente": "Igual que en los demás corredores nocturnos"
+   },
+   "conexion": {
+    "valor": "07:00",
+    "estado": "supuesto",
+    "fuente": "Regla común: 1 h después de la última llegada programada"
+   },
+   "regreso": {
+    "valor": "21:30",
+    "estado": "dato",
+    "fuente": "Vuelta más temprana publicada hacia Sucre; Tickets Bolivia, 02-12-2026 (datos/horarios_ticketsbolivia.csv y _regreso.csv)"
+   },
+   "prep": {
+    "valor": [
+     60,
+     90,
+     150
+    ],
+    "estado": "supuesto",
+    "fuente": "Igual que en los demás corredores nocturnos"
+   },
+   "otras": {
+    "valor": [
+     240,
+     255,
+     270,
+     280,
+     290,
+     310,
+     320,
+     335,
+     345,
+     360,
+     360,
+     375,
+     390,
+     405,
+     420
+    ],
+    "estado": "supuesto",
+    "fuente": "Patrón de Oruro centrado en la llegada media de Sucre"
+   }
+  },
+  "tupiza": {
+   "nombre": "Sucre–Tupiza",
+   "larga": true,
+   "semilla": 607,
+   "salidas": [
+    "19:30",
+    "19:30",
+    "20:30",
+    "20:00"
+   ],
+   "durs": [
+    540,
+    540,
+    540,
+    510
+   ],
+   "dur": {
+    "valor": 540,
+    "estado": "dato",
+    "fuente": "Llegadas publicadas por empresa; Tickets Bolivia, 02-12-2026 (datos/horarios_ticketsbolivia.csv y _regreso.csv)"
+   },
+   "K": {
+    "valor": 4,
+    "estado": "supuesto",
+    "fuente": "Igual que en los demás corredores nocturnos"
+   },
+   "R": {
+    "valor": 2,
+    "estado": "supuesto",
+    "fuente": "Igual que en los demás corredores nocturnos"
+   },
+   "conexion": {
+    "valor": "06:30",
+    "estado": "supuesto",
+    "fuente": "Regla común: 1 h después de la última llegada programada"
+   },
+   "regreso": {
+    "valor": "21:00",
+    "estado": "dato",
+    "fuente": "Vuelta más temprana publicada hacia Sucre; Tickets Bolivia, 02-12-2026 (datos/horarios_ticketsbolivia.csv y _regreso.csv)"
+   },
+   "prep": {
+    "valor": [
+     60,
+     90,
+     150
+    ],
+    "estado": "supuesto",
+    "fuente": "Igual que en los demás corredores nocturnos"
+   },
+   "otras": {
+    "valor": [
+     210,
+     225,
+     240,
+     250,
+     260,
+     280,
+     290,
+     305,
+     315,
+     330,
+     330,
+     345,
+     360,
+     375,
+     390
+    ],
+    "estado": "supuesto",
+    "fuente": "Patrón de Oruro centrado en la llegada media de Sucre"
+   }
+  },
+  "villazon": {
+   "nombre": "Sucre–Villazón",
+   "larga": true,
+   "semilla": 707,
+   "salidas": [
+    "20:30",
+    "20:30",
+    "20:30",
+    "20:00"
+   ],
+   "durs": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "dur": {
+    "valor": 600,
+    "estado": "dato",
+    "fuente": "Llegadas publicadas por empresa; Tickets Bolivia, 02-12-2026 (datos/horarios_ticketsbolivia.csv y _regreso.csv)"
+   },
+   "K": {
+    "valor": 4,
+    "estado": "supuesto",
+    "fuente": "Igual que en los demás corredores nocturnos"
+   },
+   "R": {
+    "valor": 2,
+    "estado": "supuesto",
+    "fuente": "Igual que en los demás corredores nocturnos"
+   },
+   "conexion": {
+    "valor": "07:30",
+    "estado": "supuesto",
+    "fuente": "Regla común: 1 h después de la última llegada programada"
+   },
+   "regreso": {
+    "valor": "19:00",
+    "estado": "dato",
+    "fuente": "Vuelta más temprana publicada hacia Sucre; Tickets Bolivia, 02-12-2026 (datos/horarios_ticketsbolivia.csv y _regreso.csv)"
+   },
+   "prep": {
+    "valor": [
+     60,
+     90,
+     150
+    ],
+    "estado": "supuesto",
+    "fuente": "Igual que en los demás corredores nocturnos"
+   },
+   "otras": {
+    "valor": [
+     300,
+     315,
+     330,
+     340,
+     350,
+     370,
+     380,
+     395,
+     405,
+     420,
+     420,
+     435,
+     450,
+     465,
+     480
+    ],
+    "estado": "supuesto",
+    "fuente": "Patrón de Oruro centrado en la llegada media de Sucre"
+   }
+  },
+  "tarija": {
+   "nombre": "Sucre–Tarija",
+   "larga": true,
+   "semilla": 807,
+   "salidas": [
+    "20:00",
+    "19:30"
+   ],
+   "durs": [
+    600,
+    600
+   ],
+   "dur": {
+    "valor": 600,
+    "estado": "dato",
+    "fuente": "Llegadas publicadas por empresa; Tickets Bolivia, 02-12-2026 (datos/horarios_ticketsbolivia.csv y _regreso.csv)"
+   },
+   "K": {
+    "valor": 4,
+    "estado": "supuesto",
+    "fuente": "Igual que en los demás corredores nocturnos"
+   },
+   "R": {
+    "valor": 2,
+    "estado": "supuesto",
+    "fuente": "Igual que en los demás corredores nocturnos"
+   },
+   "conexion": {
+    "valor": "07:00",
+    "estado": "supuesto",
+    "fuente": "Regla común: 1 h después de la última llegada programada"
+   },
+   "regreso": {
+    "valor": "19:30",
+    "estado": "dato",
+    "fuente": "Vuelta más temprana publicada hacia Sucre; Tickets Bolivia, 02-12-2026 (datos/horarios_ticketsbolivia.csv y _regreso.csv)"
+   },
+   "prep": {
+    "valor": [
+     60,
+     90,
+     150
+    ],
+    "estado": "supuesto",
+    "fuente": "Igual que en los demás corredores nocturnos"
+   },
+   "otras": {
+    "valor": [
+     270,
+     285,
+     300,
+     310,
+     320,
+     340,
+     350,
+     365,
+     375,
+     390,
+     390,
+     405,
+     420,
+     435,
+     450
+    ],
+    "estado": "supuesto",
+    "fuente": "Patrón de Oruro centrado en la llegada media de Sucre"
+   }
+  }
+ },
+ "reps": 2000,
+ "semilla": 20261202,
+ "csv": {
+  "filas": 53,
+  "filas_que_comparten_destino_y_hora": 35,
+  "pares_destino_hora": 32,
+  "lecturas": [
+   {
+    "lectura": "Cada fila es un servicio distinto (documento)",
+    "salidas": 53,
+    "pico_40min": 17
+   },
+   {
+    "lectura": "Se fusionan las repetidas listadas en las dos plataformas",
+    "salidas": 37,
+    "pico_40min": 11
+   },
+   {
+    "lectura": "Se fusiona todo lo que comparte destino y hora",
+    "salidas": 32,
+    "pico_40min": 10
+   }
+  ]
+ },
+ "resultados": {
+  "lapaz_normal": {
+   "HOY": {
+    "espera_destino": 23.07,
+    "espera_destino_sucre": 10.28,
+    "calle": 0.76,
+    "conex_sin_aviso": 4.43,
+    "conex_con_aviso": 0.0,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 7.0
+   },
+   "LOCAL": {
+    "espera_destino": 23.07,
+    "espera_destino_sucre": 10.28,
+    "calle": 0.76,
+    "conex_sin_aviso": 4.43,
+    "conex_con_aviso": 0.0,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 7.0
+   },
+   "RED": {
+    "espera_destino": 3.65,
+    "espera_destino_sucre": 0.51,
+    "calle": 0.06,
+    "conex_sin_aviso": 0.82,
+    "conex_con_aviso": 3.25,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 7.0
+   }
+  },
+  "lapaz_alta": {
+   "HOY": {
+    "espera_destino": 964.26,
+    "espera_destino_sucre": 273.8,
+    "calle": 28.03,
+    "conex_sin_aviso": 25.42,
+    "conex_con_aviso": 0.0,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 14.0
+   },
+   "LOCAL": {
+    "espera_destino": 978.41,
+    "espera_destino_sucre": 274.79,
+    "calle": 28.5,
+    "conex_sin_aviso": 24.13,
+    "conex_con_aviso": 0.0,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 14.0
+   },
+   "RED": {
+    "espera_destino": 243.91,
+    "espera_destino_sucre": 49.58,
+    "calle": 11.02,
+    "conex_sin_aviso": 2.1,
+    "conex_con_aviso": 8.44,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 14.0
+   }
+  },
+  "potosi_normal": {
+   "HOY": {
+    "espera_destino": 0.05,
+    "espera_destino_sucre": 0.01,
+    "calle": 0.0,
+    "conex_sin_aviso": 0.0,
+    "conex_con_aviso": 0.0,
+    "siguiente_atrasada": 0.06,
+    "siguiente_atraso_min": 5.9,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 2.0
+   },
+   "LOCAL": {
+    "espera_destino": 0.05,
+    "espera_destino_sucre": 0.01,
+    "calle": 0.0,
+    "conex_sin_aviso": 0.0,
+    "conex_con_aviso": 0.0,
+    "siguiente_atrasada": 0.06,
+    "siguiente_atraso_min": 5.9,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 2.0
+   },
+   "RED": {
+    "espera_destino": 0.05,
+    "espera_destino_sucre": 0.01,
+    "calle": 0.0,
+    "conex_sin_aviso": 0.0,
+    "conex_con_aviso": 0.0,
+    "siguiente_atrasada": 0.03,
+    "siguiente_atraso_min": 2.89,
+    "avisados_siguiente": 0.03,
+    "buses_sucre": 2.0
+   }
+  },
+  "potosi_alta": {
+   "HOY": {
+    "espera_destino": 14.58,
+    "espera_destino_sucre": 6.07,
+    "calle": 0.43,
+    "conex_sin_aviso": 0.0,
+    "conex_con_aviso": 0.0,
+    "siguiente_atrasada": 0.15,
+    "siguiente_atraso_min": 12.73,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 4.0
+   },
+   "LOCAL": {
+    "espera_destino": 17.85,
+    "espera_destino_sucre": 7.89,
+    "calle": 0.63,
+    "conex_sin_aviso": 0.0,
+    "conex_con_aviso": 0.0,
+    "siguiente_atrasada": 0.14,
+    "siguiente_atraso_min": 12.11,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 4.0
+   },
+   "RED": {
+    "espera_destino": 17.88,
+    "espera_destino_sucre": 7.84,
+    "calle": 0.64,
+    "conex_sin_aviso": 0.0,
+    "conex_con_aviso": 0.0,
+    "siguiente_atrasada": 0.07,
+    "siguiente_atraso_min": 6.61,
+    "avisados_siguiente": 0.05,
+    "buses_sucre": 4.0
+   }
+  },
+  "oruro_normal": {
+   "HOY": {
+    "espera_destino": 2.3,
+    "espera_destino_sucre": 0.51,
+    "calle": 0.03,
+    "conex_sin_aviso": 1.54,
+    "conex_con_aviso": 0.0,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 3.0
+   },
+   "LOCAL": {
+    "espera_destino": 2.3,
+    "espera_destino_sucre": 0.51,
+    "calle": 0.03,
+    "conex_sin_aviso": 1.54,
+    "conex_con_aviso": 0.0,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 3.0
+   },
+   "RED": {
+    "espera_destino": 0.62,
+    "espera_destino_sucre": 0.0,
+    "calle": 0.01,
+    "conex_sin_aviso": 0.35,
+    "conex_con_aviso": 1.18,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 3.0
+   }
+  },
+  "oruro_alta": {
+   "HOY": {
+    "espera_destino": 253.25,
+    "espera_destino_sucre": 43.86,
+    "calle": 11.44,
+    "conex_sin_aviso": 5.3,
+    "conex_con_aviso": 0.0,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 6.0
+   },
+   "LOCAL": {
+    "espera_destino": 254.08,
+    "espera_destino_sucre": 46.11,
+    "calle": 11.66,
+    "conex_sin_aviso": 4.44,
+    "conex_con_aviso": 0.0,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 6.0
+   },
+   "RED": {
+    "espera_destino": 62.07,
+    "espera_destino_sucre": 2.79,
+    "calle": 1.86,
+    "conex_sin_aviso": 0.6,
+    "conex_con_aviso": 2.54,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 6.0
+   }
+  },
+  "santacruz_normal": {
+   "HOY": {
+    "espera_destino": 3.93,
+    "espera_destino_sucre": 1.42,
+    "calle": 0.06,
+    "conex_sin_aviso": 2.38,
+    "conex_con_aviso": 0.0,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 9.0
+   },
+   "LOCAL": {
+    "espera_destino": 3.93,
+    "espera_destino_sucre": 1.42,
+    "calle": 0.06,
+    "conex_sin_aviso": 2.38,
+    "conex_con_aviso": 0.0,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 9.0
+   },
+   "RED": {
+    "espera_destino": 0.42,
+    "espera_destino_sucre": 0.01,
+    "calle": 0.01,
+    "conex_sin_aviso": 0.5,
+    "conex_con_aviso": 1.87,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 9.0
+   }
+  },
+  "santacruz_alta": {
+   "HOY": {
+    "espera_destino": 319.95,
+    "espera_destino_sucre": 117.71,
+    "calle": 13.67,
+    "conex_sin_aviso": 11.7,
+    "conex_con_aviso": 0.0,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 18.0
+   },
+   "LOCAL": {
+    "espera_destino": 333.75,
+    "espera_destino_sucre": 122.65,
+    "calle": 14.05,
+    "conex_sin_aviso": 10.86,
+    "conex_con_aviso": 0.0,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.02,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 18.0
+   },
+   "RED": {
+    "espera_destino": 65.32,
+    "espera_destino_sucre": 6.98,
+    "calle": 2.0,
+    "conex_sin_aviso": 1.01,
+    "conex_con_aviso": 3.88,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 18.0
+   }
+  },
+  "cochabamba_normal": {
+   "HOY": {
+    "espera_destino": 6.59,
+    "espera_destino_sucre": 2.13,
+    "calle": 0.14,
+    "conex_sin_aviso": 2.54,
+    "conex_con_aviso": 0.0,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 4.0
+   },
+   "LOCAL": {
+    "espera_destino": 6.59,
+    "espera_destino_sucre": 2.13,
+    "calle": 0.14,
+    "conex_sin_aviso": 2.54,
+    "conex_con_aviso": 0.0,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 4.0
+   },
+   "RED": {
+    "espera_destino": 0.72,
+    "espera_destino_sucre": 0.03,
+    "calle": 0.01,
+    "conex_sin_aviso": 0.49,
+    "conex_con_aviso": 2.02,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 4.0
+   }
+  },
+  "cochabamba_alta": {
+   "HOY": {
+    "espera_destino": 339.13,
+    "espera_destino_sucre": 65.24,
+    "calle": 15.02,
+    "conex_sin_aviso": 10.1,
+    "conex_con_aviso": 0.0,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 8.0
+   },
+   "LOCAL": {
+    "espera_destino": 350.54,
+    "espera_destino_sucre": 67.08,
+    "calle": 15.31,
+    "conex_sin_aviso": 8.79,
+    "conex_con_aviso": 0.0,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 8.0
+   },
+   "RED": {
+    "espera_destino": 114.57,
+    "espera_destino_sucre": 13.0,
+    "calle": 4.52,
+    "conex_sin_aviso": 1.11,
+    "conex_con_aviso": 4.21,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 8.0
+   }
+  },
+  "uyuni_normal": {
+   "HOY": {
+    "espera_destino": 7.11,
+    "espera_destino_sucre": 2.59,
+    "calle": 0.14,
+    "conex_sin_aviso": 1.76,
+    "conex_con_aviso": 0.0,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 6.0
+   },
+   "LOCAL": {
+    "espera_destino": 7.11,
+    "espera_destino_sucre": 2.59,
+    "calle": 0.14,
+    "conex_sin_aviso": 1.76,
+    "conex_con_aviso": 0.0,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 6.0
+   },
+   "RED": {
+    "espera_destino": 0.86,
+    "espera_destino_sucre": 0.03,
+    "calle": 0.01,
+    "conex_sin_aviso": 0.37,
+    "conex_con_aviso": 1.38,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 6.0
+   }
+  },
+  "uyuni_alta": {
+   "HOY": {
+    "espera_destino": 575.94,
+    "espera_destino_sucre": 139.75,
+    "calle": 23.52,
+    "conex_sin_aviso": 8.21,
+    "conex_con_aviso": 0.0,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 12.0
+   },
+   "LOCAL": {
+    "espera_destino": 570.13,
+    "espera_destino_sucre": 136.51,
+    "calle": 23.3,
+    "conex_sin_aviso": 7.22,
+    "conex_con_aviso": 0.0,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 12.0
+   },
+   "RED": {
+    "espera_destino": 111.48,
+    "espera_destino_sucre": 16.17,
+    "calle": 4.07,
+    "conex_sin_aviso": 0.65,
+    "conex_con_aviso": 2.89,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 12.0
+   }
+  },
+  "tupiza_normal": {
+   "HOY": {
+    "espera_destino": 5.5,
+    "espera_destino_sucre": 1.79,
+    "calle": 0.11,
+    "conex_sin_aviso": 1.34,
+    "conex_con_aviso": 0.0,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 4.0
+   },
+   "LOCAL": {
+    "espera_destino": 5.5,
+    "espera_destino_sucre": 1.79,
+    "calle": 0.11,
+    "conex_sin_aviso": 1.34,
+    "conex_con_aviso": 0.0,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 4.0
+   },
+   "RED": {
+    "espera_destino": 0.54,
+    "espera_destino_sucre": 0.01,
+    "calle": 0.01,
+    "conex_sin_aviso": 0.2,
+    "conex_con_aviso": 1.13,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 4.0
+   }
+  },
+  "tupiza_alta": {
+   "HOY": {
+    "espera_destino": 388.44,
+    "espera_destino_sucre": 85.17,
+    "calle": 17.49,
+    "conex_sin_aviso": 6.16,
+    "conex_con_aviso": 0.0,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 8.0
+   },
+   "LOCAL": {
+    "espera_destino": 408.38,
+    "espera_destino_sucre": 90.03,
+    "calle": 18.2,
+    "conex_sin_aviso": 5.33,
+    "conex_con_aviso": 0.0,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 8.0
+   },
+   "RED": {
+    "espera_destino": 95.65,
+    "espera_destino_sucre": 12.05,
+    "calle": 3.35,
+    "conex_sin_aviso": 0.52,
+    "conex_con_aviso": 2.29,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 8.0
+   }
+  },
+  "villazon_normal": {
+   "HOY": {
+    "espera_destino": 8.02,
+    "espera_destino_sucre": 2.82,
+    "calle": 0.18,
+    "conex_sin_aviso": 2.81,
+    "conex_con_aviso": 0.0,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 4.0
+   },
+   "LOCAL": {
+    "espera_destino": 8.02,
+    "espera_destino_sucre": 2.82,
+    "calle": 0.18,
+    "conex_sin_aviso": 2.81,
+    "conex_con_aviso": 0.0,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 4.0
+   },
+   "RED": {
+    "espera_destino": 1.18,
+    "espera_destino_sucre": 0.04,
+    "calle": 0.01,
+    "conex_sin_aviso": 0.54,
+    "conex_con_aviso": 2.21,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 4.0
+   }
+  },
+  "villazon_alta": {
+   "HOY": {
+    "espera_destino": 429.23,
+    "espera_destino_sucre": 90.78,
+    "calle": 17.64,
+    "conex_sin_aviso": 12.28,
+    "conex_con_aviso": 0.0,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 8.0
+   },
+   "LOCAL": {
+    "espera_destino": 431.56,
+    "espera_destino_sucre": 90.16,
+    "calle": 17.92,
+    "conex_sin_aviso": 10.44,
+    "conex_con_aviso": 0.0,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 8.0
+   },
+   "RED": {
+    "espera_destino": 120.91,
+    "espera_destino_sucre": 14.47,
+    "calle": 4.96,
+    "conex_sin_aviso": 1.12,
+    "conex_con_aviso": 4.43,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 8.0
+   }
+  },
+  "tarija_normal": {
+   "HOY": {
+    "espera_destino": 1.21,
+    "espera_destino_sucre": 0.22,
+    "calle": 0.01,
+    "conex_sin_aviso": 1.1,
+    "conex_con_aviso": 0.0,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 2.0
+   },
+   "LOCAL": {
+    "espera_destino": 1.21,
+    "espera_destino_sucre": 0.22,
+    "calle": 0.01,
+    "conex_sin_aviso": 1.1,
+    "conex_con_aviso": 0.0,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 2.0
+   },
+   "RED": {
+    "espera_destino": 0.34,
+    "espera_destino_sucre": 0.0,
+    "calle": 0.0,
+    "conex_sin_aviso": 0.22,
+    "conex_con_aviso": 0.88,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 2.0
+   }
+  },
+  "tarija_alta": {
+   "HOY": {
+    "espera_destino": 142.83,
+    "espera_destino_sucre": 18.27,
+    "calle": 5.92,
+    "conex_sin_aviso": 3.4,
+    "conex_con_aviso": 0.0,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 4.0
+   },
+   "LOCAL": {
+    "espera_destino": 138.33,
+    "espera_destino_sucre": 17.6,
+    "calle": 5.66,
+    "conex_sin_aviso": 2.72,
+    "conex_con_aviso": 0.0,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 4.0
+   },
+   "RED": {
+    "espera_destino": 49.92,
+    "espera_destino_sucre": 0.26,
+    "calle": 1.47,
+    "conex_sin_aviso": 0.44,
+    "conex_con_aviso": 1.82,
+    "siguiente_atrasada": 0.0,
+    "siguiente_atraso_min": 0.0,
+    "avisados_siguiente": 0.0,
+    "buses_sucre": 4.0
+   }
+  }
+ }
+}
