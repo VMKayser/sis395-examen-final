@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sucre en red · Simulador del sistema de terminales</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffffff' stroke='%23d1d5db'/%3E%3Ccircle cx='10' cy='12' r='4' fill='%23257de0'/%3E%3Ccircle cx='22' cy='10' r='4' fill='%23f47230'/%3E%3Ccircle cx='16' cy='23' r='4' fill='%2300b894'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<div class="app" id="app" data-vista="operacion">
+
+  <header class="barra">
+    <div class="marca">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+        <rect x=".5" y=".5" width="33" height="33" rx="9" fill="#f7f8fa" stroke="rgba(17,24,39,.15)"/>
+        <path d="M11 13 L23 11 M11 13 L17 24 M23 11 L17 24" stroke="rgba(17,24,39,.3)" stroke-width="1.5"/>
+        <circle cx="11" cy="13" r="4" fill="#257de0"/><circle cx="23" cy="11" r="4" fill="#f47230"/><circle cx="17" cy="24" r="4" fill="#00b894"/>
+      </svg>
+      <div>
+        <h1>Sucre en red</h1>
+        <p>Simulador del sistema de terminales · SIS-395</p>
+      </div>
+    </div>
+    <nav class="pestanas" role="tablist" aria-label="Vistas">
+      <button role="tab" data-vista="operacion" aria-selected="true">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="3" width="12" height="8" rx="2"/><path d="M4 13.5h1.5M10.5 13.5H12M2 7.5h12"/></svg>Operación del día</button>
+      <button role="tab" data-vista="procesos" aria-selected="false" title="Los procesos de hoy y los propuestos, simulados caso por caso">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1.5" y="5.5" width="4.5" height="5" rx="1.2"/><rect x="10" y="2" width="4.5" height="4" rx="1.2"/><rect x="10" y="10" width="4.5" height="4" rx="1.2"/><path d="M6 8h2m0 0V4h2M8 8v4h2"/></svg>Procesos</button>
+      <button role="tab" data-vista="territorio" aria-selected="false">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 14s5-4.3 5-8A5 5 0 0 0 3 6c0 3.7 5 8 5 8Z"/><circle cx="8" cy="6" r="1.8"/></svg>Quién gana y quién pierde</button>
+      <button role="tab" data-vista="futuro" aria-selected="false">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12.5 6 8l3 2.5 5-6"/><path d="M10.5 4.5H14V8"/></svg>Futuro y transición</button>
+      <button role="tab" data-vista="ysi" aria-selected="false" title="Mueva los supuestos y vea si la conclusión cambia">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 4h7M12 4h2M2 8h2M7 8h7M2 12h9M14 12h0"/><circle cx="10.5" cy="4" r="1.6"/><circle cx="5.5" cy="8" r="1.6"/><circle cx="12.5" cy="12" r="1.6"/></svg>¿Y si…?</button>
+      <button role="tab" data-vista="verificacion" aria-selected="false">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 1.8 13.5 4v4c0 3.2-2.4 5.4-5.5 6.2C4.9 13.4 2.5 11.2 2.5 8V4L8 1.8Z"/><path d="m5.5 8 1.8 1.8L10.8 6.3"/></svg>Verificación</button>
+    </nav>
+    <div class="espacio"></div>
+    <button class="boton" id="btnGuia" title="Un recorrido de nueve pasos por lo que muestra el trabajo">
+      <svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.8v10.4L13 8 4.5 2.8Z"/></svg>Recorrido guiado</button>
+    <div class="estado-motor" id="estadoMotor" data-modo="buscando"><span class="punto"></span><span class="txt">Buscando el motor…</span></div>
+  </header>
+
+  <aside class="panel izq" id="panelIzq" aria-label="Escenario y supuestos"></aside>
+
+  <main class="centro" id="centro">
+    <canvas id="fondoMapa" aria-hidden="true"></canvas>
+    <canvas id="lienzo" aria-label="Mapa de Sucre con las terminales y los buses"></canvas>
+    <div class="reloj" id="reloj"><span class="hora num">--:--</span><span class="que"></span></div>
+    <div class="mapa-controles">
+      <button id="zoomMas" title="Acercar" aria-label="Acercar">+</button>
+      <button id="zoomMenos" title="Alejar" aria-label="Alejar">−</button>
+      <button id="zoomCasa" title="Ver toda la ciudad" aria-label="Ver toda la ciudad">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"/></svg></button>
+      <button id="zoomTerminales" title="Acercar a las terminales del noreste" aria-label="Acercar a las terminales">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg></button>
+    </div>
+    <div class="leyenda" id="leyenda"></div>
+    <div class="atribucion">Calles © colaboradores de OpenStreetMap (ODbL)</div>
+    <div class="cargando-mapa" id="cargandoMapa">Cargando el mapa de Sucre…</div>
+  </main>
+
+  <aside class="panel der" id="panelDer" aria-label="Indicadores"></aside>
+
+  <footer class="linea" id="linea">
+    <div class="mando">
+      <div class="fila">
+        <button class="play" id="btnPlay" aria-label="Reproducir"></button>
+        <div>
+          <div class="hora num" id="horaLinea">--:--</div>
+          <div class="ayuda" style="margin:0">Hora simulada</div>
+        </div>
+      </div>
+      <div class="fila">
+        <select id="velocidad" aria-label="Velocidad">
+          <option value="1">1 min por segundo</option>
+          <option value="4">4 min por segundo</option>
+          <option value="10" selected>10 min por segundo</option>
+          <option value="30">30 min por segundo</option>
+        </select>
+      </div>
+      <div class="fila">
+        <button class="boton chico" id="btnPico" title="Ir al momento con más buses en andén">Ir al pico</button>
+        <button class="boton chico" id="btnAndenes" aria-expanded="false">Andenes</button>
+      </div>
+    </div>
+    <div class="grafico" id="graficoLinea"></div>
+    <div class="cajon" id="cajon" hidden></div>
+  </footer>
+
+  <section class="vista" id="vista" hidden></section>
+</div>
+<div class="globo" id="globo" hidden></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
