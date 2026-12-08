@@ -147,8 +147,8 @@
    },
    "regreso": {
     "valor": "12:30",
-    "estado": "dato",
-    "fuente": "Primera vuelta Potosí–Sucre de la misma empresa tras llegar (Trans Emperador 12:30; Dil Rey 13:00); Tickets Bolivia, 02-12-2026 (datos/horarios_ticketsbolivia.csv y _regreso.csv)"
+    "estado": "supuesto",
+    "fuente": "Vuelta más temprana publicada tras llegar: Trans Emperador 12:30 (Dil Rey, 13:00). Que la cubra el mismo bus no está verificado (seguir la matrícula): Potosí es una prueba de sensibilidad; Tickets Bolivia, 02-12-2026 (datos/horarios_ticketsbolivia.csv y _regreso.csv)"
    },
    "prep": {
     "valor": [

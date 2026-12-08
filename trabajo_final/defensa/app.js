@@ -95,7 +95,7 @@ function renderQuestion() {
   <p class="big-q">¿Qué pasa si mejoramos la salida de Sucre, pero el bus llega a un andén ocupado en la otra ciudad y con ese retraso compromete otro viaje?</p>
   <div class="sheet">
     <div class="card"><h3>Tres políticas</h3>${list(["<b>Hoy:</b> llegada libre al andén en Sucre; en el destino, por orden de llegada; nadie avisa.", "<b>Solo en Sucre:</b> el despacho coordinado del documento. Sale puntual; el destino sigue igual.", "<b>Entre terminales:</b> la hora estimada de llegada viaja en el registro del viaje. El destino confirma un andén (puede prestar andenes de salida, ociosos de madrugada), el pasajero recibe aviso y el operador revisa el siguiente servicio."])}</div>
-    <div class="card"><h3>Tres corredores, cada uno por una razón</h3>${list(["<b>Sucre–La Paz, el que más pesa:</b> 7 salidas entre las 19:00 y las 20:00, 6 de ellas en el pico de Sucre; llegan entre las 06:00 y las 07:00. El riesgo está en el andén de destino y en la conexión de la mañana.", "<b>Sucre–Potosí, rotación:</b> llega a las 11:00 y la vuelta publicada más próxima de la misma empresa sale a las 12:30. El riesgo está en el siguiente servicio del bus.", "<b>Sucre–Oruro, ya no es el centro:</b> sale después de la punta. Para medir no hace falta elegir un corredor: RutaStar ya registra salida y recepción en las dos puntas en varias rutas del país, y crece.", "<b>Los otros seis</b> (Santa Cruz, Cochabamba, Uyuni, Tupiza, Villazón y Tarija) se corren con las mismas reglas, sin ajustar ninguno a mano: así se ve si el resultado depende del corredor elegido."])}</div>
+    <div class="card"><h3>Tres corredores, cada uno por una razón</h3>${list(["<b>Sucre–La Paz, el que más pesa:</b> 7 salidas entre las 19:00 y las 20:00, 6 de ellas en el pico de Sucre; llegan entre las 06:00 y las 07:00. El riesgo está en el andén de destino y en la conexión de la mañana.", "<b>Sucre–Potosí, prueba de rotación:</b> llega a las 11:00 y las vueltas publicadas de las mismas empresas salen a las 12:30 (Trans Emperador) y a las 13:00 (Dil Rey). Que las cubra el mismo bus no está verificado: hay que seguir la matrícula. Por eso Potosí es una prueba de sensibilidad, no un hecho.", "<b>Sucre–Oruro, ya no es el centro:</b> sale después de la punta. Para medir no hace falta elegir un corredor: RutaStar ya registra salida y recepción en las dos puntas en varias rutas del país, y crece.", "<b>Los otros seis</b> (Santa Cruz, Cochabamba, Uyuni, Tupiza, Villazón y Tarija) se corren con las mismas reglas, sin ajustar ninguno a mano: así se ve si el resultado depende del corredor elegido."])}</div>
     <div class="card wide"><h3>Qué se mide</h3><p>Espera fuera de andén en las dos puntas, buses que desembarcan en la calle, pasajeros que pierden la conexión con y sin aviso, y siguientes servicios atrasados. Si la cola baja en Sucre a costa de hacer esperar más en destino, tiene que verse.</p></div>
   </div>`;
 }
@@ -207,7 +207,7 @@ function renderRutas() {
   const casos = [
     ["Peso en la punta de Sucre", "La Paz", `${lp.buses_en_el_pico_de_sucre} de los ${RED.pico.buses} buses del pico y ${nf1.format(lp.bus_min_de_exceso_atribuidos)} bus-min sobre los 12 andenes: el mayor de las diez rutas.`],
     ["Llegadas juntas en destino", "La Paz", `${lp.max_llegadas_en_30min} buses de Sucre llegan en 30 min (${lleg(lp)}).`],
-    ["Rotación del vehículo", "Potosí", `${po.salidas_de_dia} salidas de día y ${po.duracion_h} h de viaje: llega a las 11:00 y la vuelta de la misma empresa sale a las 12:30.`],
+    ["Rotación del vehículo", "Potosí", `${po.salidas_de_dia} salidas de día y ${po.duracion_h} h de viaje: llega a las 11:00 y las vueltas de las mismas empresas salen a las 12:30 y a las 13:00. Si las cubre el mismo bus (sin verificar), es el único caso de rotación en el día.`],
     ["Llegada de madrugada", "Tupiza", `${tu.llegadas_antes_05} de ${tu.salidas} llegan antes de las 05:00 (también Uyuni). No se simula: lo que falta ahí es saber qué encuentra el pasajero al bajar.`],
     ["Dónde medir", "Toda ruta con RutaStar", `No depende de un corredor: RutaStar registra las dos puntas en varias rutas del país y crece. Oruro, con ${or.buses_en_el_pico_de_sucre} buses en el pico de Sucre, no es un caso.`]];
   return `
@@ -260,6 +260,13 @@ function drawScatter() {
 
 /* ---------- el despacho visto desde el destino ---------- */
 const DESP_CASES = [["E2|A1", "Temporada alta · 12 andenes"], ["E2|Propuesta", "Temporada alta · propuesta"], ["E3|A1", "Todos Santos · 12 andenes"], ["E3|Propuesta", "Todos Santos · propuesta"]];
+/* Tabla genérica de estudio: s.cols, s.rows; una celda {go: [títulos]} se vuelve botones que llevan al paso. */
+function renderTabla(s) {
+  const L = window.STEPS, celda = c => c && c.go ? c.go.map(t => { const i = L.findIndex(x => x.title === t);
+    if (i < 0) console.warn("paso inexistente:", t);
+    return `<button class="btn go" data-go="${esc(t)}" title="${esc(t)}">Paso ${i + 1}</button>`; }).join(" ") : c;
+  return `<div class="tbl"><table class="stack estudio"><thead><tr>${s.cols.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>${s.rows.map(r => `<tr>${r.map(c => `<td>${celda(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${s.note ? `<p class="note">${s.note}</p>` : ""}`;
+}
 function renderCyp() {
   const C = RED.cyp, T = C.tamanos, bs = v => "Bs " + nf0.format(v), g = C.gap, coma = v => String(v).replace(".", ",");
   const tot = Object.values(g).reduce((a, b) => a + b, 0), mx = Math.max(...Object.values(g));
@@ -398,7 +405,7 @@ function renderRefs() {
 function renderPlataformas() {
   return `
   <div class="sheet">
-    <div class="card"><h3>Tickets Bolivia</h3><p>${stTag("p")}Distingue la confirmación del pago de la del viaje; los cambios dependen del operador. Un boleto de muestra pide imprimirlo y llevarlo a la terminal. Su página de preguntas frecuentes no apareció en la búsqueda: llevar el enlace.</p></div>
+    <div class="card"><h3>Tickets Bolivia</h3><p>${stTag("v")}Su FAQ distingue la confirmación del pago de la confirmación del viaje e indica presentar el boleto impreso en ventanilla para el check-in. Los cambios dependen de la disponibilidad del operador. <a href="https://www.ticketsbolivia.com.bo/preguntas-frecuentes.php" target="_blank" rel="noopener">Preguntas frecuentes de Tickets Bolivia</a>.</p></div>
     <div class="card"><h3>12Go</h3><p>${stTag("v")}Lista el Trans Azul de las 21:00 a Oruro como <i>sleeper</i> (cama), con llegada a las 05:00. ${stTag("p")}Que Tickets Bolivia lo describa como semicama no se pudo ver: la categoría real se confirma con el operador.</p></div>
     <div class="card"><h3>Busbud</h3><p>${stTag("v")}Sucre–Oruro: primera y última salida a las 21:00, duración media de 8 h. Sirve para contrastar la oferta publicada, no para medir cobertura: hay que cotejarla con las ventanillas y el despacho.</p></div>
     <div class="card conc" style="--c:var(--p4)"><h3>Qué cambia en nuestro modelo</h3><p>Una salida se identifica por <b>operador, servicio, fecha y origen</b>, y se verifica con el despacho. Con el operador se resuelve: las dos filas de las 21:00 a Oruro son Trans Azul y Flota Challapata, y Tupiza 19:30 es la misma empresa publicada dos veces.</p></div>
@@ -411,7 +418,7 @@ function renderRutastar() {
     <div class="card"><h3>Qué puede hacer RutaStar</h3>${list(["Ser el primer operador integrado al piloto: hoy registra encomiendas y su expansión prevista es la venta de pasajes. Con ese módulo, la venta llega a la plataforma sin adaptador.", "Que la ventanilla y el canal digital consulten el mismo inventario de asientos del operador.", "Que un cambio de bus, sede u horario llegue al pasajero y a las dos terminales desde el mismo registro del viaje. Cada terminal sigue asignando sus andenes."])}</div>
     <div class="card"><h3>Qué decisión desencadena la información</h3>${list(["Cambia la hora de llegada → el destino confirma otro andén o comunica la espera prevista.", "El operador revisa la siguiente salida del vehículo: otro bus o aviso.", "El pasajero recibe la actualización por el canal que usa."])}</div>
     <div class="card check wide"><h3>Revisión</h3><ul>
-      <li>${stTag("p")}No encontramos el «modelo conceptual de la ATT» con un manifiesto digital y QR. Sí consta que la ATT controla con hoja de ruta y lista de pasajeros, y que sancionó en 2024 a empresas por planillas incompletas. Llevar el documento o no citarlo.</li>
+      <li>${stTag("v")}En su rendición inicial de 2023, la ATT propuso manifiestos digitales de salida con QR y presentó un modelo de registro de salida y arribo. La implementación en el corredor queda por verificar. <a href="https://www.att.gob.bo/sites/default/files/2025-09/Informe%20Rendicio%CC%81n%20Pu%CC%81blica%20Inicial%202023%20-%20ATT%20.pdf#page=21" target="_blank" rel="noopener">Informe de la ATT, página 21</a>.</li>
       <li>${stTag("n")}RutaStar ya registra despachos y recepciones de encomiendas en las dos puntas, en varias rutas del país, y sigue sumando empresas. Con permiso de la empresa y en forma agregada, esas horas medirían la duración real del viaje, el primer parámetro de este modelo.</li>
       <li>${stTag("v")}RutaStar es software de un integrante del equipo; el documento lo declara y lo usa solo como ejemplo de arquitectura.</li></ul></div>
   </div>`;
@@ -431,7 +438,7 @@ function renderPlan() {
 const QA = [
   ["¿De dónde salen los 12 andenes?", "Es un dato reportado de la operación, no publicado. El trabajo de campo de F0 lo confirma; el modelo lo usa fijo y por eso lo declaramos «reportado».", "La punta nocturna: 17 buses para 12 andenes"],
   ["¿Y si las 53 salidas tienen duplicados?", "Lo contrastamos con los horarios que traen la empresa: la mayoría de las repetidas son empresas distintas y solo Tupiza 19:30 parece un duplicado. Con una salida por empresa hay 49 salidas y un pico de 15 para 12 andenes; el ahorro baja de Bs 5,6 M a 3,5 M al año. Caza y Pesca no conviene en ninguna de las cuatro lecturas.", "Antes de defender el pico: las salidas repetidas"],
-  ["¿Por qué eligieron La Paz, Potosí y Oruro?", "Por mecanismo, no por costumbre. La Paz pone 6 de los 17 buses del pico de Sucre y sus buses llegan juntos. Potosí es el único corredor donde el mismo bus vuelve en el día, con 45 min de holgura. Oruro no pesa en la punta. Y para medir no hace falta elegir corredor: RutaStar ya registra las dos puntas en varias rutas del país y está creciendo.", "Diez rutas, no una: cómo elegimos los casos"],
+  ["¿Por qué eligieron La Paz, Potosí y Oruro?", "Por mecanismo, no por costumbre. La Paz pone 6 de los 17 buses del pico de Sucre y sus buses llegan juntos. Potosí es el único corredor donde el bus podría volver en el día (vueltas a las 12:30 y a las 13:00); si es el mismo bus se verifica con la matrícula. Oruro no pesa en la punta. Y para medir no hace falta elegir corredor: RutaStar ya registra las dos puntas en varias rutas del país y está creciendo.", "Diez rutas, no una: cómo elegimos los casos"],
   ["Si el despacho corre salidas, ¿no perjudica a quien llega?", "Lo medimos. En Todos Santos la propuesta corre una de cada cuatro salidas, casi todas hacia más tarde (unos 20 min), y ninguna llega antes de las 05:00 por su culpa. Esos minutos caen sobre todo en La Paz, Villazón y Oruro: por eso el convenio de turnos incluye al destino.", "Nuestro despacho, visto desde el destino"],
   ["¿Por qué no usar la terminal nueva, si ya costó Bs 174 M?", "Porque es costo hundido: se gastó decida lo que se decida. Lo que se compara es lo que falta gastar (Bs 44 a 56 M en accesos) y lo que cuesta a los pasajeros: el 86 % de la ciudad quedaría más lejos. La obra no se abandona: es reserva activa con disparadores.", "8.492 configuraciones: gana el complejo noreste"],
   ["¿No eligieron los supuestos para que gane su propuesta?", "Los 32 supuestos varían a la vez en 3.000 corridas; cada uno se llevó a su extremo a favor de Caza y Pesca, y el gemelo digital deja mover varios en vivo.", "Ningún supuesto aislado salva el traslado"],
@@ -464,7 +471,7 @@ function renderClose() {
 }
 
 const RENDER = { cover: renderCover, method: renderMethod, inventory: renderInventory, umbrales: renderUmbrales, scope: renderScope,
-  question: renderQuestion, lab: renderLab, mc: renderMc, csv: renderCsv, rutas: renderRutas, importada: renderImportada, despacho: renderDespacho, cyp: renderCyp, refs: renderRefs, plataformas: renderPlataformas,
+  question: renderQuestion, lab: renderLab, mc: renderMc, csv: renderCsv, rutas: renderRutas, importada: renderImportada, despacho: renderDespacho, cyp: renderCyp, tabla: renderTabla, refs: renderRefs, plataformas: renderPlataformas,
   rutastar: renderRutastar, plan: renderPlan, qa: renderQa, close: renderClose };
 
 function checks(s) {

@@ -68,7 +68,7 @@ CORREDORES = {
                "K": (4, "supuesto", "Posiciones de desembarque a media mañana"),
                "R": (0, "supuesto", "Sin andenes prestables de día"),
                "conexion": (None, "", "No se modela"),
-               "regreso": ("12:30", "dato", "Primera vuelta Potosí–Sucre de la misma empresa tras llegar (Trans Emperador 12:30; Dil Rey 13:00); " + TB),
+               "regreso": ("12:30", "supuesto", "Vuelta más temprana publicada tras llegar: Trans Emperador 12:30 (Dil Rey, 13:00). Que la cubra el mismo bus no está verificado (seguir la matrícula): Potosí es una prueba de sensibilidad; " + TB),
                "prep": ((15, 25, 40), "supuesto", "Preparación del bus antes de volver (min)"),
                "otras": ([620, 645, 670, 690, 715, 740], "supuesto", "6 llegadas de otros orígenes entre 10:20 y 12:20")},
     "oruro": {"nombre": "Sucre–Oruro", "larga": True, "semilla": 0,
