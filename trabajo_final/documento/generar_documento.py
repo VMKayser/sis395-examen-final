@@ -21,8 +21,8 @@ RAIZ = AQUI.parent.parent                     # examen_final/: lo sirve el HTTP 
 SALIDA = AQUI / "Examen_final_SIS395_ValenciaMedinaFreddyDaniel.pdf"
 TITULO = "Reingeniería del sistema de transporte terrestre de Sucre"
 SUBTITULO = "Una terminal en tres edificios: de tres instalaciones sueltas a un sistema coordinado"
-INTEGRANTES = ["Choque Barrientos Juan Manuel", "Gutiérrez Montiel Daniel", "Valencia Medina Freddy Daniel"]
-DOCENTE = "[Docente de la materia]"
+INTEGRANTES = ["Choque Barrientos Juan Manuel", "Gutiérrez Montiel Daniel Iván", "Valencia Medina Freddy Daniel"]
+DOCENTE = "Ing. Dávalos Caballero Gonzalo Mauricio"
 FECHA = "Sucre, diciembre de 2026"
 
 CARATULA = f"""
@@ -45,33 +45,32 @@ CARATULA = f"""
 
 CSS = """
 @page { size: letter; margin: 2.2cm 2cm 2cm 2.5cm;
-  @top-right { content: "SIS-395 · Reingeniería del transporte terrestre de Sucre"; font: 8.5pt 'Liberation Sans', Arial, sans-serif; color: #6b7280; }
+  @top-right { content: "SIS-395 · Reingeniería del transporte terrestre de Sucre"; font: 8.5pt 'Liberation Sans', Arial, sans-serif; color: #000; }
   @bottom-right { content: counter(page); font: 9.5pt 'Liberation Sans', Arial, sans-serif; } }
 @page :first { @top-right { content: none; } @bottom-right { content: none; } }
-html { font-family: 'Liberation Sans', Arial, sans-serif; font-size: 11pt; line-height: 1.42; color: #111; }
+html { font-family: 'Liberation Sans', Arial, sans-serif; font-size: 11pt; line-height: 1.42; color: #000; }
 body { margin: 0; }
 p, li { text-align: justify; hyphens: auto; orphans: 3; widows: 3; }
-h1 { font-size: 17pt; color: #12305f; break-before: page; margin: 0 0 .6em; line-height: 1.25; }
-h2 { font-size: 13.5pt; color: #12305f; margin: 1.3em 0 .45em; break-after: avoid; line-height: 1.3; }
-h3 { font-size: 11.5pt; color: #1f4fa3; margin: 1.05em 0 .35em; break-after: avoid; }
+h1 { font-size: 17pt; color: #000; break-before: page; margin: 0 0 .6em; line-height: 1.25; }
+h2 { font-size: 13.5pt; color: #000; margin: 1.3em 0 .45em; break-after: avoid; line-height: 1.3; }
+h3 { font-size: 11.5pt; color: #000; margin: 1.05em 0 .35em; break-after: avoid; }
 h4 { font-size: 11pt; margin: .9em 0 .3em; break-after: avoid; }
 a { color: inherit; text-decoration: none; }
 strong { color: #000; }
 code { font-family: 'DejaVu Sans Mono', monospace; font-size: 9pt; }
-pre { background: #f4f5f7; border: 1px solid #dde1e7; padding: 7px 10px; line-height: 1.3; white-space: pre-wrap; font-size: 9pt; break-inside: avoid; }
+pre { background: none; border: 1px solid #000; padding: 7px 10px; line-height: 1.3; white-space: pre-wrap; font-size: 9pt; break-inside: avoid; }
 table { border-collapse: collapse; width: 100%; margin: .3em 0 1.1em; font-size: 9pt; line-height: 1.28; }
-th, td { border: 1px solid #b8bfca; padding: 3px 5px; vertical-align: top; text-align: left; }
-th { background: #12305f; color: #fff; font-weight: bold; }
+th, td { border: 1px solid #000; color: #000; padding: 3px 5px; vertical-align: top; text-align: left; }
+th { background: none; color: #000; font-weight: bold; }
 tr { break-inside: avoid; }
 table.corta { break-inside: avoid; }
-tbody tr:nth-child(even) td { background: #f6f8fb; }
-.tcap { font-size: 9.5pt; font-weight: bold; color: #12305f; margin: .9em 0 .2em; break-after: avoid; text-align: left; }
-blockquote { margin: .8em 0; padding: .35em .9em; border-left: 4px solid #1f4fa3; background: #eef3fb; break-inside: avoid; }
+.tcap { font-size: 9.5pt; font-weight: bold; color: #000; margin: .9em 0 .2em; break-after: avoid; text-align: left; }
+blockquote { margin: .8em 0; padding: .35em .9em; border-left: 3px solid #000; background: none; break-inside: avoid; }
 blockquote p { margin: .3em 0; }
 figure { margin: .7em 0 1em; text-align: center; break-inside: avoid; }
 figure img { max-width: 100%; max-height: 19.5cm; }
-figcaption { font-size: 9pt; line-height: 1.3; margin-top: .35em; text-align: left; color: #333; }
-figcaption b { color: #12305f; }
+figcaption { font-size: 9pt; line-height: 1.3; margin-top: .35em; text-align: left; color: #000; }
+figcaption b { color: #000; }
 section.hz { break-before: page; break-after: page; position: relative; height: 23.4cm; width: 17cm; overflow: hidden; }
 section.hz figure { position: absolute; top: 0; left: 0; width: 23.4cm; height: 16.9cm; margin: 0;
   transform-origin: top left; transform: translateY(23.4cm) rotate(-90deg);
@@ -85,8 +84,8 @@ h1, h2, h3, h4, .caratula p, figcaption, th { hyphens: manual; }
 .caratula .universidad { font-size: 16pt; font-weight: bold; margin-top: .2cm; }
 .caratula .negrita { font-weight: bold; font-size: 12pt; margin-top: .3cm; }
 .caratula .logo img { width: 5.2cm; margin: .9cm 0 .7cm; }
-.caratula .titulo { font-size: 18pt; font-weight: bold; color: #12305f; margin: .5cm 1cm .3cm; line-height: 1.25; }
-.caratula .subtitulo { font-size: 12.5pt; font-style: italic; margin: 0 1.5cm 1.4cm; color: #333; }
+.caratula .titulo { font-size: 18pt; font-weight: bold; color: #000; margin: .5cm 1cm .3cm; line-height: 1.25; }
+.caratula .subtitulo { font-size: 12.5pt; font-style: italic; margin: 0 1.5cm 1.4cm; color: #000; }
 .caratula .datos { width: auto; margin: 0 auto; font-size: 11.5pt; border: none; }
 .caratula .datos td { border: none; padding: 2px 8px; background: none !important; text-align: left; }
 .caratula .datos td:first-child { font-weight: bold; }
@@ -97,9 +96,9 @@ h1, h2, h3, h4, .caratula p, figcaption, th { hyphens: manual; }
 .indice li { display: flex; text-align: left; line-height: 1.45; font-size: 10pt; }
 .indice li .t { flex: 0 1 auto; }
 .indice li.n1 { font-weight: bold; margin-top: .45em; font-size: 10.5pt; }
-.indice li.n3 { padding-left: 1.3em; font-size: 9.5pt; color: #333; }
+.indice li.n3 { padding-left: 1.3em; font-size: 9.5pt; color: #000; }
 .indice li.f { font-size: 9.5pt; }
-.indice .relleno { flex: 1 1 auto; border-bottom: 1px dotted #888; margin: 0 .4em .32em; }
+.indice .relleno { flex: 1 1 auto; border-bottom: 1px dotted #000; margin: 0 .4em .32em; }
 .salto { break-after: page; }
 """
 

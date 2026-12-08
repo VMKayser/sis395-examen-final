@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Láminas de la defensa</title>
+<meta name="claude:search" content="Cuatro láminas cortas, una por hoja, para defender un trabajo de reingeniería del transporte terrestre de Sucre: el problema, los datos y el análisis, dónde se aplicó la reingeniería y la solución final. Cada lámina tiene un diagrama grande al estilo de la señalética de una terminal de buses y pocas cifras clave. Se recorre con las flechas del teclado como una presentación.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: láminas para una defensa, una idea por hoja
+   IDEA la señalética de una terminal de buses: cada lámina es un andén numerado
+   PICTURE un diagrama grande por hoja: las terminales, la curva de andenes, el flujo AS-IS/TO-BE, el sistema propuesto
+   COLOUR blanco, tinta casi negra, rojo Chuquisaca para lo que falla, azul ultramar para la propuesta
+   TYPE Overpass para todo
+   LAYOUT barra roja fina arriba; cada lámina ocupa una pantalla: señal + título, diagrama y como máximo cuatro cifras */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111316);--ink:light-dark(#15171a,#ecebe6);--mut:light-dark(#5b5f66,#a4a8ae);--line:light-dark(#d8d8d3,#30343a);--con:light-dark(#efefea,#1b1e22);--red:light-dark(#c8102e,#ff6068);--blue:light-dark(#1f3fd1,#8a9dff);--amb:light-dark(#d99100,#f2b640);--hdr:light-dark(#c8102e,#7d0c1d);--on:light-dark(#ffffff,#111316)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3vw,40px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto;width:100%}
+h1,h2,h3{line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:20px;font-weight:800}
+h2{font-size:clamp(26px,3vw,38px);font-weight:800}
+h3{font-size:17px;font-weight:800}
+p{margin:0}
+.top{background:var(--hdr);color:#fff;padding-block:12px}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px}
+.nav{display:flex;flex-wrap:wrap;gap:8px}
+.nav a{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px 4px 4px;border-radius:6px;background:rgba(255,255,255,.14);color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.nav a:hover,.nav a:focus-visible{background:rgba(255,255,255,.28);outline:2px solid #fff;outline-offset:2px}
+.nav b{display:grid;place-items:center;width:34px;height:34px;border-radius:4px;background:#fff;color:var(--hdr);font-weight:800}
+.plate:nth-of-type(even){background:var(--con)}
+.ph{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+.sign{flex:none;display:grid;place-items:center;width:72px;height:72px;border-radius:8px;background:var(--ink);color:var(--bg);text-align:center;line-height:1}
+.sign b{font-size:32px;font-weight:800}
+.sign span{font-size:12px;font-weight:600;margin-top:-12px;padding:0 4px}
+.sub{color:var(--mut);margin-top:6px;font-size:16px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,280px);gap:28px;align-items:center}
+.dia{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.dia svg{display:block;width:100%;min-width:700px;height:auto}
+.dia text{fill:var(--ink);font-size:13px;font-family:Overpass,system-ui,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round}
+.dia .m{fill:var(--mut)}
+.dia .bd{font-weight:800}
+.dia .r{fill:var(--red)}
+.dia .bl{fill:var(--blue)}
+.dia .inv{fill:var(--on);stroke:none}
+.dia .bldg{fill:var(--con);stroke:var(--ink);stroke-width:1.5}
+.dia .plain{fill:var(--bg);stroke:var(--ink);stroke-width:1.4}
+.dia .bad{fill:color-mix(in srgb,var(--red) 12%,var(--bg));stroke:var(--red);stroke-width:1.4}
+.dia .good{fill:var(--bg);stroke:var(--blue);stroke-width:1.8}
+.dia .ln{stroke:var(--mut);stroke-width:1.6;fill:none}
+.dia .dash{stroke-dasharray:5 5}
+.cap{color:var(--mut);font-size:13px;margin-top:8px}
+.stat{border-top:3px solid var(--red);padding-top:6px;margin-bottom:16px}
+.stat.b{border-color:var(--blue)}
+.stat b{display:block;font-size:clamp(28px,3vw,36px);font-weight:800;line-height:1.05;white-space:nowrap}
+.stat span{font-size:14px;color:var(--mut)}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.fig{position:relative;min-height:380px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font-family:Overpass,system-ui,sans-serif;font-size:13px;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.chart{border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:12px 12px 2px}
+.leg{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px}
+.leg i{display:inline-block;width:24px;border-top:3px solid var(--red);vertical-align:middle;margin-right:8px}
+.leg i.d{border-top:3px dashed var(--blue)}
+.pipe h3{font-size:15px;color:var(--mut);margin-bottom:4px}
+.pipe .ar{text-align:center;color:var(--mut);font-weight:800;line-height:1;margin:4px 0}
+.pipe .hal li{font-weight:800;font-size:16px}
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.lv{border-radius:8px;padding:12px 16px 6px;background:var(--bg);border:1px solid var(--line)}
+.lv h3{margin-bottom:6px}
+.lv.o{border-top:6px solid var(--amb)}
+.lv.d{border-top:6px solid var(--blue)}
+.lv.x{border-top:6px solid var(--ink)}
+.ba{font-weight:800;color:var(--blue);white-space:nowrap}
+.fases{margin-top:10px;font-size:15px}
+.foot{color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+@media(min-width:900px){.plate{min-height:100svh;display:flex;align-items:center}}
+@media(max-width:960px){.cols{grid-template-columns:minmax(0,1fr)}.levels{grid-template-columns:minmax(0,1fr)}.side{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:0 20px}}
+@media(max-width:600px){.sign{width:60px;height:60px}.sign b{font-size:26px}.ph{gap:12px}.fig{min-height:300px}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}html{zoom:1}.top,.foot{display:none}.plate{min-height:0;display:block;break-after:page;break-inside:avoid;padding:0!important;background:#fff!important}.plate:last-of-type{break-after:auto}.cols{grid-template-columns:minmax(0,1fr) minmax(0,260px)!important}.levels{grid-template-columns:repeat(3,minmax(0,1fr))!important}.side{display:block!important}}
+@page{size:A4 landscape;margin:9mm}
+</style>
+</head>
+<body>
+
+<header class="top band">
+ <div class="wrap">
+  <h1>Reingeniería del transporte terrestre de Sucre</h1>
+  <nav class="nav" aria-label="Láminas">
+   <a href="#problema"><b>I</b>Problema</a>
+   <a href="#datos"><b>II</b>Datos</a>
+   <a href="#reingenieria"><b>III</b>Reingeniería</a>
+   <a href="#solucion"><b>IV</b>Solución</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+<section class="plate band" id="problema">
+ <div class="wrap">
+  <div class="ph"><div class="sign"><b>I</b><span>Problema</span></div>
+   <div><h2>Tres terminales que no se coordinan</h2>
+   <p class="sub">Lo que escasea no es el edificio: es el andén en la punta nocturna y la información.</p></div></div>
+  <div class="cols">
+   <figure style="margin:0">
+    <div class="dia">
+     <svg viewBox="0 0 900 440" role="img" aria-label="Esquema de las tres terminales: la departamental con 12 andenes llenos y 5 buses esperando afuera a las 19:20, la interprovincial a 600 metros con 30 % de asientos ocupados y Caza y Pesca detrás del cerro Churuquella, sin accesos, con Bs 174 millones gastados. Abajo, cuatro autoridades sin instancia común.">
+      <defs>
+       <g id="bus"><rect width="46" height="22" rx="5"/><rect x="5" y="4" width="11" height="7" rx="1.5" fill="#fff" opacity=".8"/><rect x="19" y="4" width="11" height="7" rx="1.5" fill="#fff" opacity=".8"/><rect x="33" y="4" width="9" height="7" rx="1.5" fill="#fff" opacity=".8"/></g>
+       <marker id="ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#888"/></marker>
+      </defs>
+      <text x="20" y="28" class="r bd" style="font-size:18px">A las 19:20, 17 buses buscan andén y hay 12</text>
+      <rect class="bldg" x="20" y="44" width="380" height="196" rx="6"/>
+      <text x="36" y="70" class="bd" style="font-size:15px">Terminal departamental</text>
+      <g id="bays"></g>
+      <text x="36" y="226" class="m">12 de 12 andenes ocupados</text>
+      <rect x="0" y="262" width="600" height="58" fill="var(--line)"/>
+      <line x1="0" y1="291" x2="600" y2="291" stroke="var(--bg)" stroke-width="2" stroke-dasharray="14 10"/>
+      <text x="590" y="310" text-anchor="end" class="m" style="font-size:12px">Av. Ostria Gutiérrez</text>
+      <use href="#bus" x="40" y="266" fill="var(--amb)"/><use href="#bus" x="96" y="266" fill="var(--amb)"/><use href="#bus" x="152" y="266" fill="var(--amb)"/>
+      <use href="#bus" x="250" y="294" fill="var(--red)"/><use href="#bus" x="306" y="294" fill="var(--red)"/>
+      <text x="40" y="344">3 esperan en la fila frontal</text>
+      <text x="250" y="344" class="r bd">2 quedan en la calle</text>
+      <line x1="402" y1="150" x2="448" y2="150" class="ln dash"/>
+      <text x="425" y="140" text-anchor="middle" class="bd">600 m</text>
+      <text x="425" y="170" text-anchor="middle" class="m">a pie</text>
+      <rect class="bldg" x="450" y="90" width="170" height="150" rx="6"/>
+      <text x="466" y="114" class="bd" style="font-size:15px">Terminal</text>
+      <text x="466" y="132" class="bd" style="font-size:15px">interprovincial</text>
+      <rect x="470" y="146" width="130" height="48" rx="7" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.4"/>
+      <g id="seats"></g>
+      <text x="535" y="214" text-anchor="middle">30 % de asientos</text>
+      <text x="535" y="231" text-anchor="middle">ocupados</text>
+      <path d="M585 330 C 622 292, 648 205, 690 180 C 716 166, 736 192, 752 232 L 752 330 Z" fill="color-mix(in srgb,var(--mut) 30%,var(--con))" stroke="var(--mut)" stroke-width="1.2"/>
+      <text x="690" y="358" text-anchor="middle" class="m">cerro Churuquella</text>
+      <rect x="752" y="214" width="140" height="116" rx="6" fill="var(--bg)" stroke="var(--mut)" stroke-width="1.6" stroke-dasharray="6 5"/>
+      <text x="764" y="238" class="bd" style="font-size:15px">Caza y Pesca</text>
+      <text x="764" y="260" style="font-size:12px">96–97 % de avance</text>
+      <text x="764" y="278" style="font-size:12px">Bs 174 M gastados</text>
+      <text x="764" y="312" class="r bd" style="font-size:13px">sin accesos ni uso</text>
+      <g id="auth"></g>
+      <text x="612" y="404" class="bd">4 autoridades y ninguna</text>
+      <text x="612" y="422" class="bd">responde por el conjunto</text>
+     </svg>
+
+    </div>
+    <figcaption class="cap">Día normal. Andenes: dato reportado; buses: 53 horarios publicados (29-11-2026); ocupación: Correo del Sur, 2023.</figcaption>
+   </figure>
+   <aside class="side">
+    <div class="stat"><b>12 de 26</b><span>dependencias entre subsistemas sin canal formal</span></div>
+    <div>
+     <h3 style="margin-bottom:6px">Causas raíz</h3>
+     <ul class="list">
+      <li>Cuatro autoridades y ninguna coordina</li>
+      <li>El andén es «de cada empresa»</li>
+      <li>Información en papel y dispersa</li>
+      <li>Obras sin modelo de demanda</li>
+     </ul>
+    </div>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section class="plate band" id="datos">
+ <div class="wrap">
+  <div class="ph"><div class="sign"><b>II</b><span>Datos</span></div>
+   <div><h2>Qué datos usamos y qué encontramos</h2>
+   <p class="sub">Solo fuentes públicas; cada supuesto tiene rango y se probó en la simulación.</p></div></div>
+  <div class="cols">
+   <figure style="margin:0" class="chart">
+    <div class="leg"><span><i></i>Hoy: cada bus llega ~40 min antes</span><span><i class="d"></i>Con llamado 25 min antes: máx. 11</span></div>
+    <div class="fig"><svg id="curve" role="img" aria-label="Buses que necesitan andén a la vez entre las 15:00 y las 23:00: hoy llegan a 17 a las 19:20 con 12 andenes; con llamado 25 minutos antes el máximo es 11."></svg></div>
+    <figcaption class="cap" style="margin-bottom:8px">Buses que necesitan andén a la vez, calculado con las 53 salidas publicadas.</figcaption>
+   </figure>
+   <aside class="pipe">
+    <h3>Fuentes</h3>
+    <ul class="list">
+     <li>53 salidas reales (12Go, Tickets Bolivia)</li>
+     <li>Calles de OpenStreetMap: 233 zonas</li>
+     <li>Censo 2024, reclamos ATT y prensa</li>
+    </ul>
+    <p class="ar">↓</p>
+    <h3>Análisis</h3>
+    <ul class="list">
+     <li>Simulación SimPy: andenes y estrés</li>
+     <li>8.492 configuraciones + Monte Carlo</li>
+     <li>Distancias por calle y AHP</li>
+    </ul>
+    <p class="ar">↓</p>
+    <h3>Hallazgos</h3>
+    <ul class="list hal">
+     <li>17 buses para 12 andenes</li>
+     <li>86 % de la ciudad, más lejos de Caza y Pesca</li>
+     <li>90 % de reclamos: proceso e información</li>
+    </ul>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section class="plate band" id="reingenieria">
+ <div class="wrap">
+  <div class="ph"><div class="sign"><b>III</b><span>Reingeniería</span></div>
+   <div><h2>Dónde aplicamos la reingeniería</h2>
+   <p class="sub">Ejemplo: el despacho de buses en la punta. En rojo, los puntos críticos del AS-IS.</p></div></div>
+  <div class="dia"><svg id="bpmn" viewBox="0 0 1040 300" role="img" aria-label="Despacho de buses: hoy el bus llega cuando decide el chofer, busca andén por orden de llegada, espera al frente o en la calle, se llama de viva voz y se controla en papel. En la propuesta el operador confirma el día anterior, la plataforma asigna turno por franja, avisa 25 minutos antes, el embarque se confirma en tableta y la planilla es digital."></svg></div>
+  <div class="levels">
+   <div class="lv o"><h3>Optimización de procesos</h3>
+    <ul class="list">
+     <li>Registros en papel por pasajero <span class="ba">3 → 1</span></li>
+     <li>Horario único publicado <span class="ba">−36 % de espera</span></li>
+     <li>Planilla digital en vez de papel</li>
+    </ul></div>
+   <div class="lv d"><h3>Rediseño de procesos</h3>
+    <ul class="list">
+     <li>Turno de andén <span class="ba">75,3 → 0,3 bus-min</span></li>
+     <li>Rol interprovincial <span class="ba">48 → 28 salidas</span></li>
+     <li>Contingencias con reserva (nuevo)</li>
+    </ul></div>
+   <div class="lv x"><h3>Reingeniería del sistema</h3>
+    <ul class="list">
+     <li>Andén por franja, no por empresa</li>
+     <li>Una Mesa de coordinación</li>
+     <li>Obras solo con disparador</li>
+    </ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="plate band" id="solucion">
+ <div class="wrap">
+  <div class="ph"><div class="sign"><b>IV</b><span>Solución</span></div>
+   <div><h2>Una terminal en tres edificios</h2>
+   <p class="sub">Una Mesa decide, una plataforma coordina y cada edificio cumple un papel según la hora.</p></div></div>
+  <div class="cols">
+   <figure style="margin:0">
+    <div class="dia">
+    <svg viewBox="0 0 1000 440" role="img" aria-label="Sistema propuesto: la Mesa de coordinación fija reglas para la plataforma de coordinación, que asigna turnos al complejo noreste (departamental e interprovincial unidas por 600 metros peatonales), activa Caza y Pesca como reserva en contingencias y publica el horario de las paradas informales registradas.">
+     <defs><marker id="ah4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#888"/></marker></defs>
+     <rect x="270" y="8" width="460" height="58" rx="6" fill="var(--ink)"/>
+     <text x="500" y="33" text-anchor="middle" class="bd" style="font-size:16px;fill:var(--bg);stroke:none">Mesa de coordinación</text>
+     <text x="500" y="54" text-anchor="middle" style="font-size:12px;fill:var(--bg);stroke:none">Gobernación, Alcaldía, Federación y operadores; ATT con voz</text>
+     <line x1="500" y1="66" x2="500" y2="96" class="ln" marker-end="url(#ah4)"/>
+     <text x="510" y="86" class="m" style="font-size:12px">reglas y disparadores</text>
+     <rect x="40" y="98" width="920" height="92" rx="8" fill="var(--blue)"/>
+     <text x="60" y="123" class="bd inv" style="font-size:16px">Plataforma de coordinación</text>
+     <text x="940" y="123" text-anchor="end" class="inv" style="font-size:12px">software libre; cada empresa conserva su sistema</text>
+     <g id="mods"></g>
+     <line x1="150" y1="190" x2="150" y2="248" class="ln" marker-end="url(#ah4)"/>
+     <text x="158" y="224" class="m" style="font-size:12px">turnos de andén y llamado</text>
+     <line x1="650" y1="190" x2="650" y2="248" class="ln dash" marker-end="url(#ah4)"/>
+     <text x="658" y="224" class="m" style="font-size:12px">se activa en contingencias</text>
+     <line x1="900" y1="190" x2="900" y2="248" class="ln" marker-end="url(#ah4)"/>
+     <text x="908" y="224" class="m" style="font-size:12px">horario</text>
+     <rect x="40" y="250" width="540" height="174" rx="8" fill="color-mix(in srgb,var(--blue) 9%,var(--bg))" stroke="var(--blue)" stroke-width="1.6"/>
+     <text x="56" y="274" class="bd bl">Complejo noreste: todas las salidas regulares</text>
+     <rect x="60" y="288" width="220" height="100" rx="6" class="plain"/>
+     <text x="74" y="311" class="bd" style="font-size:14px">Terminal departamental</text>
+     <text x="74" y="331">12 andenes</text>
+     <text x="74" y="352" class="m" style="font-size:12px">noche: corredor sur y La Paz</text>
+     <text x="74" y="370" class="m" style="font-size:12px">día: Potosí e interprovincial</text>
+     <rect x="340" y="288" width="220" height="100" rx="6" class="plain"/>
+     <text x="354" y="311" class="bd" style="font-size:14px">Terminal interprovincial</text>
+     <text x="354" y="331">8 andenes (supuesto)</text>
+     <text x="354" y="352" class="m" style="font-size:12px">noche: Cochabamba y Santa Cruz</text>
+     <text x="354" y="370" class="m" style="font-size:12px">día: interprovincial</text>
+     <line x1="282" y1="338" x2="338" y2="338" stroke="var(--blue)" stroke-width="3" stroke-dasharray="6 4"/>
+     <text x="310" y="410" text-anchor="middle" class="bl bd" style="font-size:12px">conexión peatonal de 600 m</text>
+     <rect x="610" y="250" width="200" height="174" rx="8" fill="var(--con)" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="6 5"/>
+     <text x="626" y="274" class="bd" style="font-size:15px">Caza y Pesca</text>
+     <text x="626" y="295" class="bd bl">Reserva activa</text>
+     <text x="626" y="320">contingencias y</text>
+     <text x="626" y="337">temporada alta</text>
+     <text x="626" y="364" class="m" style="font-size:12px">pasajeros regulares solo</text>
+     <text x="626" y="381" class="m" style="font-size:12px">con disparador T1, T2 o T3</text>
+     <rect x="840" y="250" width="120" height="174" rx="8" class="plain"/>
+     <text x="852" y="274" class="bd" style="font-size:14px">Paradas</text>
+     <text x="852" y="292" class="bd" style="font-size:14px">informales</text>
+     <text x="852" y="318" style="font-size:12px">registradas</text>
+     <text x="852" y="334" style="font-size:12px">en el horario</text>
+     <text x="852" y="350" style="font-size:12px">único</text>
+    </svg>
+
+    </div>
+    <figcaption class="cap">Fases: acuerdo → piloto en la departamental → complejo noreste → reserva activa, en 24 meses.</figcaption>
+   </figure>
+   <aside class="side">
+    <div class="stat b"><b>Bs 4,2 M</b><span>de inversión (mudar todo a Caza y Pesca: Bs 56,5 M)</span></div>
+    <div class="stat b"><b>Bs 5,6 M</b><span>de ahorro social por año</span></div>
+    <div class="stat b"><b>0 %</b><span>de la población queda más lejos</span></div>
+    <div class="stat b"><b>8,45 / 10</b><span>en el multicriterio AHP (Caza y Pesca: 2,18)</span></div>
+   </aside>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="band foot"><div class="wrap">Fuente: documento final del examen, <code>resultados/*.json</code> y <code>datos/salidas_interdepartamentales.csv</code>. Las cifras de simulación son estimaciones con supuestos por calibrar en campo.</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* I: andenes, asientos y autoridades */
+let h='';
+for(let r=0;r<2;r++)for(let i=0;i<6;i++){const x=40+i*58,y=88+r*64;h+=`<rect x="${x}" y="${y}" width="52" height="44" rx="3" fill="none" stroke="var(--mut)" stroke-dasharray="3 3"/><use href="#bus" x="${x+3}" y="${y+11}" fill="var(--ink)"/>`}
+document.getElementById('bays').innerHTML=h;
+h='';
+for(let i=0;i<10;i++){const cx=488+(i%5)*24,cy=160+Math.floor(i/5)*20;h+=`<circle cx="${cx}" cy="${cy}" r="6.5" ${i<3?'fill="var(--ink)"':'fill="none" stroke="var(--mut)" stroke-width="1.5"'}/>`}
+document.getElementById('seats').innerHTML=h;
+const au=[['ATT',20,80],['Gobernación',124,120],['Alcaldía',268,100],['Administración de terminal',392,200]];
+document.getElementById('auth').innerHTML=au.map(([t,x,w],i)=>`<rect x="${x}" y="386" width="${w}" height="36" rx="18" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.4"/><text x="${x+w/2}" y="409" text-anchor="middle" class="bd">${esc(t)}</text>`+(i<3?`<line x1="${x+w+4}" y1="404" x2="${x+w+10}" y2="404" stroke="var(--red)" stroke-width="2"/><line x1="${x+w+14}" y1="404" x2="${x+w+20}" y2="404" stroke="var(--red)" stroke-width="2"/>`:'')).join('');
+
+/* II: curva de andenes con las 53 salidas */
+const raw='06:00 07:00*2 10:00*2 12:30 13:00 16:00*2 16:30*2 17:00*2 18:00*2 19:00*5 19:30*6 20:00*11 20:30*5 21:00*9 21:30 22:00';
+const T=[];
+raw.split(' ').forEach(tok=>{const [hm,k]=tok.split('*');const [hh,mm]=hm.split(':').map(Number);for(let i=0;i<(+k||1);i++)T.push(hh*60+mm)});
+const cnt=(t,s)=>T.filter(d=>d-s<=t&&t<d).length;
+const t0=900,t1=1380;
+let pk={v:0,t:0};for(let t=t0;t<=t1;t++){const v=cnt(t,40);if(v>pk.v)pk={v,t}}
+const svg=document.getElementById('curve');
+const draw=()=>{
+ const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const m={l:30,r:12,t:26,b:28},ym=18,nar=W<520;
+ const x=t=>m.l+(t-t0)/(t1-t0)*(W-m.l-m.r),y=v=>H-m.b-v/ym*(H-m.t-m.b);
+ let s=`<rect x="${m.l}" y="${y(18)}" width="${W-m.l-m.r}" height="${y(15)-y(18)}" fill="var(--red)" opacity=".10"/><rect x="${m.l}" y="${y(15)}" width="${W-m.l-m.r}" height="${y(12)-y(15)}" fill="var(--amb)" opacity=".18"/>`;
+ [0,4,8,16].forEach(v=>{s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end" fill="var(--mut)">${v}</text>`});
+ s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(12)}" y2="${y(12)}" stroke="var(--ink)" stroke-width="1.5"/><text x="${m.l-8}" y="${y(12)+4}" text-anchor="end" fill="var(--ink)" font-weight="800">12</text>`;
+ for(let hr=15;hr<=23;hr+=nar?2:1){s+=`<text x="${x(hr*60)}" y="${H-8}" text-anchor="middle" fill="var(--mut)">${hr}:00</text>`}
+ const path=st=>{let p='';for(let t=t0;t<=t1;t++){p+=(t===t0?'M':'L')+x(t).toFixed(1)+' '+y(cnt(t,st)).toFixed(1)}return p};
+ const p40=path(40);
+ s+=`<path d="${p40} L${x(t1)} ${y(0)} L${x(t0)} ${y(0)} Z" fill="var(--red)" opacity=".16"/><path d="${p40}" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linejoin="round"/>`;
+ s+=`<path d="${path(25)}" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-dasharray="7 5"/>`;
+ s+=`<text x="${m.l+8}" y="${y(16.5)+4}" fill="var(--red)" font-weight="800">${nar?'calle':'en la calle'}</text>`;
+ s+=`<text x="${m.l+8}" y="${y(13.5)+4}" fill="var(--ink)">${nar?'fila frontal':'fila frontal (3 puestos)'}</text>`;
+ s+=`<text x="${m.l+8}" y="${y(12)+18}" fill="var(--ink)" font-weight="600">${nar?'andenes':'12 andenes oficiales'}</text>`;
+ const px=x(pk.t),py=y(pk.v),hh=Math.floor(pk.t/60),mm=String(pk.t%60).padStart(2,'0');
+ s+=`<circle cx="${px}" cy="${py}" r="5" fill="var(--red)"/><text x="${px-10}" y="${py-9}" text-anchor="end" fill="var(--red)" font-weight="800">${hh}:${mm}, ${pk.v} buses</text>`;
+ svg.innerHTML=s;
+};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+
+/* III: AS-IS frente a TO-BE */
+const box=(x,y,w,hh,ls,c)=>`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${hh}" rx="6"/>`+ls.map((l,i)=>`<text x="${x+w/2}" y="${(y+hh/2+(i-(ls.length-1)/2)*15+4.5).toFixed(1)}" text-anchor="middle">${esc(l)}</text>`).join('');
+const pt=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="11" fill="var(--red)"/><text x="${x}" y="${y+4.5}" text-anchor="middle" class="inv bd" style="font-size:12px">${n}</text>`;
+const ar=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="ln" marker-end="url(#ah3)"/>`;
+const L=[
+ {y:6,hh:152,by:26,lab:'Hoy',sub:'AS-IS 11',c:'var(--red)',cls:'plain',steps:[[['Bus llega cuando','decide el chofer','(~40 min antes)'],6],[['Busca andén libre','por orden','de llegada'],5],[['Llamado de','viva voz'],4],[['Planilla y hoja','de ruta en papel','(por muestreo)'],7],[['Salida anotada','en un cuaderno'],0]]},
+ {y:170,hh:124,by:200,lab:'Propuesta',sub:'TO-BE 20',c:'var(--blue)',cls:'good',steps:[[['Operador confirma','sus salidas el','día anterior'],0],[['Plataforma asigna','turno de andén','por franja'],0],[['Aviso al chofer','y al pasajero','25 min antes'],0],[['Embarque','confirmado','en tableta'],0],[['Planilla digital','para la ATT'],0]]}
+];
+let b=`<defs><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#888"/></marker></defs>`;
+L.forEach(l=>{
+ b+=`<rect x="0" y="${l.y}" width="1040" height="${l.hh}" fill="${l.c}" opacity=".06"/>`;
+ b+=`<text x="14" y="${l.by+27}" class="bd" style="font-size:17px;fill:${l.c}">${l.lab}</text><text x="14" y="${l.by+45}" class="m" style="font-size:12px">${l.sub}</text>`;
+ l.steps.forEach((s,i)=>{const x=120+i*178;b+=box(x,l.by,150,58,s[0],l.cls==='good'?'good':(i===1?'bad':'plain'));if(i<4)b+=ar(x+150,l.by+29,x+176,l.by+29);if(s[1])b+=pt(x+146,l.by+2,s[1])});
+ b+=ar(120+4*178+150,l.by+29,990,l.by+29)+`<circle cx="1010" cy="${l.by+29}" r="19" fill="${l.c}"/><text x="1010" y="${l.by+33.5}" text-anchor="middle" class="inv bd" style="font-size:12px">Sale</text>`;
+});
+b+=box(298,108,150,42,['Si no hay: espera al','frente o en la calle'],'bad')+ar(355,84,355,106)+ar(391,108,391,86);
+b+=`<text x="462" y="134" class="r bd" style="font-size:12px">↺ hasta que se libera un andén</text>`;
+document.getElementById('bpmn').innerHTML=b;
+
+/* IV: módulos de la plataforma */
+document.getElementById('mods').innerHTML=['Registro maestro','Despacho por franjas','Horario único y GTFS','Indicadores públicos'].map((t,i)=>{const x=66+i*221;return `<rect x="${x}" y="138" width="205" height="38" rx="5" fill="var(--bg)"/><text x="${x+102.5}" y="162" text-anchor="middle" class="bd bl">${esc(t)}</text>`}).join('');
+
+/* Flechas del teclado: una lámina por pulsación */
+const P=[...document.querySelectorAll('.plate')];
+document.addEventListener('keydown',e=>{
+ const k=e.key;if(!['ArrowRight','ArrowLeft','PageDown','PageUp'].includes(k))return;
+ const cur=P.reduce((a,p,i)=>p.getBoundingClientRect().top<=60?i:a,-1);
+ const nx=(k==='ArrowRight'||k==='PageDown')?Math.min(cur+1,P.length-1):Math.max(cur-1,0);
+ e.preventDefault();P[nx].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+});
+}
+</script>
+</body>
+</html>
